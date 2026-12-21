@@ -717,7 +717,8 @@ const PAISES={
   'Chile':{f:'cl',cur:'CLP',nom:'Peso chileno',tc:1200,m:['Transferencia bancaria','Mach','Tenpo','Mercado Pago'],
     pay:[{met:'Banco Estado',logo:'bestado',rows:[['Tipo','Cuenta vista'],['RUT','23480337-9'],['N° Cuenta vista / RUT','23480337'],['Nombre','Daniel Moreno']]}]},
   'Colombia':{f:'co',cur:'COP',nom:'Peso colombiano',tc:4000,m:['Nequi','Daviplata','Bancolombia']},
-  'Ecuador':{f:'ec',cur:'USD',nom:'Dólar estadounidense',tc:1,m:['Banco Pichincha','Banco Guayaquil','De Una']},
+  'Ecuador':{f:'ec',cur:'USD',nom:'Dólar estadounidense',tc:1,m:['Banco Pichincha','Banco Guayaquil','De Una'],
+    pay:[{met:'Banco Pichincha',logo:'pichincha',rows:[['Tipo','Cuenta Transaccional'],['Número','2213176853'],['Cédula','1755404546'],['Nombre','Juan Alberto Mendoza Miranda']]}]},
   'España':{f:'es',cur:'EUR',nom:'Euro',tc:1,m:['Bizum','Transferencia bancaria'],
     pay:[{met:'Banco Bizum',logo:'bizum',rows:[['Tipo','Billetera'],['N° Cuenta','624 09 70 82'],['Nombre','JENZY JHOSUAT']]}]},
   'Estados Unidos':{f:'us',cur:'USD',nom:'Dólar estadounidense',tc:1,m:['Zelle','Cash App','PayPal'],
@@ -726,7 +727,7 @@ const PAISES={
     pay:[{met:'Yape',logo:'yape',rows:[['Tipo','Billetera'],['Número',CONFIG.yape.numero],['Nombre',CONFIG.yape.nombre]]}]}};
 let met=null,intlP='',intlM='';
 const fmtN=n=>n.toLocaleString('es-PE',{maximumFractionDigits:2});
-const LOGOS={zelle:'<div class="plogo" style="background:#6d1ed4;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.3px">Zelle</div>',bestado:'<img class="plogo" src="assets/bancoestado.png">',bizum:'<div class="plogo" style="background:linear-gradient(135deg,#05c3dd,#00a6bf);color:#fff;font-weight:800;font-size:14px;letter-spacing:-.3px">bizum</div>',yape:'<img class="plogo" src="assets/yape.png">',mp:'<img class="plogo" src="assets/mercadopago.png" style="object-fit:cover">'};
+const LOGOS={pichincha:'<div class="plogo" style="background:#ffdd00;color:#0f265c;font-weight:900;font-size:10.5px;line-height:1.1;text-align:center">Banco<br>Pichincha</div>',zelle:'<div class="plogo" style="background:#6d1ed4;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.3px">Zelle</div>',bestado:'<img class="plogo" src="assets/bancoestado.png">',bizum:'<div class="plogo" style="background:linear-gradient(135deg,#05c3dd,#00a6bf);color:#fff;font-weight:800;font-size:14px;letter-spacing:-.3px">bizum</div>',yape:'<img class="plogo" src="assets/yape.png">',mp:'<img class="plogo" src="assets/mercadopago.png" style="object-fit:cover">'};
 let intlUsd=15;
 const xBtn=()=>`<button class="x" onclick="closeMod()">${I('xc')}</button>`;
 const locF=n=>n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
