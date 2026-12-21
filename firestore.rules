@@ -1,0 +1,82 @@
+rules_version = '2';
+// Reglas de seguridad de VIDALON STORE.
+// Pégalas en Firebase > Firestore > Reglas > Publicar.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signed() { return request.auth != null; }
+    // Solo este correo (entrando con Google) es el dueño de la tienda.
+    function isAdmin() {
+      return signed()
+        && request.auth.token.email == 'vidacherx@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isMe(uid) { return signed() && request.auth.uid == uid; }
+    function userDoc(uid) { return /databases/$(db)/documents/users/$(uid); }
+    function orderDoc(id) { return /databases/$(db)/documents/pedidos/$(id); }
+
+    // Una compra: el saldo baja exactamente lo que cuesta el pedido creado en la misma operación.
+    function isPurchase(uid) {
+      let nu = request.resource.data;
+      let old = resource.data;
+      let paid = old.balC - nu.balC;
+      return nu.diff(old).affectedKeys().hasOnly(['balC', 'spentC', 'lastOrd', 'ff'])
+        && nu.balC is int && nu.balC >= 0 && paid > 0
+        && nu.spentC == old.spentC + paid
+        && nu.lastOrd is string
+        && !exists(orderDoc(nu.lastOrd))
+        && getAfter(orderDoc(nu.lastOrd)).data.uid == uid
+        && getAfter(orderDoc(nu.lastOrd)).data.totalC == paid;
+    }
+
+    match /users/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['mail', 'user', 'tel', 'ff', 'balC', 'bonusC', 'spentC', 'since'])
+        && request.resource.data.balC == 0
+        && request.resource.data.bonusC == 0
+        && request.resource.data.spentC == 0
+        && request.resource.data.user is string && request.resource.data.user.size() <= 20;
+      allow update: if isAdmin()
+        || (isMe(uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['user', 'tel', 'ff'])
+            && request.resource.data.user.size() <= 20)
+        || (isMe(uid) && isPurchase(uid));
+      allow delete: if isAdmin();
+    }
+
+    match /pedidos/{id} {
+      allow read: if isAdmin() || (signed() && resource.data.uid == request.auth.uid);
+      allow create: if signed()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.st == 'proc'
+        && request.resource.data.totalC is int && request.resource.data.totalC > 0
+        && getAfter(userDoc(request.auth.uid)).data.lastOrd == id
+        && getAfter(userDoc(request.auth.uid)).data.balC
+             == get(userDoc(request.auth.uid)).data.balC - request.resource.data.totalC;
+      allow update, delete: if isAdmin();
+    }
+
+    match /recargas/{id} {
+      allow read: if isAdmin() || (signed() && resource.data.uid == request.auth.uid);
+      allow create: if signed()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.st == 'pend'
+        && request.resource.data.amtC is int && request.resource.data.amtC >= 5625;
+      allow update: if isAdmin()
+        || (signed() && resource.data.uid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen']));
+      allow delete: if isAdmin();
+    }
+
+    // Captura del comprobante de cada recarga (se guarda aparte para que el panel cargue rápido).
+    match /comprobantes/{id} {
+      allow read: if isAdmin() || (signed() && resource.data.uid == request.auth.uid);
+      allow create: if signed()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.img is string
+        && request.resource.data.img.size() < 900000;
+      allow delete: if isAdmin();
+    }
+  }
+}

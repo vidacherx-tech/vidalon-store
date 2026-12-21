@@ -60,6 +60,17 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .btn-s{padding:12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center}
 .auth-f{margin-top:22px;color:var(--muted);font-size:14px}.auth-f a{color:var(--red);font-weight:800;cursor:pointer}
 .err{color:#ff8a98;font-size:13px;margin-top:10px;min-height:16px}
+body.boot #auth,body.boot #app{visibility:hidden}
+.boot-l{position:fixed;inset:0;display:none;place-items:center;color:var(--muted);font-weight:800;letter-spacing:2px;font-size:13px}body.boot .boot-l{display:grid}
+.adm{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px;flex-wrap:wrap}
+.adm .ai{flex:1;min-width:200px}.adm .ai b{display:block;font-size:15px}.adm .ai small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;word-break:break-word}
+.adm .aa{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}.adm .aa .am{font-weight:900;font-size:16px}
+.adm .ab2{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ab{padding:7px 12px;border-radius:10px;border:1px solid var(--line2);background:#160d12;font-weight:800;font-size:12.5px;color:var(--txt);cursor:pointer}
+.ab.ok{border-color:#1f7a4a;color:var(--green)}.ab.no{border-color:#7a1f2c;color:#ff8a98}.ab:disabled{opacity:.5;cursor:wait}
+.athumb{width:54px;height:54px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;color:var(--muted);cursor:pointer;overflow:hidden;flex:none;background:#120b10}
+.athumb img{width:100%;height:100%;object-fit:cover}
+.warn{color:var(--gold);font-weight:800}
 .demo{margin-top:16px;padding:10px 12px;border-radius:12px;background:var(--redsoft);border:1px dashed #5a2030;color:#e8c9d0;font-size:12.5px;line-height:1.45}
 
 /* ---------- app ---------- */
@@ -284,8 +295,9 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 }
 </style>
 </head>
-<body>
+<body class="boot">
 <div class="dots" id="dots"></div>
+<div class="boot-l">CARGANDO…</div>
 
 <!-- ================= AUTH ================= -->
 <section id="auth">
@@ -293,7 +305,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
   <h1 class="auth-t" id="authT">BIENVENI<span>DO</span><br>DE NUE<span>VO</span></h1>
   <p class="auth-s" id="authS">Inicia sesión en tu cuenta para continuar.</p>
   <form class="auth-card" id="authF" onsubmit="return doAuth(event)">
-    <button type="button" class="btn-g" onclick="toast('El acceso con Google estará disponible pronto')">
+    <button type="button" class="btn-g" onclick="googleAuth()">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
       Continuar con Google</button>
     <div class="sep" id="sepT">O INICIA CON CORREO</div>
@@ -301,17 +313,16 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
     <label class="lbl">CORREO ELECTRÓNICO</label>
     <input class="inp" id="aMail" type="email" name="email" autocomplete="username" placeholder="Introduce tu correo electrónico" required>
     <label class="lbl">CONTRASEÑA</label>
-    <div class="pw"><input class="inp" id="aPass" type="password" name="password" autocomplete="current-password" placeholder="Introduce tu contraseña" required minlength="4">
+    <div class="pw"><input class="inp" id="aPass" type="password" name="password" autocomplete="current-password" placeholder="Introduce tu contraseña" required minlength="6">
       <button type="button" onclick="aPass.type=aPass.type==='password'?'text':'password'" aria-label="Ver contraseña">__EYE__</button></div>
     <div class="remrow"><label class="rem"><input type="checkbox" id="aRem" checked><span></span>Recordarme</label>
-    <a class="forgot" id="forgot" href="javascript:toast('Escríbenos por WhatsApp para recuperar tu cuenta')">¿Olvidaste tu contraseña?</a></div>
+    <a class="forgot" id="forgot" href="javascript:forgotPw()">¿Olvidaste tu contraseña?</a></div>
     <button class="btn-p" id="authBtn">Acceder</button>
     <div class="err" id="aErr"></div>
     <div class="row2">
       <a class="btn-s" id="waL" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp</a>
       <a class="btn-s" href="https://discord.gg/vDyJQsKn44" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#7b87ff"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1A19.8 19.8 0 0 0 6.1 21l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.6zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
     </div>
-    <div class="demo"><b>Versión de prueba:</b> por ahora las cuentas y el saldo se guardan solo en este navegador. No uses una contraseña real.</div>
   </form>
   <p class="auth-f" id="authFoot">¿No tienes cuenta? <a onclick="setMode('reg')">Regístrate</a></p>
 </section>
@@ -332,6 +343,8 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
       <a data-v="recargar">__WALLET__Recargar Saldo</a>
       <a data-v="rango">__CROWN__Mi Rango</a>
       <a data-v="historial">__LIST__Historial de compra</a>
+      <h6 class="admx" style="display:none">DUEÑO</h6>
+      <a data-v="admin" class="admx" style="display:none">__SHIELD__Panel de dueño <span class="badge bg-y" id="admCnt" style="margin:0 0 0 auto;display:none"></span></a>
     </nav>
     <div class="side-u" onclick="go('dashboard')"><div class="av" id="uAv">V</div><div><b id="uName">usuario</b><small id="uRank">Bronze</small></div><span style="margin-left:auto;color:var(--dim)">__CHEV__</span></div>
   </aside>
@@ -475,6 +488,19 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
         <div class="tools"><div class="tg" id="hTabs"></div><label class="search">__SEARCH__<input id="hq" placeholder="Buscar producto o código..." oninput="renderHist()"></label></div>
         <div id="hList"></div>
       </div>
+
+      <!-- PANEL DE DUEÑO -->
+      <div class="view" id="v-admin">
+        <div class="hd"><small>VIDALON STORE</small><h1>Panel de Dueño</h1><p>Aprueba recargas, entrega pedidos y ajusta saldos. Solo tú ves esta sección.</p></div>
+        <div class="stats">
+          <div class="st bc-y"><span class="ic" style="color:var(--gold)">__WALLET__</span><small>RECARGAS PENDIENTES</small><b class="c-y" id="aRP">0</b></div>
+          <div class="st bc-y"><span class="ic" style="color:var(--gold)">__CART__</span><small>PEDIDOS EN PROCESO</small><b class="c-y" id="aPP">0</b></div>
+          <div class="st"><span class="ic">__USER__</span><small>USUARIOS</small><b class="c-r" id="aUN">0</b></div>
+          <div class="st bc-g"><span class="ic" style="color:var(--green)">__COIN__</span><small>SALDO DE CLIENTES</small><b class="c-g" id="aSB">S/ 0.00</b></div>
+        </div>
+        <div class="tools"><div class="tg" id="aTabs"></div><label class="search">__SEARCH__<input id="aq" placeholder="Buscar usuario, correo o pedido..." oninput="renderAdmin()"></label></div>
+        <div id="aList"></div>
+      </div>
     </div>
   </div>
   <audio id="bgm" src="assets/musica.mp3" loop preload="none"></audio>
@@ -572,15 +598,15 @@ document.body.innerHTML=document.body.innerHTML.replace(/__([A-Z]+)__/g,(m,k)=>P
 const LOGO='<svg viewBox="0 0 40 40" width="26" height="26"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ff2b44"/></linearGradient></defs><path d="M4 6h9l7 18 7-18h9L24 36h-8z" fill="url(#lg)"/><path d="M16 36h8l-4-10z" fill="#7a0f1d"/></svg>';
 
 
-/* ======== STATE (localStorage demo) ======== */
+/* ======== STATE (Firebase: cuentas y saldo en la nube) ======== */
 const $=id=>document.getElementById(id);
 const money=n=>CONFIG.moneda+' '+Number(n).toFixed(2);
 const pm=(p,n)=>p.usd?'$'+Number(n).toFixed(2):money(n);
 const toSol=(p,n)=>p.usd?n*CONFIG.tipoCambio:n;
-let S=null;try{S=JSON.parse(localStorage.getItem('vidalon')||'null')}catch(e){}
-S=S||{users:{},cur:null};
-const save=()=>{try{localStorage.setItem('vidalon',JSON.stringify(S))}catch(e){}};
-const U=()=>S.users[S.cur];
+const C=n=>Math.round(n*100);
+let ME=null,isAdm=false,entered=false;
+const U=()=>ME;
+const FB=()=>window.VFB;
 let mode='login';
 function setMode(m){mode=m;const r=m==='reg';
   $('authT').innerHTML=r?'CREA TU<br><span>CUENTA</span>':'BIENVENI<span>DO</span><br>DE NUE<span>VO</span>';
@@ -588,28 +614,58 @@ function setMode(m){mode=m;const r=m==='reg';
   $('userRow').style.display=r?'block':'none';$('forgot').style.display=r?'none':'block';
   $('authBtn').textContent=r?'Crear cuenta':'Acceder';$('sepT').textContent=r?'O REGÍSTRATE CON CORREO':'O INICIA CON CORREO';
   $('authFoot').innerHTML=r?'¿Ya tienes cuenta? <a onclick="setMode(\'login\')">Inicia sesión</a>':'¿No tienes cuenta? <a onclick="setMode(\'reg\')">Regístrate</a>';$('aErr').textContent='';}
-async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('vidalon:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 let musOff=false;try{musOff=localStorage.getItem('vidalonMus')==='off'}catch(_){}
 function musIcon(){const b=$('musB'),a=$('bgm');b.style.display='grid';b.textContent=(musOff||a.paused)?'🔇':'🔊';}
 function playMus(){const a=$('bgm');if(musOff||!a.paused)return musIcon();a.volume=.5;a.play().then(musIcon,musIcon);}
 function toggleMus(){const a=$('bgm');musOff=!musOff;try{localStorage.setItem('vidalonMus',musOff?'off':'on')}catch(_){}if(musOff)a.pause();else{a.volume=.5;a.play().catch(()=>{});}setTimeout(musIcon,50);}
-async function doAuth(e){e.preventDefault();const mail=$('aMail').value.trim().toLowerCase(),pw=$('aPass').value;let h='';
-  try{h=await hash(pw);}catch(_){h=btoa(unescape(encodeURIComponent(pw)));}
-  if(mode==='reg'){const un=($('aUser').value.trim()||mail.split('@')[0]).replace(/[^\w.]/g,'').slice(0,20);
-    if(S.users[mail]){$('aErr').textContent='Ese correo ya tiene cuenta. Inicia sesión.';return false;}
-    S.users[mail]={mail,user:un||'usuario',pw:h,tel:'',ff:'',bal:0,bonus:0,rec:[],ord:[],since:Date.now()};}
-  else{const u=S.users[mail];if(!u||u.pw!==h){$('aErr').textContent=u?'Contraseña incorrecta.':'No encontramos esa cuenta. Regístrate primero.';return false;}}
-  const rm=$('aRem').checked;S.rem=rm;try{if(rm)localStorage.setItem('vidalonRem',mail);else localStorage.removeItem('vidalonRem');sessionStorage.setItem('vidalonSes','1');}catch(_){}
-  S.cur=mail;save();enter();playMus();return false;}
-function logout(){S.cur=null;save();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
-function enter(){$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));}
+function authErr(e){const c=(e&&e.code)||'';return ({
+  'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No encontramos esa cuenta. Regístrate primero.',
+  'auth/email-already-in-use':'Ese correo ya tiene cuenta. Inicia sesión.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.',
+  'auth/invalid-email':'Ese correo no es válido.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.',
+  'auth/network-request-failed':'Sin conexión. Revisa tu internet.','auth/popup-blocked':'Tu navegador bloqueó la ventana de Google. Permite las ventanas emergentes.',
+  'auth/unauthorized-domain':'Este dominio no está autorizado en Firebase para Google.','auth/account-exists-with-different-credential':'Ese correo ya está registrado con contraseña. Entra con tu correo.'
+  }[c])||'No se pudo completar. Inténtalo de nuevo.';}
+function remember(m){try{if($('aRem').checked&&m)localStorage.setItem('vidalonRem',m);else if(!$('aRem').checked)localStorage.removeItem('vidalonRem');}catch(_){}}
+async function doAuth(e){e.preventDefault();if(!FB()){$('aErr').textContent='Conectando… inténtalo en unos segundos.';return false;}
+  const mail=$('aMail').value.trim().toLowerCase(),pw=$('aPass').value,b=$('authBtn');$('aErr').textContent='';b.disabled=true;
+  try{await FB().persist($('aRem').checked);
+    if(mode==='reg'){window.regName=($('aUser').value.trim()||mail.split('@')[0]).replace(/[^\w.]/g,'').slice(0,20)||'usuario';await FB().register(mail,pw);}
+    else await FB().login(mail,pw);
+    remember(mail);playMus();
+  }catch(err){$('aErr').textContent=authErr(err);}finally{b.disabled=false;}
+  return false;}
+async function googleAuth(){if(!FB())return toast('Conectando… inténtalo en unos segundos.');$('aErr').textContent='';
+  try{await FB().persist($('aRem').checked);const u=await FB().google();remember(u&&u.email);playMus();}
+  catch(err){if(!/popup-closed|cancelled-popup/.test(err.code||''))$('aErr').textContent=authErr(err);}}
+async function forgotPw(){const m=$('aMail').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(m)){$('aErr').textContent='Escribe tu correo arriba y vuelve a tocar "¿Olvidaste tu contraseña?".';return;}
+  try{await FB().reset(m);$('aErr').textContent='';toast('Te enviamos un correo para cambiar tu contraseña');}catch(e){$('aErr').textContent=authErr(e);}}
+function logout(){entered=false;if(FB())FB().logout();}
+function showAuth(){document.body.classList.remove('boot');entered=false;closeMod();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
+function enter(){document.body.classList.remove('boot');
+  document.querySelectorAll('.admx').forEach(x=>x.style.display=isAdm?'':'none');
+  if(entered){refresh();const v=location.hash.slice(1);if($('v-'+v)&&$('v-'+v).classList.contains('on'))render(v);return;}
+  entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));}
+// Llamado por el módulo de Firebase cada vez que cambian tus datos
+window.getME=()=>ME;window.setME=v=>(ME=v);window.setAdm=a=>{isAdm=!!a;};
+window.onFbUser=()=>{if(ME&&ME.balC!=null)enter();};
+window.onFbOut=()=>{ME=null;isAdm=false;showAuth();};
+window.onFbAdmin=()=>{const n=ADM.rec.filter(x=>x.st==='pend').length+ADM.ord.filter(x=>x.st==='proc').length;
+  const c=$('admCnt');c.textContent=n;c.style.display=n?'inline-block':'none';
+  if($('v-admin').classList.contains('on'))renderAdmin();};
+// Comprimir la captura para guardarla con la recarga
+function shrink(f){return new Promise(res=>{if(!f||!/^image\//.test(f.type))return res('');const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height,m=1100;if(w>m||h>m){const k=m/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+    let q=.75,d=cv.toDataURL('image/jpeg',q);while(d.length>850000&&q>.3){q-=.15;d=cv.toDataURL('image/jpeg',q);}res(d.length<890000?d:'');};
+    im.onerror=()=>res('');im.src=r.result;};r.onerror=()=>res('');r.readAsDataURL(f);});}
 
 /* ======== helpers ======== */
-const spent=u=>u.ord.reduce((s,o)=>s+o.total,0);
+const spent=u=>u.spent||0;
 function rankOf(u){const sp=spent(u);let r=RANKS[0];RANKS.forEach(x=>{if(sp>=x.min)r=x});return r;}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600);}
 function side(o){$('side').classList.toggle('on',o);$('ov').classList.toggle('on',o);}
-function go(v){if(!$('v-'+v))v='inicio';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+function go(v){if(!$('v-'+v)||(v==='admin'&&!isAdm))v='inicio';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   history.replaceState(null,'','#'+v);side(false);window.scrollTo(0,0);render(v);}
 document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
@@ -620,7 +676,7 @@ function refresh(){const u=U();if(!u)return;const r=rankOf(u);
   $('tBal').textContent=money(u.bal);$('tOff').textContent=r.off+'% OFF';
   $('tDate').textContent=new Date().toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'});
   $('nDot').style.display=u.rec.some(x=>x.st==='ok'&&!x.seen)?'block':'none';}
-function render(v){refresh();({productos:renderProducts,tutoriales:renderTuts,ranking:renderRanking,dashboard:renderDash,recargar:renderRec,rango:renderRank,historial:renderHist}[v]||(()=>{}))();}
+function render(v){refresh();({productos:renderProducts,tutoriales:renderTuts,ranking:renderRanking,dashboard:renderDash,recargar:renderRec,rango:renderRank,historial:renderHist,admin:renderAdmin}[v]||(()=>{}))();}
 
 /* ======== PRODUCTOS ======== */
 let cat='Todos';
@@ -656,10 +712,10 @@ function confirmBuy(){const u=U(),r=rankOf(u),p=buyP;let ff;
   if((p.qty&&p.field)||p.nofield){}else if(p.field){if(!new RegExp(p.field.re).test(ff)){$('bErr').textContent=p.field.err;return;}}
   else if(!/^\d{6,13}$/.test(ff)){$('bErr').textContent='Escribe un ID de Free Fire válido (6 a 13 números).';return;}
   const base=p.opts?p.opts[buyO].p:p.price;const tot=+((p.opts&&p.opts[buyO].s!=null)?p.opts[buyO].s*(1-r.off/100)*buyQ:toSol(p,base*(1-r.off/100)*buyQ)).toFixed(2);if(u.bal<tot)return drawBuy();
-  u.bal=+(u.bal-tot).toFixed(2);if(!p.field)u.ff=ff;p.stock=Math.max(0,p.stock-buyQ);
-  const o={id:'VD'+Date.now().toString().slice(-7),pid:p.id,name:p.name+(p.opts?' · '+p.opts[buyO].l:''),q:buyQ,total:tot,ff,at:Date.now(),st:'proc'};u.ord.unshift(o);save();
-  setTimeout(()=>{const x=U()&&U().ord.find(z=>z.id===o.id);if(x){x.st='ok';save();if($('v-historial').classList.contains('on'))renderHist();}},6000);
-  closeMod();refresh();renderProducts();toast('✅ Pedido '+o.id+' recibido. Lo verás en tu historial.');}
+  const totC=C(tot),bt=document.querySelector('#mc .btn-p');if(bt){bt.disabled=true;bt.textContent='Procesando…';}
+  FB().buy({pid:p.id,name:p.name+(p.opts?' · '+p.opts[buyO].l:''),q:buyQ,totalC:totC,ff},p.field||p.nofield?null:ff)
+   .then(code=>{closeMod();toast('✅ Pedido '+code+' recibido. Lo verás en tu historial.');})
+   .catch(e=>{console.error(e);$('bErr').textContent='No se pudo completar la compra. Revisa tu saldo e inténtalo de nuevo.';if(bt){bt.disabled=false;bt.textContent='Pagar con mi saldo';}});}
 
 /* ======== TUTORIALES ======== */
 function renderTuts(){$('tuts').innerHTML=TUTS.map(t=>`<div class="tc"><div class="tv"><span class="art">${t.art}</span><span class="play">${I('play')}</span></div>
@@ -682,20 +738,20 @@ setInterval(()=>{if($('v-ranking').classList.contains('on'))tick();},1000);
 
 /* ======== DASHBOARD ======== */
 function txRow(x){const rec=x.kind==='rec';const st=x.st==='ok'?['bg-g',rec?'Aprobada':'Entregado']:x.st==='no'?['bg-r','Rechazada']:['bg-y',rec?'Pendiente':'En proceso'];
-  return `<div class="tx"><span class="ic" style="color:${rec?'var(--green)':'var(--red)'}">${I(rec?'wallet':'cart')}</span><span><b>${rec?'Recarga '+x.met:x.name+(x.q>1?' x'+x.q:'')}</b><small>${new Date(x.at).toLocaleString('es-PE')} · ${rec?'Op. '+x.op:'Pedido '+x.id+(x.ff?' · '+((x.pid==='ipaios'||x.pid==='android'||x.pid==='pc')?'WhatsApp ':'ID ')+x.ff:'')}</small></span>
+  return `<div class="tx"><span class="ic" style="color:${rec?'var(--green)':'var(--red)'}">${I(rec?'wallet':'cart')}</span><span><b>${rec?'Recarga '+x.met:x.name+(x.q>1?' x'+x.q:'')}</b><small>${new Date(x.at).toLocaleString('es-PE')} · ${rec?'Op. '+x.op:'Pedido '+(x.code||x.id)+(x.ff?' · '+((x.pid==='ipaios'||x.pid==='android'||x.pid==='pc')?'WhatsApp ':'ID ')+x.ff:'')}</small></span>
   <span class="am" style="color:${rec?'var(--green)':'var(--txt)'}">${rec?'+':'−'}${money(rec?x.amt:x.total)}<br><span class="badge ${st[0]}">${st[1]}</span></span></div>`;}
 function renderDash(){const u=U();$('hola').textContent='¡Hola, '+u.user+'!';$('dBal').textContent=money(u.bal);$('dBon').textContent=money(u.bonus);
   $('dMail').textContent=u.mail;$('dTel').textContent=u.tel||'No registrado';$('dUser').textContent=u.user;
   const all=[...u.rec.map(x=>({...x,kind:'rec'})),...u.ord.map(x=>({...x,kind:'ord'}))].sort((a,b)=>b.at-a.at).slice(0,6);
   $('dTx').innerHTML=all.length?all.map(txRow).join(''):`<div class="empty"><div class="ic">${I('cart')}</div><b>Sin transacciones recientes</b><small>Cuando haya movimientos de saldo aparecerán aquí.</small></div>`;
-  u.rec.forEach(x=>{if(x.st==='ok')x.seen=1});save();refresh();}
+  const ns=u.rec.filter(x=>x.st==='ok'&&!x.seen).map(x=>x._id);if(ns.length)FB().seen(ns);refresh();}
 function editField(f){const u=U();const lab={mail:'tu nuevo correo',tel:'tu número de teléfono',user:'tu nuevo usuario',ff:'tu ID de Free Fire'}[f];
   const v=prompt('Escribe '+lab+':',f==='mail'?u.mail:f==='user'?u.user:(u[f]||''));if(v===null)return;const t=v.trim();if(!t)return;
   if(f==='ff'&&!/^\d{6,13}$/.test(t))return toast('El ID debe tener de 6 a 13 números');
   if(f==='tel'&&!/^\+?[\d\s]{7,15}$/.test(t))return toast('Número no válido');
-  if(f==='mail'){if(!/^\S+@\S+\.\S+$/.test(t))return toast('Correo no válido');const k=t.toLowerCase();if(S.users[k]&&k!==S.cur)return toast('Ese correo ya está en uso');
-    delete S.users[S.cur];u.mail=k;S.users[k]=u;S.cur=k;} else if(f==='user')u.user=t.replace(/[^\w.]/g,'').slice(0,20)||u.user; else u[f]=t;
-  save();renderDash();toast('Datos actualizados');}
+  if(f==='mail')return toast('Tu correo no se puede cambiar. Escríbenos por WhatsApp si lo necesitas.');
+  const val=f==='user'?(t.replace(/[^\w.]/g,'').slice(0,20)||u.user):t;
+  FB().profile({[f]:val}).then(()=>toast('Datos actualizados'),()=>toast('No se pudo guardar. Inténtalo de nuevo.'));}
 
 /* ======== RECARGAR ======== */
 const METHODS=[
@@ -763,11 +819,14 @@ function hePagado(m){intlM=m;
   <small class="mp" style="display:block;margin-top:6px">Sube la captura o PDF de tu pago.</small>
   <label class="lbl">NOTAS OPCIONALES</label><textarea class="inp" id="iNota" rows="4" maxlength="300" style="resize:vertical;color:var(--txt);font:inherit;font-size:15px"></textarea></div>
   <div class="mbtns"><button type="button" class="btn-k" onclick="openMetodo()">Cancelar</button><button type="button" class="btn-p" onclick="sendIntl()">Enviar comprobante</button></div>`;}
-function sendIntl(){const f=document.querySelector('#mc input[type=file]').files[0];if(!f)return toast('Selecciona tu comprobante');
-  const u=U(),p=PAISES[intlP],nota=$('iNota').value.trim(),mt=`Internacional (${intlP} · ${intlM})`,amt=+(intlUsd*CONFIG.tipoCambio).toFixed(2);
-  const r={id:'R'+Date.now(),met:mt,amt,op:'WhatsApp',at:Date.now(),st:'pend'};u.rec.unshift(r);save();
-  window.open(waLink(`Hola VIDALON STORE 👋 Envié una recarga internacional:\nUsuario: ${u.user}\nPaís: ${intlP}\nMétodo: ${intlM}\nMonto: $${intlUsd.toFixed(2)} USD (${locF(intlUsd*p.tc)} ${p.cur})${nota?'\nNotas: '+nota:''}\nTe adjunto el comprobante 👇`),'_blank');
-  closeMod();met=null;renderRec();refresh();toast('Comprobante registrado. Envíalo por WhatsApp para que lo revisemos.');}
+async function sendIntl(){const f=document.querySelector('#mc input[type=file]').files[0];if(!f)return toast('Selecciona tu comprobante');
+  const u=U(),p=PAISES[intlP],nota=$('iNota').value.trim(),mt=`Internacional (${intlP} · ${intlM})`,amtC=C(intlUsd*CONFIG.tipoCambio),bt=document.querySelector('#mc .btn-p');
+  const w=window.open('about:blank','_blank');bt.disabled=true;bt.textContent='Enviando…';
+  try{const img=await shrink(f);await FB().recharge({met:mt,amtC,usd:intlUsd,op:'WhatsApp',nota,pais:intlP},img);}
+  catch(e){console.error(e);if(w)w.close();bt.disabled=false;bt.textContent='Enviar comprobante';return toast('No se pudo enviar. Revisa tu internet e inténtalo de nuevo.');}
+  const msg=waLink(`Hola VIDALON STORE 👋 Envié una recarga internacional:\nUsuario: ${u.user}\nCorreo: ${u.mail}\nPaís: ${intlP}\nMétodo: ${intlM}\nMonto: $${intlUsd.toFixed(2)} USD (${locF(intlUsd*p.tc)} ${p.cur})${nota?'\nNotas: '+nota:''}\nTe adjunto el comprobante 👇`);
+  if(w)w.location.href=msg;else window.open(msg,'_blank');
+  closeMod();met=null;renderRec();refresh();toast('Comprobante enviado. Te avisaremos cuando se apruebe.');}
 function drawIntl(){const p=PAISES[intlP];
   $('rN').innerHTML=!(p&&intlM)?`<button type="button" class="btn-p" style="margin-top:8px" onclick="openPais()">🌎 Seleccionar país</button>`:
   `<div class="psel">${flag(p.f,30)}<span><b>${intlP} · ${intlM}</b><small>${p.cur} · $1 USD = ${fmtN(p.tc)} ${p.cur}</small></span><button type="button" onclick="openPais()">Cambiar</button></div>`;}
@@ -787,14 +846,51 @@ function rAmtS(){const v=+$('rAmt').value,p=met==='intl'&&PAISES[intlP];$('rAmtS
 function sendRecharge(e){e.preventDefault();const u=U(),usd=+$('rAmt').value,amt=usd*CONFIG.tipoCambio,op=$('rOp').value.trim();
   if(!(usd>=15))return toast('El monto mínimo es $15.00'),false;
   if(met==='intl'&&!(intlP&&intlM))return toast('Elige tu país y método de pago'),false;
-  const m=METHODS.find(x=>x.k===met);const mt=met==='intl'?`Internacional (${intlP} · ${intlM})`:m.t;const r={id:'R'+Date.now(),met:mt,amt:+amt.toFixed(2),op,at:Date.now(),st:'pend'};u.rec.unshift(r);save();
-  // DEMO: aprobación automática a los 8 segundos (en la versión real la aprueba el administrador)
-  setTimeout(()=>{const uu=U();if(!uu)return;const x=uu.rec.find(z=>z.id===r.id);if(x&&x.st==='pend'){x.st='ok';uu.bal=+(uu.bal+x.amt).toFixed(2);save();refresh();toast('💰 Recarga aprobada: +'+money(x.amt));
-    const cur=location.hash.slice(1);if(['recargar','dashboard','productos'].includes(cur))render(cur);}},8000);
-  $('rform').reset();$('rAmtS').textContent='';$('rFile').textContent='Toca para subir tu captura';$('rform').classList.remove('on');met=null;renderRec();refresh();
-  toast('Comprobante enviado. Lo revisaremos en breve.');
-  window.open(waLink(`Hola VIDALON STORE 👋 Envié una recarga:\nUsuario: ${u.user}\nMétodo: ${mt}\nMonto: $${usd.toFixed(2)} (≈ ${money(amt)})\nOperación: ${op}\nTe adjunto la captura 👇`),'_blank');
+  const m=METHODS.find(x=>x.k===met);const mt=met==='intl'?`Internacional (${intlP} · ${intlM})`:m.t;
+  const f=document.querySelector('#rform input[type=file]').files[0],bt=document.querySelector('#rform .btn-p');
+  const w=window.open('about:blank','_blank');bt.disabled=true;
+  (async()=>{try{const img=await shrink(f);await FB().recharge({met:mt,amtC:C(amt),usd,op,nota:'',pais:''},img);}
+    catch(err){console.error(err);if(w)w.close();bt.disabled=false;return toast('No se pudo enviar. Revisa tu internet e inténtalo de nuevo.');}
+    bt.disabled=false;
+    const msg=waLink(`Hola VIDALON STORE 👋 Envié una recarga:\nUsuario: ${u.user}\nCorreo: ${u.mail}\nMétodo: ${mt}\nMonto: $${usd.toFixed(2)} (≈ ${money(amt)})\nOperación: ${op}\nTe adjunto la captura 👇`);
+    if(w)w.location.href=msg;else window.open(msg,'_blank');
+    $('rform').reset();$('rAmtS').textContent='';$('rFile').textContent='Toca para subir tu captura';$('rform').classList.remove('on');met=null;renderRec();refresh();
+    toast('Comprobante enviado. Te avisaremos cuando se apruebe.');})();
   return false;}
+
+/* ======== PANEL DE DUEÑO ======== */
+const ADM=window.ADM={rec:[],ord:[],users:{}};let aT='Recargas';
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fdt=t=>new Date(t).toLocaleString('es-PE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function stB(st,rec){const x=st==='ok'?['bg-g',rec?'Aprobada':'Entregado']:st==='no'?['bg-r',rec?'Rechazada':'Rechazado']:['bg-y',rec?'Pendiente':'En proceso'];return `<span class="badge ${x[0]}">${x[1]}</span>`;}
+function minPrice(o){const p=PRODUCTS.find(x=>x.id===o.pid);if(!p)return 0;const op=p.opts&&p.opts.find(x=>o.name.endsWith(' · '+x.l));const base=op?op.p:p.price;
+  return toSol(p,base*(1-Math.max(...RANKS.map(r=>r.off))/100)*o.q);}
+function renderAdmin(){if(!isAdm)return;const tabs={Recargas:ADM.rec.filter(x=>x.st==='pend').length,Pedidos:ADM.ord.filter(x=>x.st==='proc').length,Usuarios:0};
+  $('aTabs').innerHTML=Object.keys(tabs).map(k=>`<button class="${k===aT?'on':''}" onclick="aT='${k}';renderAdmin()">${k}${tabs[k]?' ('+tabs[k]+')':''}</button>`).join('');
+  const us=Object.values(ADM.users);
+  $('aRP').textContent=tabs.Recargas;$('aPP').textContent=tabs.Pedidos;$('aUN').textContent=us.length;$('aSB').textContent=money(us.reduce((s,x)=>s+(x.balC||0),0)/100);
+  const q=$('aq').value.trim().toLowerCase(),has=t=>!q||t.toLowerCase().includes(q);let h='';
+  if(aT==='Recargas'){const l=ADM.rec.filter(x=>has([x.user,x.mail,x.met,x.op,x.nota].join(' '))).sort((a,b)=>(a.st==='pend'?0:1)-(b.st==='pend'?0:1)||b.at-a.at);
+    h=l.map(x=>`<div class="adm"><div class="athumb" onclick="admImg('${x._id}')">${x.hasImg?'Ver<br>captura':'Sin<br>captura'}</div>
+      <div class="ai"><b>${esc(x.user)} · $${Number(x.usd||0).toFixed(2)} USD</b><small>${esc(x.mail)}</small><small>${esc(x.met)} · Op: ${esc(x.op)} · ${fdt(x.at)}</small>${x.nota?`<small>📝 ${esc(x.nota)}</small>`:''}</div>
+      <div class="aa"><span class="am" style="color:var(--green)">+${money(x.amtC/100)}</span>${stB(x.st,1)}
+      ${x.st==='pend'?`<div class="ab2"><button class="ab ok" onclick="admDo(this,'approve','${x._id}')">✅ Aprobar</button><button class="ab no" onclick="admDo(this,'rejectRec','${x._id}')">❌ Rechazar</button></div>`:''}</div></div>`).join('');}
+  else if(aT==='Pedidos'){const l=ADM.ord.filter(x=>has([x.user,x.mail,x.name,x.code,x.ff].join(' '))).sort((a,b)=>(a.st==='proc'?0:1)-(b.st==='proc'?0:1)||b.at-a.at);
+    h=l.map(x=>{const sus=x.totalC/100<minPrice(x)-0.05;return `<div class="adm"><div class="ai"><b>${esc(x.name)}${x.q>1?' x'+x.q:''}</b><small>${esc(x.user)} · ${esc(x.mail)}</small>
+      <small>Pedido ${esc(x.code)} · ${fdt(x.at)}${x.ff?' · '+(PRODUCTS.find(p=>p.id===x.pid&&p.field)?'WhatsApp ':'ID ')+esc(x.ff):''}</small>${sus?`<small class="warn">⚠️ Pagó menos que el precio mínimo (${money(minPrice(x))}). Revisa antes de entregar.</small>`:''}</div>
+      <div class="aa"><span class="am">−${money(x.totalC/100)}</span>${stB(x.st,0)}
+      ${x.st==='proc'?`<div class="ab2"><button class="ab ok" onclick="admDo(this,'deliver','${x._id}')">✅ Entregado</button><button class="ab no" onclick="admDo(this,'rejectOrd','${x._id}')">❌ Rechazar y devolver</button></div>`:''}</div></div>`}).join('');}
+  else{const l=us.filter(x=>has([x.user,x.mail,x.tel].join(' '))).sort((a,b)=>(b.since||0)-(a.since||0));
+    h=l.map(x=>`<div class="adm"><div class="ai"><b>${esc(x.user)}</b><small>${esc(x.mail)}${x.tel?' · '+esc(x.tel):''}</small><small>Cliente desde ${new Date(x.since||0).toLocaleDateString('es-PE')} · Gastado ${money((x.spentC||0)/100)}</small></div>
+      <div class="aa"><span class="am" style="color:var(--green)">${money((x.balC||0)/100)}</span><div class="ab2"><button class="ab" onclick="admAdj('${x._id}')">Ajustar saldo</button></div></div></div>`).join('');}
+  $('aList').innerHTML=h||`<div class="empty"><div class="ic">${I('list')}</div><b>No hay nada aquí todavía</b><small>Cuando tus clientes recarguen o compren, aparecerá en esta lista.</small></div>`;}
+async function admDo(b,act,id){const msg={approve:'¿Aprobar esta recarga y sumar el saldo al cliente?',rejectRec:'¿Rechazar esta recarga?',deliver:'¿Marcar este pedido como entregado?',rejectOrd:'¿Rechazar este pedido y devolver el saldo al cliente?'}[act];
+  if(!confirm(msg))return;b.disabled=true;try{await FB()[act](id);toast('Listo ✅');}catch(e){console.error(e);b.disabled=false;toast('No se pudo: '+(e.message||'error'));}}
+async function admAdj(uid){const x=ADM.users[uid];const v=prompt(`Saldo actual de ${x.user}: ${money((x.balC||0)/100)}\n\nEscribe cuánto SUMAR en soles (usa − para restar). Ej: 20 o -5`);if(v===null)return;
+  const n=parseFloat(v.replace(',','.'));if(!isFinite(n)||!n)return toast('Monto no válido');try{await FB().adjust(uid,C(n));toast('Saldo actualizado');}catch(e){toast('No se pudo: '+(e.message||'error'));}}
+async function admImg(id){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">Cargando…</p>`;$('mod').classList.add('on');
+  try{const d=await FB().receipt(id);$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3>${d?`<img src="${d}" style="width:100%;border-radius:14px;margin-top:10px">`:'<p class="mp">Este cliente no subió captura (o subió un PDF). Pídesela por WhatsApp.</p>'}`;}
+  catch(e){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">No se pudo cargar.</p>`;}}
 
 /* ======== RANGO ======== */
 function renderRank(){const u=U(),r=rankOf(u),sp=spent(u),i=RANKS.indexOf(r),nx=RANKS[i+1];
@@ -817,15 +913,112 @@ function renderHist(){const u=U();const tabs=['Todas','Entregadas','En proceso']
   $('hTabs').innerHTML=tabs.map(t=>`<button class="${t===hT?'on':''}" onclick="hT='${t}';renderHist()">${t}</button>`).join('');
   $('hT').textContent=u.ord.length;$('hE').textContent=u.ord.filter(o=>o.st==='ok').length;$('hP').textContent=u.ord.filter(o=>o.st==='proc').length;
   const q=$('hq').value.trim().toLowerCase();
-  const l=u.ord.filter(o=>(hT==='Todas'||(hT==='Entregadas'?o.st==='ok':o.st==='proc'))&&(o.name+' '+o.id+' '+o.ff).toLowerCase().includes(q));
+  const l=u.ord.filter(o=>(hT==='Todas'||(hT==='Entregadas'?o.st==='ok':o.st==='proc'))&&(o.name+' '+o.code+' '+o.ff).toLowerCase().includes(q));
   $('hList').innerHTML=l.length?l.map(o=>txRow({...o,kind:'ord'})).join(''):`<div class="empty"><div class="ic">${I('list')}</div><b>Sin compras registradas</b><small>Cuando compres, tus pedidos aparecerán aquí.</small><br><br><a class="lnk" onclick="go('productos')" style="cursor:pointer">Ir a productos</a></div>`;}
 
 /* ======== init ======== */
 (function(){const d=$('dots');for(let i=0;i<26;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.animationDelay=(-Math.random()*9)+'s';d.appendChild(e);}})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMod();});
 window.addEventListener('hashchange',()=>{if(U())go(location.hash.slice(1));});
-try{if(S.cur&&S.rem===false&&!sessionStorage.getItem('vidalonSes')){S.cur=null;save();}const rm=localStorage.getItem('vidalonRem');if(rm)$('aMail').value=rm;}catch(_){}
-if(U())enter();
+try{const rm=localStorage.getItem('vidalonRem');if(rm)$('aMail').value=rm;}catch(_){}
+setTimeout(()=>{if(document.body.classList.contains('boot')){showAuth();if(!FB())$('aErr').textContent='No se pudo conectar. Revisa tu internet y recarga la página.';}},9000);
+</script>
+<script type="module">
+/* ======== FIREBASE ======== */
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,
+  sendPasswordResetEmail,signOut,setPersistence,browserLocalPersistence,browserSessionPersistence,connectAuthEmulator} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {getFirestore,connectFirestoreEmulator,doc,getDoc,setDoc,updateDoc,deleteDoc,onSnapshot,collection,query,where,orderBy,limit,
+  writeBatch,runTransaction} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+const firebaseConfig={
+  apiKey:"AIzaSyD21JHn1MYrRvRT6I39nrMGcsrsj0Z5dNE",
+  authDomain:"vidalon-store.firebaseapp.com",
+  projectId:"vidalon-store",
+  storageBucket:"vidalon-store.firebasestorage.app",
+  messagingSenderId:"60010458614",
+  appId:"1:60010458614:web:f810e8d7b7876abc21ebd7"
+};
+const ADMIN_MAIL='vidacherx@gmail.com';   // correo del dueño (entra con Google)
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);auth.languageCode='es';
+const db=getFirestore(app);
+if(window.__EMU){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectFirestoreEmulator(db,'127.0.0.1',8080);}
+
+let subs=[],uid=null;
+const off=()=>{subs.forEach(f=>f());subs=[];};
+const code=id=>'VD'+id.slice(0,7).toUpperCase();
+const mapRec=d=>{const x=d.data();return {...x,_id:d.id,id:d.id,amt:x.amtC/100};};
+const mapOrd=d=>{const x=d.data();return {...x,_id:d.id,id:code(d.id),code:code(d.id),total:x.totalC/100};};
+const sortAt=a=>a.sort((x,y)=>y.at-x.at);
+
+onAuthStateChanged(auth,async u=>{
+  off();uid=null;
+  if(!u){window.onFbOut();return;}
+  uid=u.uid;
+  const ref=doc(db,'users',u.uid);
+  try{
+    const s=await getDoc(ref);
+    if(!s.exists()){
+      const nm=(window.regName||u.displayName||(u.email||'').split('@')[0]||'usuario').normalize('NFD').replace(/[^\w.]/g,'').slice(0,20)||'usuario';
+      await setDoc(ref,{mail:(u.email||'').toLowerCase(),user:nm,tel:'',ff:'',balC:0,bonusC:0,spentC:0,since:Date.now()});
+    }
+  }catch(e){console.error('perfil',e);}
+  window.regName='';
+  const adm=(u.email||'').toLowerCase()===ADMIN_MAIL&&u.emailVerified;
+  window.setAdm(adm);
+  const me=()=>window.getME()||window.setME({rec:[],ord:[]});
+  subs.push(onSnapshot(ref,s=>{const d=s.data();if(!d)return;Object.assign(me(),{uid:u.uid,mail:d.mail,user:d.user,tel:d.tel||'',ff:d.ff||'',
+    balC:d.balC,spentC:d.spentC,bal:d.balC/100,bonus:(d.bonusC||0)/100,spent:d.spentC/100,since:d.since});window.onFbUser();},e=>console.error('user',e)));
+  let prev=null;
+  subs.push(onSnapshot(query(collection(db,'recargas'),where('uid','==',u.uid)),s=>{
+    const l=sortAt(s.docs.map(mapRec));
+    if(prev)l.forEach(x=>{if(x.st!=='pend'&&prev[x._id]==='pend')window.toast(x.st==='ok'?'💰 Recarga aprobada: +S/ '+x.amt.toFixed(2):'❌ Tu recarga fue rechazada. Escríbenos por WhatsApp.');});
+    prev=Object.fromEntries(l.map(x=>[x._id,x.st]));me().rec=l;window.onFbUser();},e=>console.error('rec',e)));
+  subs.push(onSnapshot(query(collection(db,'pedidos'),where('uid','==',u.uid)),s=>{me().ord=sortAt(s.docs.map(mapOrd));window.onFbUser();},e=>console.error('ord',e)));
+  if(adm){
+    const A=window.ADM;
+    subs.push(onSnapshot(query(collection(db,'recargas'),orderBy('at','desc'),limit(300)),s=>{A.rec=s.docs.map(mapRec);window.onFbAdmin();},e=>console.error('arec',e)));
+    subs.push(onSnapshot(query(collection(db,'pedidos'),orderBy('at','desc'),limit(300)),s=>{A.ord=s.docs.map(mapOrd);window.onFbAdmin();},e=>console.error('aord',e)));
+    subs.push(onSnapshot(collection(db,'users'),s=>{A.users=Object.fromEntries(s.docs.map(d=>[d.id,{...d.data(),_id:d.id}]));window.onFbAdmin();},e=>console.error('ausr',e)));
+  }
+});
+
+const ME=()=>window.getME();
+window.VFB={
+  persist:r=>setPersistence(auth,r?browserLocalPersistence:browserSessionPersistence),
+  register:(m,p)=>createUserWithEmailAndPassword(auth,m,p),
+  login:(m,p)=>signInWithEmailAndPassword(auth,m,p),
+  google:async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return (await signInWithPopup(auth,p)).user;},
+  reset:m=>sendPasswordResetEmail(auth,m),
+  logout:()=>signOut(auth),
+  profile:d=>updateDoc(doc(db,'users',uid),d),
+  seen:ids=>Promise.all(ids.map(id=>updateDoc(doc(db,'recargas',id),{seen:true}).catch(()=>{}))),
+  // Compra: el pedido y el descuento de saldo se guardan juntos (o no se guarda nada)
+  buy:async(o,ffUser)=>{const m=ME();if(m.balC<o.totalC)throw new Error('saldo');
+    const ref=doc(collection(db,'pedidos')),b=writeBatch(db);
+    b.set(ref,{...o,uid,mail:m.mail,user:m.user,at:Date.now(),st:'proc'});
+    const up={balC:m.balC-o.totalC,spentC:m.spentC+o.totalC,lastOrd:ref.id};if(ffUser&&ffUser!==m.ff)up.ff=ffUser;
+    b.update(doc(db,'users',uid),up);await b.commit();return code(ref.id);},
+  recharge:async(r,img)=>{const m=ME(),ref=doc(collection(db,'recargas'));
+    if(img)await setDoc(doc(db,'comprobantes',ref.id),{uid,img});
+    await setDoc(ref,{...r,uid,mail:m.mail,user:m.user,at:Date.now(),st:'pend',hasImg:!!img});return ref.id;},
+  // ----- solo dueño -----
+  approve:id=>runTransaction(db,async t=>{const r=doc(db,'recargas',id),s=await t.get(r);if(!s.exists()||s.data().st!=='pend')throw new Error('Ya fue revisada');
+    const x=s.data(),ur=doc(db,'users',x.uid),us=await t.get(ur);if(!us.exists())throw new Error('El usuario no existe');
+    t.update(r,{st:'ok',revAt:Date.now()});t.update(ur,{balC:(us.data().balC||0)+x.amtC});}),
+  rejectRec:id=>runTransaction(db,async t=>{const r=doc(db,'recargas',id),s=await t.get(r);if(!s.exists()||s.data().st!=='pend')throw new Error('Ya fue revisada');
+    t.update(r,{st:'no',revAt:Date.now()});}),
+  deliver:id=>runTransaction(db,async t=>{const r=doc(db,'pedidos',id),s=await t.get(r);if(!s.exists()||s.data().st!=='proc')throw new Error('Ya fue revisado');
+    t.update(r,{st:'ok',revAt:Date.now()});}),
+  rejectOrd:id=>runTransaction(db,async t=>{const r=doc(db,'pedidos',id),s=await t.get(r);if(!s.exists()||s.data().st!=='proc')throw new Error('Ya fue revisado');
+    const x=s.data(),ur=doc(db,'users',x.uid),us=await t.get(ur),d=us.data()||{};
+    t.update(r,{st:'no',revAt:Date.now()});if(us.exists())t.update(ur,{balC:(d.balC||0)+x.totalC,spentC:Math.max(0,(d.spentC||0)-x.totalC)});}),
+  adjust:(id,dC)=>runTransaction(db,async t=>{const ur=doc(db,'users',id),us=await t.get(ur);const nb=(us.data().balC||0)+dC;if(nb<0)throw new Error('El saldo no puede quedar negativo');
+    t.update(ur,{balC:nb});}),
+  receipt:async id=>{const s=await getDoc(doc(db,'comprobantes',id));return s.exists()?s.data().img:'';}
+};
 </script>
 </body>
 </html>
