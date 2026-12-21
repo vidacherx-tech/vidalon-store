@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIDALON STORE</title>
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{
+  --bg:#08070a; --bg2:#0e0b10; --panel:#130d12; --panel2:#1a1117; --line:#2a1a22; --line2:#3a2230;
+  --txt:#f3eef1; --muted:#9a8a93; --dim:#6b5a63;
+  --red:#ff2b44; --red2:#ff5a3c; --redsoft:rgba(255,43,68,.12);
+  --gold:#ffb53b; --green:#2fe39a; --pink:#ff6f91; --vio:#b98cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);
+  background-image:radial-gradient(circle at 15% 0%,rgba(255,43,68,.10),transparent 40%),radial-gradient(circle at 100% 100%,rgba(255,90,60,.08),transparent 45%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:var(--txt)}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand{font-weight:900;letter-spacing:2px;font-size:16px;line-height:1;white-space:nowrap}
+.side .brand{font-size:14.5px;letter-spacing:1.5px}
+.brand span{color:var(--red)}
+.logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.logo img{width:46px;height:46px;object-fit:contain}
+.auth-logo{width:min(340px,80vw);margin-bottom:6px;filter:drop-shadow(0 0 30px rgba(255,31,61,.25))}
+.hero-logo{width:min(560px,92%);display:block;margin:-30px auto -6px;filter:drop-shadow(0 0 40px rgba(255,31,61,.25))}
+.dots{position:fixed;inset:0;pointer-events:none;z-index:0}
+.dots i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--red);opacity:.35;animation:fl 9s linear infinite}
+@keyframes fl{from{transform:translateY(0)}to{transform:translateY(-60px);opacity:0}}
+
+/* ---------- auth ---------- */
+#auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 16px;position:relative;z-index:1}
+.auth-t{font-weight:900;font-size:clamp(34px,6vw,48px);letter-spacing:3px;text-align:center;line-height:1.05}
+.auth-t span{color:var(--red);text-shadow:0 0 24px rgba(255,43,68,.5)}
+.auth-s{color:var(--muted);margin:10px 0 26px;font-size:15px;text-align:center}
+.auth-card{width:min(430px,100%);background:linear-gradient(180deg,rgba(26,14,20,.9),rgba(15,9,12,.95));border:1px solid var(--line2);border-radius:22px;padding:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,43,68,.05)}
+.btn-g{width:100%;padding:13px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);font-weight:700;display:flex;gap:10px;align-items:center;justify-content:center}
+.sep{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;letter-spacing:1px;margin:20px 0;font-weight:700}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--line)}
+.lbl{display:block;font-size:12px;font-weight:800;letter-spacing:1px;color:#c9b9c1;margin:14px 0 8px}
+.inp{width:100%;padding:14px 16px;border-radius:14px;background:#0b070a;border:1px solid var(--line);outline:none}
+.inp:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,43,68,.15)}
+.pw{position:relative}.pw button{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.forgot{display:block;text-align:right;color:var(--red);font-size:13px;font-weight:700}
+.remrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.rem{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--txt);cursor:pointer;user-select:none}
+.rem input{position:absolute;opacity:0;pointer-events:none}
+.rem span{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);background:#0d080b;display:grid;place-items:center;transition:.15s}
+.rem input:checked+span{background:var(--red);border-color:var(--red)}
+.rem input:checked+span::after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.rem input:focus-visible+span{box-shadow:0 0 0 3px #ff2d4a55}
+.btn-p{width:100%;padding:15px;border-radius:14px;font-weight:800;letter-spacing:.5px;color:#fff;margin-top:20px;
+  background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px rgba(255,43,68,.35)}
+.btn-p:hover{filter:brightness(1.08)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btn-s{padding:12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center}
+.auth-f{margin-top:22px;color:var(--muted);font-size:14px}.auth-f a{color:var(--red);font-weight:800;cursor:pointer}
+.err{color:#ff8a98;font-size:13px;margin-top:10px;min-height:16px}
+.demo{margin-top:16px;padding:10px 12px;border-radius:12px;background:var(--redsoft);border:1px dashed #5a2030;color:#e8c9d0;font-size:12.5px;line-height:1.45}
+
+/* ---------- app ---------- */
+#app{display:none;min-height:100vh;position:relative;z-index:1}
+.side{position:fixed;left:0;top:0;bottom:0;width:240px;background:rgba(12,8,11,.92);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transition:transform .25s}
+.side-h{display:flex;gap:12px;align-items:center;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.side-h small{display:block;color:var(--muted);font-size:12px;margin-top:4px;letter-spacing:0;font-weight:500}
+.nav{padding:14px 12px;flex:1;overflow:auto}
+.nav h6{font-size:11px;letter-spacing:1.6px;color:var(--dim);margin:14px 8px 10px;font-weight:800}
+.nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;color:#cdbfc6;font-weight:600;font-size:15px;margin-bottom:4px;cursor:pointer;border:1px solid transparent}
+.nav a:hover{background:#170e14}
+.nav a.on{color:#fff;background:linear-gradient(90deg,rgba(255,43,68,.18),rgba(255,43,68,.04));border-color:rgba(255,43,68,.45);box-shadow:inset 3px 0 0 var(--red)}
+.nav a.on svg{color:var(--red)}
+.side-u{border-top:1px solid var(--line);padding:14px 16px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#1d0f15;border:1px solid #4a1622;color:var(--red)}
+.side-u b{display:block;font-size:14px}.side-u small{color:var(--muted);font-size:12px}
+.main{margin-left:240px;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 22px;background:rgba(8,7,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chip{display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:#0f0a0d;font-size:14px;font-weight:600;color:#d8cad1;white-space:nowrap}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:#cdbfc6;background:#0f0a0d;position:relative}
+.ib .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.sp{flex:1}
+.bal{color:var(--red);border-color:rgba(255,43,68,.45);font-weight:800}
+.off{color:var(--green);border-color:rgba(47,227,154,.35);font-weight:800}
+.burger{display:none}
+.wrap{padding:24px 22px 60px;max-width:1400px}
+.view{display:none;animation:in .3s ease}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hd{border:1px solid var(--line);border-radius:22px;padding:30px 26px;margin-bottom:22px;
+  background:linear-gradient(180deg,rgba(26,14,20,.6),rgba(14,9,12,.6)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.02) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.02) 31px 32px)}
+.hd small{letter-spacing:4px;font-weight:800;color:var(--dim);font-size:13px}
+.hd h1{font-size:clamp(28px,4vw,38px);font-weight:900;letter-spacing:-1px;margin-top:6px}
+.hd p{color:var(--muted);margin-top:10px}
+.pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pill{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--line2);color:var(--muted)}
+.pill.r{color:var(--red);border-color:rgba(255,43,68,.45);background:var(--redsoft)}
+/* home */
+.hero{text-align:center;padding:70px 20px 60px;border:1px solid var(--line);border-radius:26px;margin-bottom:28px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,43,68,.18),transparent 60%),linear-gradient(180deg,#140b10,#0d080b)}
+.hero .big{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;margin:0 auto 22px;background:#1d0d14;border:1px solid #5a1a2a;color:var(--red);box-shadow:0 0 30px rgba(255,43,68,.3)}
+.hero .big svg{width:32px;height:32px}
+.hero h1{font-size:clamp(38px,7vw,64px);font-weight:900;letter-spacing:-2px}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--muted);max-width:620px;margin:16px auto 28px;line-height:1.6;font-size:17px}
+.hbtn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.b1{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px rgba(255,43,68,.35)}
+.b2{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:12px;font-weight:800;background:#150c11;border:1px solid var(--line2)}
+.sec-t{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:1px;color:#e4d6dd;margin:4px 0 16px;font-size:15px}
+.sec-t svg{color:var(--red)}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.qa a{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.2s}
+.qa a:hover{border-color:rgba(255,43,68,.5);transform:translateY(-2px)}
+.qa .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#1d0d14;border:1px solid #4a1622;color:var(--red)}
+.qa b{display:block}.qa small{color:var(--muted);font-size:13px}
+.qa .ar{margin-left:auto;color:var(--dim)}
+/* products */
+.tools{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.search input{flex:1;background:none;border:0;outline:none;padding:14px 0}
+.tg{display:flex;gap:6px;padding:5px;border-radius:14px;border:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.tg button{padding:9px 14px;border-radius:10px;font-weight:700;color:var(--muted);font-size:14px}
+.tg button.on{background:var(--redsoft);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,43,68,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.pc{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.pc:hover{border-color:rgba(255,43,68,.5);transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.pi{height:160px;display:grid;place-items:center;position:relative;overflow:hidden}
+.pi img{max-width:72%;max-height:78%;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6));position:relative}
+.pi .lab{position:absolute;left:14px;top:12px;font-weight:900;font-size:13px;letter-spacing:1px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.pi .art{font-size:64px;position:relative}
+.pb{padding:16px;display:flex;flex-direction:column;flex:1}
+.pb h3{font-size:17px;font-weight:900;letter-spacing:.2px}
+.pb .pf{color:var(--muted);font-size:13.5px;margin-top:4px;min-height:20px}
+.pr{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:auto;padding-top:14px;margin-bottom:14px}
+.pr b{font-size:22px;color:var(--red);font-weight:900}
+.pr s{color:var(--dim);font-size:13px;margin-left:6px}
+.stk{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;color:var(--green);background:rgba(47,227,154,.1);border:1px solid rgba(47,227,154,.25)}
+.stk.no{color:#ff8a98;background:rgba(255,43,68,.1);border-color:rgba(255,43,68,.3)}
+.buy{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2))}
+.buy[disabled]{opacity:.4;cursor:not-allowed}
+/* tutorials */
+.tc{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+.tv{height:180px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#2a0a12,#0d0609)}
+.tv .art{font-size:70px;opacity:.9}
+.tv .play{position:absolute;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);border:2px solid #fff}
+.tb{padding:16px}
+.tb .tag{display:inline-block;font-size:11.5px;letter-spacing:1px;font-weight:800;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.tb h3{margin:12px 0 4px;font-weight:900}
+.tb p{color:var(--dim);font-size:13.5px}
+.tb .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.ol{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;font-weight:800;font-size:14px;border:1px solid rgba(255,43,68,.45);color:var(--red)}
+.ol.y{border-color:rgba(255,181,59,.45);color:var(--gold)}
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.st{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel)}
+.st .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--red);margin-bottom:14px}
+.st small{display:block;letter-spacing:1.5px;font-weight:800;font-size:11.5px;color:var(--dim)}
+.st b{display:block;font-size:28px;font-weight:900;margin-top:4px}
+.c-r{color:var(--red)}.c-g{color:var(--green)}.c-y{color:var(--gold)}.c-p{color:var(--pink)}.c-v{color:var(--vio)}
+.bc-y{border-color:rgba(255,181,59,.35)}.bc-g{border-color:rgba(47,227,154,.3)}.bc-r{border-color:rgba(255,43,68,.4)}
+.empty{border:1px dashed var(--line2);border-radius:20px;padding:50px 20px;text-align:center;color:var(--muted)}
+.empty .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin:0 auto 14px;border:1px solid var(--line2);background:#120b10}
+.empty b{display:block;color:#cbbcc4;font-size:17px;margin-bottom:6px}
+.empty small{color:var(--dim)}
+.mini-t{letter-spacing:2px;font-weight:800;font-size:12px;color:var(--dim);margin:6px 0 14px;display:flex;align-items:center;gap:12px}
+.mini-t:after{content:"";flex:1;height:1px;background:var(--line)}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:24px}
+.set .st b{font-size:16px;font-weight:700;margin:4px 0 12px}
+.lnk{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:10px;border:1px solid rgba(255,43,68,.45);color:var(--red);font-weight:800;font-size:13px}
+.tx{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px}
+.tx .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line2)}
+.tx b{display:block;font-size:15px}.tx small{color:var(--muted);font-size:12.5px}
+.tx .am{margin-left:auto;font-weight:900;text-align:right}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:4px}
+.bg-y{color:var(--gold);background:rgba(255,181,59,.12)}.bg-g{color:var(--green);background:rgba(47,227,154,.12)}.bg-r{color:#ff8a98;background:rgba(255,43,68,.12)}
+/* recharge */
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+.mt{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel);cursor:pointer;transition:.2s;text-align:left}
+.mt:hover,.mt.on{border-color:rgba(255,43,68,.6);box-shadow:0 0 0 1px rgba(255,43,68,.25)}
+.mt .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line2);margin-bottom:14px;font-weight:900}
+.mt b{display:block;font-size:17px;font-weight:900}.mt small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block;margin-top:6px}
+.rform{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px;margin-bottom:22px;display:none}
+.rform.on{display:grid;grid-template-columns:260px 1fr;gap:24px}
+.qrbox{border-radius:16px;border:1px dashed var(--line2);aspect-ratio:1;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:16px;background:#0c080a}
+.qrbox b{display:block;font-size:40px;margin-bottom:8px}
+.rform h3{font-size:20px;font-weight:900;margin-bottom:6px}
+.rform .num{font-size:15px;color:var(--muted);margin-bottom:6px}
+.rform .num b{color:#fff}
+.file{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line2);background:#0b070a;color:var(--muted);cursor:pointer}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.amts button{padding:8px 14px;border-radius:10px;border:1px solid var(--line2);font-weight:800;font-size:14px}
+.amts button:hover{border-color:var(--red);color:var(--red)}
+/* rank */
+.rk{border:1px solid rgba(255,181,59,.45);border-radius:22px;background:var(--panel);overflow:hidden;margin-bottom:22px;box-shadow:inset 0 3px 0 var(--rc,#cd7f32)}
+.rk-t{display:flex;gap:24px;align-items:center;padding:26px;flex-wrap:wrap}
+.shield{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--rc,#cd7f32);color:var(--rc,#cd7f32);background:#140c08}
+.shield svg{width:40px;height:40px}
+.rk-t small{letter-spacing:2px;font-weight:800;font-size:11px;color:var(--dim)}
+.rk-t h2{font-size:40px;font-weight:900;color:var(--rc,#cd7f32);letter-spacing:-1px}
+.rk-n{display:flex;gap:26px;margin-top:10px}
+.rk-n small{display:block}.rk-n b{font-size:16px}
+.pct{margin-left:auto;text-align:center;border:1px solid var(--line2);border-radius:18px;padding:18px 24px;background:#0e090c}
+.pct b{display:block;font-size:44px;font-weight:900;color:var(--rc,#cd7f32)}
+.prog{border-top:1px solid var(--line);padding:18px 26px}
+.prog .bar{height:8px;border-radius:99px;background:#22151c;margin:12px 0 8px;overflow:hidden}
+.prog .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--red2));min-width:8px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.lv div{border:1px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;background:var(--panel)}
+.lv div.on{border-color:var(--c);box-shadow:inset 0 2px 0 var(--c)}
+.lv .sh{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;border:2px solid var(--c);color:var(--c)}
+.lv b{display:block;color:var(--c)}.lv small{color:var(--muted);font-size:12.5px}
+/* ranking */
+.prz{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px}
+.pz{border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;background:var(--panel)}
+.pz .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;border:1px solid var(--line2);font-size:26px;background:#120b10}
+.pz b{display:block;font-size:34px;font-weight:900}
+.pz small{letter-spacing:2px;font-weight:800;font-size:11.5px;color:var(--dim)}
+.cd{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--panel);box-shadow:inset 3px 0 0 var(--c)}
+.cd small{letter-spacing:2px;font-weight:800;font-size:11px;color:var(--dim)}
+.cd b{display:block;font-size:28px;font-weight:900;color:var(--c);margin-top:4px;font-variant-numeric:tabular-nums}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.lst{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+.lst h4{padding:16px 18px;border-bottom:1px solid var(--line);color:var(--red);display:flex;gap:8px;align-items:center}
+.lst .it{display:flex;align-items:center;gap:12px;margin:10px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.lst .it:first-of-type{border-color:rgba(255,181,59,.45)}
+.lst .it b{font-size:15px}.lst .it small{display:block;color:var(--dim);font-size:12px}
+.lst .it .am{margin-left:auto;color:var(--green);font-weight:900}
+.note{color:var(--dim);font-size:12.5px;text-align:center;margin-top:8px}
+/* modal */
+.mod{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.mod.on{display:flex}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pc{text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line2);background:#150d12;display:flex;flex-direction:column;gap:4px;transition:.15s}
+.pc:hover,.pc.on{border-color:var(--red);box-shadow:0 0 18px #ff2d4a33}
+.pbox{border:1px solid var(--line2);border-radius:16px;background:#150d12;padding:16px;margin-top:14px}
+.pbox p{margin-top:6px;font-size:14.5px}.pbox .pn{display:flex;align-items:center;gap:8px}.pbox .pn b{font-size:16px}
+.pacc{display:flex;gap:14px;align-items:flex-start}.plogo{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;flex:none}
+.pact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pact button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border-radius:12px;border:1px solid var(--line2);font-weight:800;font-size:13px}
+.pact button:hover{border-color:var(--red);color:var(--red)}.pact .hp{border-color:#ff2d4a66;background:linear-gradient(135deg,#3a0d18,#22101a)}
+.pact svg{width:16px;height:16px}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.mbtns .btn-p{margin:0}
+.cpy{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;border:1px solid var(--line2);font-weight:800;font-size:13px;color:var(--txt)}.cpy:hover{border-color:#f0b90b;color:#f0b90b}.cpy svg{width:15px;height:15px}
+.fsel{display:flex;align-items:center;gap:10px;margin-top:12px;padding:6px;border:1px solid var(--line2);border-radius:14px;background:#0d080b;cursor:pointer}
+.fsel span{padding:10px 14px;border-radius:10px;background:#2a1a22;font-weight:800;font-size:14px;white-space:nowrap}
+.fsel em{font-style:normal;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-k{padding:13px;border-radius:14px;border:1px solid var(--line2);font-weight:800;background:#150d12}.btn-k:hover{border-color:var(--red)}
+.pc .pn{display:flex;align-items:center;gap:8px;margin-bottom:4px}.pc b{font-size:15px}.pc small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.psel{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:#150d12;margin-top:6px}
+.psel span{flex:1;display:flex;flex-direction:column}.psel small{color:var(--muted);font-size:13px}
+.psel button{padding:7px 12px;border-radius:10px;border:1px solid var(--line2);font-weight:800;font-size:13px}.psel button:hover{border-color:var(--red);color:var(--red)}
+.mc{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(180deg,#1a0f15,#0f090c);border:1px solid var(--line2);border-radius:22px;padding:24px;position:relative;animation:in .25s}
+.mc .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.mc h3{font-size:21px;font-weight:900;margin-bottom:4px;padding-right:40px}
+.mc .mp{color:var(--muted);font-size:14px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:12px;border:1px solid var(--line2);background:#0e090c;font-weight:700;text-align:left}
+.opt.on{border-color:var(--red);background:var(--redsoft)}
+.opt b{color:var(--red)}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line2);border-radius:12px;background:#0e090c;padding:6px}
+.qty button{width:44px;height:40px;border-radius:10px;background:var(--panel2);font-size:22px;font-weight:800}
+.qty button:disabled{opacity:.35}
+.qty b{font-size:20px}
+.tot{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-weight:800}
+.tot b{color:var(--red);font-size:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);z-index:80;padding:13px 20px;border-radius:14px;font-weight:700;
+  background:#1d0f16;border:1px solid rgba(255,43,68,.5);box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .3s;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;box-shadow:0 10px 30px rgba(37,211,102,.4)}
+.mus{position:fixed;right:31px;bottom:92px;z-index:40;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1a0f15;border:1px solid var(--line2);font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.mus:hover{border-color:var(--red)}
+.wa svg{width:30px;height:30px;fill:#fff;stroke:none}
+.ov{display:none}
+@media (max-width:900px){
+  .side{transform:translateX(-100%)}.side.on{transform:none}
+  .ov.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25}
+  .main{margin-left:0}.burger{display:grid}
+  .top .hide-m{display:none}
+  .wrap{padding:16px 14px 80px}
+  .rform.on{grid-template-columns:1fr}.qrbox{max-width:240px;margin:0 auto}
+  .lists{grid-template-columns:1fr}
+  .pct{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="dots" id="dots"></div>
+
+<!-- ================= AUTH ================= -->
+<section id="auth">
+  <img src="assets/logo.webp" alt="VIDALON STORE" class="auth-logo">
+  <h1 class="auth-t" id="authT">BIENVENI<span>DO</span><br>DE NUE<span>VO</span></h1>
+  <p class="auth-s" id="authS">Inicia sesión en tu cuenta para continuar.</p>
+  <form class="auth-card" id="authF" onsubmit="return doAuth(event)">
+    <button type="button" class="btn-g" onclick="toast('El acceso con Google estará disponible pronto')">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Continuar con Google</button>
+    <div class="sep" id="sepT">O INICIA CON CORREO</div>
+    <div id="userRow" style="display:none"><label class="lbl">USUARIO</label><input class="inp" id="aUser" placeholder="Elige un nombre de usuario" maxlength="20"></div>
+    <label class="lbl">CORREO ELECTRÓNICO</label>
+    <input class="inp" id="aMail" type="email" name="email" autocomplete="username" placeholder="Introduce tu correo electrónico" required>
+    <label class="lbl">CONTRASEÑA</label>
+    <div class="pw"><input class="inp" id="aPass" type="password" name="password" autocomplete="current-password" placeholder="Introduce tu contraseña" required minlength="4">
+      <button type="button" onclick="aPass.type=aPass.type==='password'?'text':'password'" aria-label="Ver contraseña">__EYE__</button></div>
+    <div class="remrow"><label class="rem"><input type="checkbox" id="aRem" checked><span></span>Recordarme</label>
+    <a class="forgot" id="forgot" href="javascript:toast('Escríbenos por WhatsApp para recuperar tu cuenta')">¿Olvidaste tu contraseña?</a></div>
+    <button class="btn-p" id="authBtn">Acceder</button>
+    <div class="err" id="aErr"></div>
+    <div class="row2">
+      <a class="btn-s" id="waL" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp</a>
+      <a class="btn-s" href="https://discord.gg/vDyJQsKn44" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#7b87ff"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1A19.8 19.8 0 0 0 6.1 21l1.3-2.1-2-1 .5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.6zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord</a>
+    </div>
+    <div class="demo"><b>Versión de prueba:</b> por ahora las cuentas y el saldo se guardan solo en este navegador. No uses una contraseña real.</div>
+  </form>
+  <p class="auth-f" id="authFoot">¿No tienes cuenta? <a onclick="setMode('reg')">Regístrate</a></p>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app">
+  <div class="ov" id="ov" onclick="side(false)"></div>
+  <aside class="side" id="side">
+    <div class="side-h"><div class="logo"><img src="assets/icon.webp" alt=""></div><div><div class="brand">VIDALON <span>STORE</span></div><small>Panel de usuario</small></div></div>
+    <nav class="nav" id="nav">
+      <h6>PRINCIPAL</h6>
+      <a data-v="inicio">__HOME__Inicio</a>
+      <a data-v="productos">__BOX__Productos</a>
+      <a data-v="tutoriales">__BOOK__Tutoriales</a>
+      <a data-v="ranking">__TROPHY__Ranking</a>
+      <h6>MI CUENTA</h6>
+      <a data-v="dashboard">__GRID__Mi Dashboard</a>
+      <a data-v="recargar">__WALLET__Recargar Saldo</a>
+      <a data-v="rango">__CROWN__Mi Rango</a>
+      <a data-v="historial">__LIST__Historial de compra</a>
+    </nav>
+    <div class="side-u" onclick="go('dashboard')"><div class="av" id="uAv">V</div><div><b id="uName">usuario</b><small id="uRank">Bronze</small></div><span style="margin-left:auto;color:var(--dim)">__CHEV__</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="ib burger" onclick="side(true)" aria-label="Menú">__MENU__</button>
+      <span class="chip hide-m">__USER__<span id="tUser">usuario</span></span>
+      <span class="chip hide-m">__CAL__<span id="tDate"></span></span>
+      <span class="sp"></span>
+      <button class="ib" onclick="toast('No tienes notificaciones nuevas')" aria-label="Notificaciones">__BELL__<span class="dot" id="nDot" style="display:none"></span></button>
+      <button class="ib" onclick="logout()" aria-label="Cerrar sesión">__OUT__</button>
+      <span class="sp"></span>
+      <span class="chip bal" onclick="go('recargar')" style="cursor:pointer">__COIN__<span id="tBal">S/ 0.00</span></span>
+      <span class="chip off hide-m">% <span id="tOff">0% OFF</span></span>
+    </header>
+
+    <div class="wrap">
+      <!-- INICIO -->
+      <div class="view" id="v-inicio">
+        <div class="hero">
+          <img src="assets/logo.webp" alt="VIDALON STORE" class="hero-logo">
+          <p>La mejor tienda de productos digitales. Compra rápido, fácil y seguro, con soporte 24/7.</p>
+          <div class="hbtn"><a class="b1" onclick="go('productos')">__BAG__Explorar tienda</a><a class="b2" onclick="go('dashboard')">__GRID__Mi dashboard</a></div>
+        </div>
+        <div class="sec-t">__ZAP__ACCESO RÁPIDO</div>
+        <div class="qa">
+          <a onclick="go('productos')"><span class="ic">__BAG__</span><span><b>Tienda</b><small>Certificados y apps para iPhone</small></span><span class="ar">__ARROW__</span></a>
+          <a onclick="go('recargar')"><span class="ic">__WALLET__</span><span><b>Recargar saldo</b><small>Agrega fondos a tu wallet</small></span><span class="ar">__ARROW__</span></a>
+          <a onclick="go('rango')"><span class="ic" style="color:var(--gold);border-color:#5a3a12">__CROWN__</span><span><b>Mi Rango</b><small>Descuentos y beneficios</small></span><span class="ar">__ARROW__</span></a>
+          <a onclick="go('tutoriales')"><span class="ic" style="color:var(--green);border-color:#164a35">__BOOK__</span><span><b>Tutoriales</b><small>Guías paso a paso</small></span><span class="ar">__ARROW__</span></a>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS -->
+      <div class="view" id="v-productos">
+        <div class="hd"><small>VIDALON STORE</small><h1>Catálogo de Productos</h1>
+          <div class="pills"><span class="pill r" id="pBal">S/ 0.00</span><span class="pill" id="pRank">Bronze · 0% OFF</span></div></div>
+        <div class="tools">
+          <label class="search">__SEARCH__<input id="q" placeholder="Buscar productos..." oninput="renderProducts()"></label>
+          <div class="tg" id="cats"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <!-- TUTORIALES -->
+      <div class="view" id="v-tutoriales">
+        <div class="hd"><small>VIDALON STORE</small><h1>Tutoriales</h1><p>Guías y recursos para comprar y recargar sin complicarte.</p></div>
+        <div class="grid" id="tuts" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+      </div>
+
+      <!-- RANKING -->
+      <div class="view" id="v-ranking">
+        <div class="hero" style="padding:40px 20px">
+          <div class="big" style="color:var(--gold);border-color:#5a3a12">__TROPHY__</div>
+          <h1 style="font-size:clamp(30px,5vw,42px)">Rankings &amp; Premios</h1>
+          <p style="margin-bottom:0">Compite por el TOP 1 y gana premios en saldo. Solo el primer lugar gana en cada categoría.</p>
+        </div>
+        <div class="prz">
+          <div class="pz"><div class="ic">🥇</div><b class="c-p">S/ 10.00</b><small>PREMIO TOP 1 DIARIO</small></div>
+          <div class="pz" style="border-color:rgba(255,43,68,.4)"><div class="ic">🏆</div><b class="c-r">S/ 50.00</b><small>PREMIO TOP 1 SEMANAL</small></div>
+          <div class="pz"><div class="ic">💎</div><b class="c-v">S/ 150.00</b><small>PREMIO TOP 1 MENSUAL</small></div>
+        </div>
+        <div class="prz">
+          <div class="cd" style="--c:var(--pink)"><small>PREMIO DIARIO</small><b id="cdD">--</b><small>HORAS · MIN · SEG</small></div>
+          <div class="cd" style="--c:var(--red)"><small>PREMIO SEMANAL</small><b id="cdW">--</b><small>DÍAS · HORAS · MIN</small></div>
+          <div class="cd" style="--c:var(--vio)"><small>PREMIO MENSUAL</small><b id="cdM">--</b><small>DÍAS · HORAS · MIN</small></div>
+        </div>
+        <div class="tg" id="rkTabs" style="justify-content:center;margin:6px auto 0;width:fit-content"></div>
+        <div class="lists">
+          <div class="lst"><h4>__WALLET__<span id="rkA">Top Recargas — Diario</span></h4><div id="rkL1"></div></div>
+          <div class="lst"><h4>__CART__<span id="rkB">Top Compras — Diario</span></h4><div id="rkL2"></div></div>
+        </div>
+        <p class="note">Los nombres del ranking son de ejemplo hasta que la tienda tenga usuarios reales.</p>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="view" id="v-dashboard">
+        <div class="hd"><small>PANEL DE USUARIO</small><h1 id="hola">¡Hola!</h1><p>Administra tu cuenta y realiza operaciones de forma segura.</p></div>
+        <div class="stats" style="grid-template-columns:1fr 1fr">
+          <div class="st bc-r"><span class="ic">__WALLET__</span><small>SALDO DISPONIBLE</small><b class="c-r" id="dBal">S/ 0.00</b></div>
+          <div class="st"><span class="ic" style="color:var(--gold)">__GIFT__</span><small>SALDO BONUS</small><b class="c-y" id="dBon">S/ 0.00</b></div>
+        </div>
+        <div class="mini-t">AJUSTES DE CUENTA</div>
+        <div class="set">
+          <div class="st"><span class="ic">__MAIL__</span><small>CORREO ELECTRÓNICO</small><b id="dMail">-</b><a class="lnk" href="javascript:editField('mail')">Cambiar correo →</a></div>
+          <div class="st"><span class="ic">__PHONE__</span><small>TELÉFONO</small><b id="dTel">No registrado</b><a class="lnk" href="javascript:editField('tel')">Agregar teléfono →</a></div>
+          <div class="st"><span class="ic">__USER__</span><small>USUARIO</small><b id="dUser">-</b><a class="lnk" href="javascript:editField('user')">Cambiar usuario →</a></div>
+          
+        </div>
+        <div class="mini-t">ÚLTIMAS TRANSACCIONES</div>
+        <div id="dTx"></div>
+      </div>
+
+      <!-- RECARGAR -->
+      <div class="view" id="v-recargar">
+        <div class="hd"><small>WALLET VIDALON</small><h1>Recargar Saldo</h1><p>Elige un método, paga y sube tu comprobante. Te acreditamos el saldo al verificarlo.</p></div>
+        <div class="meth" id="meth"></div>
+        <form class="rform" id="rform" onsubmit="return sendRecharge(event)">
+          <div class="qrbox" id="rQr"></div>
+          <div>
+            <h3 id="rT">Yape</h3>
+            <p class="num" id="rN"></p>
+            <label class="lbl">MONTO A RECARGAR (USD)</label>
+            <input class="inp" id="rAmt" type="number" min="15" step="0.5" placeholder="Mínimo $15.00" required oninput="rAmtS()"><p class="mp" id="rAmtS" style="margin-top:6px"></p>
+            <div class="amts"><button type="button" onclick="rAmt.value=15;rAmtS()">$15</button><button type="button" onclick="rAmt.value=20;rAmtS()">$20</button><button type="button" onclick="rAmt.value=50;rAmtS()">$50</button><button type="button" onclick="rAmt.value=100;rAmtS()">$100</button></div>
+            <label class="lbl">CÓDIGO DE OPERACIÓN</label>
+            <input class="inp" id="rOp" placeholder="Ej: 12345678" required maxlength="30">
+            <label class="lbl">CAPTURA DEL PAGO</label>
+            <label class="file">__UPLOAD__<span id="rFile">Toca para subir tu captura</span><input type="file" accept="image/*" hidden onchange="rFile.textContent=this.files[0]?this.files[0].name:'Toca para subir tu captura'"></label>
+            <button class="btn-p">Enviar comprobante</button>
+          </div>
+        </form>
+        <div class="stats">
+          <div class="st"><span class="ic">__WALLET__</span><small>SALDO ACTUAL</small><b class="c-r" id="rsBal">S/ 0.00</b></div>
+          <div class="st bc-y"><span class="ic" style="color:var(--gold)">__CLOCK__</span><small>PENDIENTES</small><b class="c-y" id="rsP">0</b></div>
+          <div class="st bc-g"><span class="ic" style="color:var(--green)">__CHECK__</span><small>APROBADAS</small><b class="c-g" id="rsA">0</b></div>
+          <div class="st bc-r"><span class="ic">__XC__</span><small>RECHAZADAS</small><b class="c-p" id="rsR">0</b></div>
+          <div class="st"><span class="ic" style="color:var(--green)">__CLIP__</span><small>TOTAL ACREDITADO</small><b class="c-g" id="rsT">S/ 0.00</b></div>
+        </div>
+        <div id="rList"></div>
+      </div>
+
+      <!-- RANGO -->
+      <div class="view" id="v-rango">
+        <div class="hd"><small>VIDALON STORE</small><h1>Mi Rango de Membresía</h1><p>Tu nivel de fidelidad, descuentos y progreso hacia el siguiente rango.</p></div>
+        <div class="rk" id="rk"></div>
+        <div class="stats" id="rkStats"></div>
+        <div class="mini-t" style="justify-content:center">TODOS LOS NIVELES</div>
+        <div class="lv" id="lv"></div>
+      </div>
+
+      <!-- HISTORIAL -->
+      <div class="view" id="v-historial">
+        <div class="hd"><small>VIDALON STORE</small><h1>Historial de Compra</h1><p>Tus licencias, keys y productos adquiridos.</p></div>
+        <div class="stats">
+          <div class="st"><span class="ic">__LIST__</span><small>TOTAL COMPRAS</small><b class="c-r" id="hT">0</b></div>
+          <div class="st bc-g"><span class="ic" style="color:var(--green)">__CHECK__</span><small>ENTREGADAS</small><b class="c-g" id="hE">0</b></div>
+          <div class="st bc-y"><span class="ic" style="color:var(--gold)">__CLOCK__</span><small>EN PROCESO</small><b class="c-y" id="hP">0</b></div>
+        </div>
+        <div class="tools"><div class="tg" id="hTabs"></div><label class="search">__SEARCH__<input id="hq" placeholder="Buscar producto o código..." oninput="renderHist()"></label></div>
+        <div id="hList"></div>
+      </div>
+    </div>
+  </div>
+  <audio id="bgm" src="assets/musica.mp3" loop preload="none"></audio>
+  <button class="mus" id="musB" type="button" onclick="toggleMus()" aria-label="Música" style="display:none"></button>
+  <a class="wa" id="waF" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg></a>
+</section>
+
+<!-- buy modal -->
+<div class="mod" id="mod" onclick="if(event.target===this)closeMod()">
+  <div class="mc" id="mc"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======== CONFIG: cambia aquí tus datos ======== */
+const CONFIG={
+  whatsapp:"56968211949",          // número con código de país, sin + ni espacios
+  yape:{numero:"919 757 708", nombre:"Vidalon Store"},
+  binance:{id:"1292655800",nombre:"REVOLT X"},
+  moneda:"S/",
+  tipoCambio:3.75                  // 1 dólar = S/ 3.75 (para productos en dólares)
+};
+const RANKS=[
+  {n:"Bronze",min:0,off:0,c:"#cd7f32",ic:"shield"},
+  {n:"VIP",min:100,off:2,c:"#4fd1ff",ic:"check"},
+  {n:"Premium",min:300,off:4,c:"#b98cff",ic:"star"},
+  {n:"Diamond",min:700,off:6,c:"#5ad8ff",ic:"gem"},
+  {n:"Deluxe",min:1500,off:8,c:"#ff6f91",ic:"spark"},
+  {n:"Elite",min:3000,off:10,c:"#ffb53b",ic:"crown"}];
+const D=n=>`assets/d${n}c.webp`;
+const PRODUCTS=[
+  {id:"certios",cat:"iPhone",name:"CERTIFICADO IPHONE",plat:"Certificados GBox - ESign · 360 días",price:14,usd:true,stock:110,img:"assets/cert-ios.webp",cover:true,bg:"#2d56c9",
+   opts:[{l:"360 días",p:14}],qty:true, nofield:true},
+  {id:"ipaios",cat:"iPhone",name:"IPA IOS",plat:"Apps para iPhone · Elige tu duración",price:3,usd:true,stock:150,img:"assets/ipa-ios.webp",cover:true,bg:"#2a0000",
+   opts:[{l:"1 día",p:3},{l:"7 días",p:10},{l:"30 días",p:20},{l:"Keys ilimitadas",p:40}],
+   field:{label:"TU WHATSAPP (te enviamos tu key)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
+  {id:"android",cat:"Android",name:"PRODUCTO ANDROID",plat:"Para Android · Elige tu plan",price:10,usd:true,stock:150,img:"assets/android.webp",cover:true,bg:"#002a00",
+   opts:[{l:"15 días",p:10},{l:"30 días",p:14},{l:"60 días",p:22},{l:"Permanente",p:28}],
+   field:{label:"TU WHATSAPP (te enviamos tu key)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
+  {id:"pc",cat:"PC",name:"PRODUCTO PC",plat:"Para PC · Elige tu plan",price:10,usd:true,stock:150,img:"assets/pc.webp",cover:true,bg:"#2a0000",
+   opts:[{l:"7 días",p:10},{l:"15 días",p:19},{l:"30 días",p:27}],
+   field:{label:"TU WHATSAPP (te enviamos tu key)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
+   {id:"producto5",cat:"PC",name:"BYPASS UID",plat:"Lo mejor para pc",price:5,usd:true,stock:150,img:"assets/BYPASS.png",cover:true,bg:"#2a0000",
+   opts:[{l:"7 días",p:5},{l:"15 días",p:8},{l:"30 días",p:12}],
+   field:{label:"TU WHATSAPP (te enviamos tu key)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
+     {id:"producto6",cat:"PC",name:"AIMKIL",plat:"Lo mejor para acarrear",price:3,usd:true,stock:150,img:"assets/AIMKILL.png",cover:true,bg:"#2a0000",
+   opts:[{l:"1 día",p:3},{l:"7 días",p:9},{l:"30 días",p:25}],
+   field:{label:"TU WHATSAPP (te enviamos tu key)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
+     {id:"producto7",cat:"iPhone",name:"MOVILADOR",plat:"The best product",price:12,usd:true,stock:150,img:"assets/MOVILADOR.png",cover:true,bg:"#2a0000",
+   opts:[{l:"Permanente",p:12}],
+   field:{label:"TU WHATSAPP (te enviamos tu key)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
+   
+   
+];
+const TUTS=[
+  {tag:"WALLET · YAPE / BINANCE",t:"CÓMO RECARGAR SALDO",d:"Recarga tu wallet con Yape o Binance Pay en 1 minuto.",art:"💳"},
+  {tag:"IPHONE · CERTIFICADO",t:"CÓMO COMPRAR TU CERTIFICADO",d:"Elige cuántas licencias quieres y paga con tu saldo.",art:"📱"},
+  {tag:"IPHONE · IPA IOS",t:"CÓMO ACTIVAR TU KEY",d:"Instala la app e ingresa la key que te enviamos.",art:"🔑"},
+  {tag:"MEMBRESÍA · RANGOS",t:"CÓMO SUBIR DE RANGO",d:"Mientras más compras, más descuento tienes.",art:"👑"}
+];
+/* ======== ICONS ======== */
+const P={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+book:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+wallet:'<path d="M20 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M17 13h.01"/>',
+crown:'<path d="M3 7l4 4 5-7 5 7 4-4-2 12H5z"/>',
+list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-2 3-2s3 .8 3 2-1.3 1.7-3 2.2-3 1-3 2.3 1.3 2 3 2 3-1 3-2"/>',
+game:'<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 11h.01M17 14h.01"/>',
+bag:'<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+zap:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+send:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+xc:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/>',
+upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+play:'<path d="M8 5v14l11-7z" fill="#fff" stroke="none"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+down:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+fire:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/>'};
+const I=(n,s='')=>`<svg class="i" viewBox="0 0 24 24" ${s}>${P[n]}</svg>`;
+// replace __ICON__ placeholders in static HTML
+document.body.innerHTML=document.body.innerHTML.replace(/__([A-Z]+)__/g,(m,k)=>P[k.toLowerCase()]?I(k.toLowerCase()):m);
+const LOGO='<svg viewBox="0 0 40 40" width="26" height="26"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ff2b44"/></linearGradient></defs><path d="M4 6h9l7 18 7-18h9L24 36h-8z" fill="url(#lg)"/><path d="M16 36h8l-4-10z" fill="#7a0f1d"/></svg>';
+
+
+/* ======== STATE (localStorage demo) ======== */
+const $=id=>document.getElementById(id);
+const money=n=>CONFIG.moneda+' '+Number(n).toFixed(2);
+const pm=(p,n)=>p.usd?'$'+Number(n).toFixed(2):money(n);
+const toSol=(p,n)=>p.usd?n*CONFIG.tipoCambio:n;
+let S=null;try{S=JSON.parse(localStorage.getItem('vidalon')||'null')}catch(e){}
+S=S||{users:{},cur:null};
+const save=()=>{try{localStorage.setItem('vidalon',JSON.stringify(S))}catch(e){}};
+const U=()=>S.users[S.cur];
+let mode='login';
+function setMode(m){mode=m;const r=m==='reg';
+  $('authT').innerHTML=r?'CREA TU<br><span>CUENTA</span>':'BIENVENI<span>DO</span><br>DE NUE<span>VO</span>';
+  $('authS').textContent=r?'Regístrate gratis y empieza a comprar.':'Inicia sesión en tu cuenta para continuar.';
+  $('userRow').style.display=r?'block':'none';$('forgot').style.display=r?'none':'block';
+  $('authBtn').textContent=r?'Crear cuenta':'Acceder';$('sepT').textContent=r?'O REGÍSTRATE CON CORREO':'O INICIA CON CORREO';
+  $('authFoot').innerHTML=r?'¿Ya tienes cuenta? <a onclick="setMode(\'login\')">Inicia sesión</a>':'¿No tienes cuenta? <a onclick="setMode(\'reg\')">Regístrate</a>';$('aErr').textContent='';}
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('vidalon:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+let musOff=false;try{musOff=localStorage.getItem('vidalonMus')==='off'}catch(_){}
+function musIcon(){const b=$('musB'),a=$('bgm');b.style.display='grid';b.textContent=(musOff||a.paused)?'🔇':'🔊';}
+function playMus(){const a=$('bgm');if(musOff||!a.paused)return musIcon();a.volume=.5;a.play().then(musIcon,musIcon);}
+function toggleMus(){const a=$('bgm');musOff=!musOff;try{localStorage.setItem('vidalonMus',musOff?'off':'on')}catch(_){}if(musOff)a.pause();else{a.volume=.5;a.play().catch(()=>{});}setTimeout(musIcon,50);}
+async function doAuth(e){e.preventDefault();const mail=$('aMail').value.trim().toLowerCase(),pw=$('aPass').value;let h='';
+  try{h=await hash(pw);}catch(_){h=btoa(unescape(encodeURIComponent(pw)));}
+  if(mode==='reg'){const un=($('aUser').value.trim()||mail.split('@')[0]).replace(/[^\w.]/g,'').slice(0,20);
+    if(S.users[mail]){$('aErr').textContent='Ese correo ya tiene cuenta. Inicia sesión.';return false;}
+    S.users[mail]={mail,user:un||'usuario',pw:h,tel:'',ff:'',bal:0,bonus:0,rec:[],ord:[],since:Date.now()};}
+  else{const u=S.users[mail];if(!u||u.pw!==h){$('aErr').textContent=u?'Contraseña incorrecta.':'No encontramos esa cuenta. Regístrate primero.';return false;}}
+  const rm=$('aRem').checked;S.rem=rm;try{if(rm)localStorage.setItem('vidalonRem',mail);else localStorage.removeItem('vidalonRem');sessionStorage.setItem('vidalonSes','1');}catch(_){}
+  S.cur=mail;save();enter();playMus();return false;}
+function logout(){S.cur=null;save();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
+function enter(){$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));}
+
+/* ======== helpers ======== */
+const spent=u=>u.ord.reduce((s,o)=>s+o.total,0);
+function rankOf(u){const sp=spent(u);let r=RANKS[0];RANKS.forEach(x=>{if(sp>=x.min)r=x});return r;}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600);}
+function side(o){$('side').classList.toggle('on',o);$('ov').classList.toggle('on',o);}
+function go(v){if(!$('v-'+v))v='inicio';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  history.replaceState(null,'','#'+v);side(false);window.scrollTo(0,0);render(v);}
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
+const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+$('waL').href=waLink('Hola Vidalon, tengo una consulta');$('waF').href=waLink('Hola Vidalon, tengo una consulta');
+function refresh(){const u=U();if(!u)return;const r=rankOf(u);
+  $('tUser').textContent=u.user;$('uName').textContent=u.user;$('uAv').textContent=u.user[0].toUpperCase();$('uRank').textContent=r.n;
+  $('tBal').textContent=money(u.bal);$('tOff').textContent=r.off+'% OFF';
+  $('tDate').textContent=new Date().toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'});
+  $('nDot').style.display=u.rec.some(x=>x.st==='ok'&&!x.seen)?'block':'none';}
+function render(v){refresh();({productos:renderProducts,tutoriales:renderTuts,ranking:renderRanking,dashboard:renderDash,recargar:renderRec,rango:renderRank,historial:renderHist}[v]||(()=>{}))();}
+
+/* ======== PRODUCTOS ======== */
+let cat='Todos';
+function renderProducts(){const u=U(),r=rankOf(u);$('pBal').textContent='💰 '+money(u.bal);$('pRank').textContent=r.n+' · '+r.off+'% OFF';
+  const cats=['Todos',...new Set(PRODUCTS.map(p=>p.cat)),'Con stock'];
+  $('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';renderProducts()">${c}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const list=PRODUCTS.filter(p=>(cat==='Todos'||p.cat===cat||(cat==='Con stock'&&p.stock>0))&&(p.name+' '+p.plat).toLowerCase().includes(q));
+  $('grid').innerHTML=list.map(p=>{const fin=p.price*(1-r.off/100);return `<div class="pc">
+    <div class="pi" style="background:${p.bg}">${p.img?`<img src="${p.img}" alt=""${p.cover?' style="max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;filter:none"':''}>`:`<span class="art">${p.art}</span>`}${p.cover?'':`<span class="lab">${p.cat.toUpperCase()}</span>`}</div>
+    <div class="pb"><h3>${p.name}</h3><div class="pf">${p.plat}</div>
+    <div class="pr"><span>${p.opts?'<small style="display:block;color:var(--muted);font-size:12px">Desde</small>':''}<b>${pm(p,fin)}</b>${r.off?`<s>${pm(p,p.price)}</s>`:''}</span><span class="stk ${p.stock?'':'no'}">${p.stock?p.stock+' disponibles':'Agotado'}</span></div>
+    <button class="buy" ${p.stock?'':'disabled'} onclick="openBuy('${p.id}')">${I('cart')}${p.stock?(p.opts?'Selecciona tu duración':'Comprar ahora'):'Sin stock'}</button></div></div>`}).join('')||'<div class="empty" style="grid-column:1/-1"><b>No encontramos productos</b><small>Prueba con otra búsqueda.</small></div>';}
+let buyQ=1,buyP=null,buyF='',buyO=0,buyFs=[];
+function setQ(d){buyQ=Math.max(1,Math.min(10,buyP.stock||1,buyQ+d));drawBuy();}
+function openBuy(id){buyP=PRODUCTS.find(p=>p.id===id);buyQ=1;buyF='';buyO=0;buyFs=[];drawBuy();$('mod').classList.add('on');}
+function drawBuy(){const u=U(),r=rankOf(u),p=buyP,base=p.opts?p.opts[buyO].p:p.price,unit=base*(1-r.off/100),tot=unit*buyQ,totS=(p.opts&&p.opts[buyO].s!=null)?p.opts[buyO].s*(1-r.off/100)*buyQ:toSol(p,tot),ok=u.bal>=totS-1e-9;const F=p.field||{label:'ID DE FREE FIRE',ph:'Ej: 123456789'};const pre=p.field?(buyF||''):(u.ff||'');
+  $('mc').innerHTML=`<button class="x" onclick="closeMod()">${I('xc')}</button><h3>${p.name}</h3><p class="mp">${p.plat}</p>
+  ${p.nofield?'':p.qty&&p.field?`<label class="lbl">${F.label}${buyQ>1?' (UNO POR LICENCIA)':''}</label>${Array.from({length:buyQ},(_,k)=>`<input class="inp" maxlength="45" placeholder="${buyQ>1?'Licencia '+(k+1)+' · ':''}${F.ph}" value="${buyFs[k]||''}" oninput="buyFs[${k}]=this.value.trim()" style="margin-top:${k?8:0}px">`).join('')}`:`<label class="lbl">${F.label}</label><input class="inp" id="bFF" ${p.field?'maxlength="45"':'inputmode="numeric" maxlength="13"'} placeholder="${F.ph}" value="${pre}" oninput="${p.field?"buyF=this.value.trim()":"this.value=this.value.replace(/\\D/g,'')"}">`}
+  ${p.opts?`<label class="lbl">SELECCIONA TU DURACIÓN</label><div class="opts">${p.opts.map((o,k)=>`<button class="opt ${k===buyO?'on':''}" onclick="buyO=${k};drawBuy()"><span>${o.l}</span><b>${pm(p,o.p*(1-r.off/100))}</b></button>`).join('')}</div>${p.qty?`<label class="lbl">¿CUÁNTAS LICENCIAS QUIERES?</label><div class="qty"><button type="button" onclick="setQ(-1)" ${buyQ<=1?'disabled':''}>−</button><b>${buyQ}</b><button type="button" onclick="setQ(1)">+</button></div>`:''}`:
+  `<label class="lbl">CANTIDAD</label><div class="opts" style="grid-template-columns:repeat(4,1fr)">${[1,2,3,5].map(n=>`<button class="opt ${n===buyQ?'on':''}" style="justify-content:center" onclick="buyQ=${n};drawBuy()">x${n}</button>`).join('')}</div>`}
+  <div class="tot"><span>Precio${r.off?` (−${r.off}% ${r.n})`:''}</span><span>${pm(p,unit)} c/u</span></div>
+  <div class="tot" style="margin-top:8px;border:0;padding-top:0"><span>Total</span><b>${pm(p,tot)}</b></div>${p.usd?`<p class="mp" style="text-align:right">≈ ${money(totS)} ${(p.opts&&p.opts[buyO].s!=null)?'':'(1 USD = S/ '+CONFIG.tipoCambio+')'}</p>`:''}
+  <p class="mp" style="margin-top:6px">Tu saldo: <b style="color:${ok?'var(--green)':'#ff8a98'}">${money(u.bal)}</b></p>
+  ${ok?`<button class="btn-p" onclick="confirmBuy()">Pagar con mi saldo</button>`:`<button class="btn-p" onclick="closeMod();go('recargar')">Recargar saldo (te faltan ${money(totS-u.bal)})</button>`}
+  <div class="err" id="bErr"></div>`;}
+function closeMod(){$('mod').classList.remove('on');}
+function confirmBuy(){const u=U(),r=rankOf(u),p=buyP;let ff;
+  if(p.qty&&p.field){const v=Array.from({length:buyQ},(_,k)=>buyFs[k]||'');const bad=v.findIndex(x=>!new RegExp(p.field.re).test(x));
+    if(bad>=0){$('bErr').textContent=(buyQ>1?'Licencia '+(bad+1)+': ':'')+p.field.err;return;}ff=v.join(', ');}
+  else if(p.nofield){ff='';}
+  else{ff=$('bFF').value.trim();}
+  if((p.qty&&p.field)||p.nofield){}else if(p.field){if(!new RegExp(p.field.re).test(ff)){$('bErr').textContent=p.field.err;return;}}
+  else if(!/^\d{6,13}$/.test(ff)){$('bErr').textContent='Escribe un ID de Free Fire válido (6 a 13 números).';return;}
+  const base=p.opts?p.opts[buyO].p:p.price;const tot=+((p.opts&&p.opts[buyO].s!=null)?p.opts[buyO].s*(1-r.off/100)*buyQ:toSol(p,base*(1-r.off/100)*buyQ)).toFixed(2);if(u.bal<tot)return drawBuy();
+  u.bal=+(u.bal-tot).toFixed(2);if(!p.field)u.ff=ff;p.stock=Math.max(0,p.stock-buyQ);
+  const o={id:'VD'+Date.now().toString().slice(-7),pid:p.id,name:p.name+(p.opts?' · '+p.opts[buyO].l:''),q:buyQ,total:tot,ff,at:Date.now(),st:'proc'};u.ord.unshift(o);save();
+  setTimeout(()=>{const x=U()&&U().ord.find(z=>z.id===o.id);if(x){x.st='ok';save();if($('v-historial').classList.contains('on'))renderHist();}},6000);
+  closeMod();refresh();renderProducts();toast('✅ Pedido '+o.id+' recibido. Lo verás en tu historial.');}
+
+/* ======== TUTORIALES ======== */
+function renderTuts(){$('tuts').innerHTML=TUTS.map(t=>`<div class="tc"><div class="tv"><span class="art">${t.art}</span><span class="play">${I('play')}</span></div>
+  <div class="tb"><span class="tag">▢ ${t.tag}</span><h3>${t.t}</h3><p>${t.d}</p>
+  <div class="acts"><a class="ol" href="javascript:toast('Aquí irá el video del tutorial')">${I('play','style="width:14px;height:14px"')}Ver tutorial ${I('ext','style="width:14px;height:14px"')}</a></div></div></div>`).join('');}
+
+/* ======== RANKING ======== */
+let rkT='Diario';
+const FAKE={Diario:[['gamer_pe',45],['kevin23',30],['lumi.ff',22],['xander',15]],Semanal:[['gamer_pe',210],['lumi.ff',160],['dark.pe',120],['kevin23',95]],Mensual:[['lumi.ff',820],['gamer_pe',760],['dark.pe',540],['nicoFF',410]]};
+function renderRanking(){const tabs={Diario:'S/ 10.00',Semanal:'S/ 50.00',Mensual:'S/ 150.00'};
+  $('rkTabs').innerHTML=Object.keys(tabs).map(k=>`<button class="${k===rkT?'on':''}" onclick="rkT='${k}';renderRanking()">${k} (${tabs[k]})</button>`).join('');
+  $('rkA').textContent='Top Recargas — '+rkT;$('rkB').textContent='Top Compras — '+rkT;
+  const med=['🥇','🥈','🥉','🏅'];const L=(arr,f)=>arr.map((x,i)=>`<div class="it"><span style="font-size:22px">${med[i]}</span><span><b>${x[0]}</b><small>${Math.max(1,Math.round(x[1]/12))} movimientos</small></span><span class="am">${money(x[1]*f)}</span></div>`).join('');
+  $('rkL1').innerHTML=L(FAKE[rkT],1);$('rkL2').innerHTML=L([...FAKE[rkT]].reverse(),.8);tick();}
+function tick(){const n=new Date(),p=x=>String(x).padStart(2,'0');
+  const eD=new Date(n);eD.setHours(24,0,0,0);let s=Math.floor((eD-n)/1000);$('cdD').textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;
+  const eW=new Date(n);eW.setHours(24,0,0,0);eW.setDate(eW.getDate()+((7-eW.getDay())%7));const dh=(e)=>{let m=Math.floor((e-n)/60000);return `${p(Math.floor(m/1440))}d ${p(Math.floor(m%1440/60))}h ${p(m%60)}m`};
+  $('cdW').textContent=dh(eW);const eM=new Date(n.getFullYear(),n.getMonth()+1,1);$('cdM').textContent=dh(eM);}
+setInterval(()=>{if($('v-ranking').classList.contains('on'))tick();},1000);
+
+/* ======== DASHBOARD ======== */
+function txRow(x){const rec=x.kind==='rec';const st=x.st==='ok'?['bg-g',rec?'Aprobada':'Entregado']:x.st==='no'?['bg-r','Rechazada']:['bg-y',rec?'Pendiente':'En proceso'];
+  return `<div class="tx"><span class="ic" style="color:${rec?'var(--green)':'var(--red)'}">${I(rec?'wallet':'cart')}</span><span><b>${rec?'Recarga '+x.met:x.name+(x.q>1?' x'+x.q:'')}</b><small>${new Date(x.at).toLocaleString('es-PE')} · ${rec?'Op. '+x.op:'Pedido '+x.id+(x.ff?' · '+((x.pid==='ipaios'||x.pid==='android'||x.pid==='pc')?'WhatsApp ':'ID ')+x.ff:'')}</small></span>
+  <span class="am" style="color:${rec?'var(--green)':'var(--txt)'}">${rec?'+':'−'}${money(rec?x.amt:x.total)}<br><span class="badge ${st[0]}">${st[1]}</span></span></div>`;}
+function renderDash(){const u=U();$('hola').textContent='¡Hola, '+u.user+'!';$('dBal').textContent=money(u.bal);$('dBon').textContent=money(u.bonus);
+  $('dMail').textContent=u.mail;$('dTel').textContent=u.tel||'No registrado';$('dUser').textContent=u.user;
+  const all=[...u.rec.map(x=>({...x,kind:'rec'})),...u.ord.map(x=>({...x,kind:'ord'}))].sort((a,b)=>b.at-a.at).slice(0,6);
+  $('dTx').innerHTML=all.length?all.map(txRow).join(''):`<div class="empty"><div class="ic">${I('cart')}</div><b>Sin transacciones recientes</b><small>Cuando haya movimientos de saldo aparecerán aquí.</small></div>`;
+  u.rec.forEach(x=>{if(x.st==='ok')x.seen=1});save();refresh();}
+function editField(f){const u=U();const lab={mail:'tu nuevo correo',tel:'tu número de teléfono',user:'tu nuevo usuario',ff:'tu ID de Free Fire'}[f];
+  const v=prompt('Escribe '+lab+':',f==='mail'?u.mail:f==='user'?u.user:(u[f]||''));if(v===null)return;const t=v.trim();if(!t)return;
+  if(f==='ff'&&!/^\d{6,13}$/.test(t))return toast('El ID debe tener de 6 a 13 números');
+  if(f==='tel'&&!/^\+?[\d\s]{7,15}$/.test(t))return toast('Número no válido');
+  if(f==='mail'){if(!/^\S+@\S+\.\S+$/.test(t))return toast('Correo no válido');const k=t.toLowerCase();if(S.users[k]&&k!==S.cur)return toast('Ese correo ya está en uso');
+    delete S.users[S.cur];u.mail=k;S.users[k]=u;S.cur=k;} else if(f==='user')u.user=t.replace(/[^\w.]/g,'').slice(0,20)||u.user; else u[f]=t;
+  save();renderDash();toast('Datos actualizados');}
+
+/* ======== RECARGAR ======== */
+const METHODS=[
+  {k:'binance',t:'Binance Pay',ic:'<img src="assets/binance.png" style="display:block;width:100%;height:100%;border-radius:11px;object-fit:cover">',c:'#f0b90b',d:'Paga en USDT con Binance Pay ID.'},
+  {k:'intl',t:'Recarga Internacional',ic:I('wallet'),c:'#22d3ee',d:'Usa la vista actual por país, métodos locales y comprobante.'},
+  {k:'wsp',t:'Ayuda por WhatsApp',ic:'💬',c:'#25d366',d:'¿Otro método? Escríbenos y te ayudamos.'}];
+const FLAGS={
+ ar:'<rect width="30" height="30" fill="#74acdf"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="15" cy="15" r="3" fill="#f6b40e"/>',
+ cl:'<rect width="30" height="15" fill="#fff"/><rect y="15" width="30" height="15" fill="#d52b1e"/><rect width="14" height="15" fill="#0039a6"/><path d="M7 3.5l1.2 3.6h3.8l-3 2.3 1.1 3.6L7 10.8 3.9 13l1.1-3.6-3-2.3h3.8z" fill="#fff"/>',
+ co:'<rect width="30" height="30" fill="#fcd116"/><rect y="15" width="30" height="7.5" fill="#003893"/><rect y="22.5" width="30" height="7.5" fill="#ce1126"/>',
+ ec:'<rect width="30" height="30" fill="#ffd100"/><rect y="15" width="30" height="7.5" fill="#034ea2"/><rect y="22.5" width="30" height="7.5" fill="#ed1c24"/><circle cx="15" cy="15" r="4" fill="#7a5a2b" stroke="#fff" stroke-width="1"/>',
+ pe:'<rect width="30" height="30" fill="#fff"/><rect width="10" height="30" fill="#d91023"/><rect x="20" width="10" height="30" fill="#d91023"/>',
+ es:'<rect width="30" height="30" fill="#aa151b"/><rect y="7.5" width="30" height="15" fill="#f1bf00"/>',
+ us:'<rect width="30" height="30" fill="#fff"/><g fill="#b22234"><rect width="30" height="2.4"/><rect y="4.6" width="30" height="2.4"/><rect y="9.2" width="30" height="2.4"/><rect y="13.8" width="30" height="2.4"/><rect y="18.4" width="30" height="2.4"/><rect y="23" width="30" height="2.4"/><rect y="27.6" width="30" height="2.4"/></g><rect width="14" height="16" fill="#3c3b6e"/><g fill="#fff"><circle cx="3" cy="3" r=".9"/><circle cx="7" cy="3" r=".9"/><circle cx="11" cy="3" r=".9"/><circle cx="5" cy="6.5" r=".9"/><circle cx="9" cy="6.5" r=".9"/><circle cx="3" cy="10" r=".9"/><circle cx="7" cy="10" r=".9"/><circle cx="11" cy="10" r=".9"/><circle cx="5" cy="13.5" r=".9"/><circle cx="9" cy="13.5" r=".9"/></g>'};
+const flag=(c,z=26)=>`<svg width="${z}" height="${z}" viewBox="0 0 30 30" style="border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #ffffff30"><clipPath id="fc${c}${z}"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#fc${c}${z})">${FLAGS[c]}</g></svg>`;
+const PAISES={
+  'Argentina':{f:'ar',cur:'ARS',nom:'Peso argentino',tc:1800,m:['Mercado Pago','Transferencia CBU/CVU','Ualá'],
+    pay:[{met:'Mercado Pago',logo:'mp',rows:[['Tipo','Billetera'],['Alias','Hugo2005mp'],['CBU','0000003100056855694725'],['Nombre','HUGO ORLANDO MAMANI']]}]},
+  'Chile':{f:'cl',cur:'CLP',nom:'Peso chileno',tc:1200,m:['Transferencia bancaria','Mach','Tenpo','Mercado Pago'],
+    pay:[{met:'Banco Estado',logo:'bestado',rows:[['Tipo','Cuenta vista'],['RUT','23480337-9'],['N° Cuenta vista / RUT','23480337'],['Nombre','Daniel Moreno']]}]},
+  'Colombia':{f:'co',cur:'COP',nom:'Peso colombiano',tc:4000,m:['Nequi','Daviplata','Bancolombia']},
+  'Ecuador':{f:'ec',cur:'USD',nom:'Dólar estadounidense',tc:1,m:['Banco Pichincha','Banco Guayaquil','De Una']},
+  'España':{f:'es',cur:'EUR',nom:'Euro',tc:1,m:['Bizum','Transferencia bancaria'],
+    pay:[{met:'Banco Bizum',logo:'bizum',rows:[['Tipo','Billetera'],['N° Cuenta','624 09 70 82'],['Nombre','JENZY JHOSUAT']]}]},
+  'Estados Unidos':{f:'us',cur:'USD',nom:'Dólar estadounidense',tc:1,m:['Zelle','Cash App','PayPal'],
+    pay:[{met:'Zelle',logo:'zelle',rows:[['Tipo','Billetera'],['N° Cuenta','7282263649'],['Nombre','MARVIN DIAZ JIMENEZ']]}]},
+  'Perú':{f:'pe',cur:'PEN',nom:'Sol peruano',tc:CONFIG.tipoCambio,m:['Yape'],
+    pay:[{met:'Yape',logo:'yape',rows:[['Tipo','Billetera'],['Número',CONFIG.yape.numero],['Nombre',CONFIG.yape.nombre]]}]}};
+let met=null,intlP='',intlM='';
+const fmtN=n=>n.toLocaleString('es-PE',{maximumFractionDigits:2});
+const LOGOS={zelle:'<div class="plogo" style="background:#6d1ed4;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.3px">Zelle</div>',bestado:'<img class="plogo" src="assets/bancoestado.png">',bizum:'<div class="plogo" style="background:linear-gradient(135deg,#05c3dd,#00a6bf);color:#fff;font-weight:800;font-size:14px;letter-spacing:-.3px">bizum</div>',yape:'<img class="plogo" src="assets/yape.png">',mp:'<img class="plogo" src="assets/mercadopago.png" style="object-fit:cover">'};
+let intlUsd=15;
+const xBtn=()=>`<button class="x" onclick="closeMod()">${I('xc')}</button>`;
+const locF=n=>n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function openPais(){$('mc').innerHTML=`${xBtn()}<h3>Seleccionar país</h3><p class="mp">Elige tu país para ver tu moneda y métodos locales.</p>
+  <div class="pgrid">${Object.entries(PAISES).map(([n,p])=>`<button type="button" class="pc ${n===intlP?'on':''}" onclick="pickPais('${n}')"><span class="pn">${flag(p.f)}<b>${n}</b></span><small>${p.cur} - ${p.nom}</small><small>$1 USD = ${fmtN(p.tc)} ${p.cur}</small></button>`).join('')}</div>`;
+  $('mod').classList.add('on');}
+function pickPais(n){intlP=n;intlM='';openMonto();}
+function openMonto(){const p=PAISES[intlP];
+  $('mc').innerHTML=`${xBtn()}<h3>Cantidad a pagar</h3>
+  <div class="pbox"><span class="pn">${flag(p.f)}<b>${intlP}</b></span><p>${p.cur} - ${p.nom}</p><p>1 USD = ${fmtN(p.tc)} ${p.cur}</p>
+  <label class="lbl">MONTO EN USD</label><input class="inp" id="iUsd" type="number" min="15" step="0.5" value="${intlUsd.toFixed(2)}" oninput="iTot()">
+  <p style="margin-top:10px">Total local: <b id="iTotL"></b></p><small class="mp" style="display:block;margin-top:8px">⚠️ Recarga mínima de 15 dólares.</small></div>
+  <div class="mbtns"><button type="button" class="btn-k" onclick="openPais()">Atrás</button><button type="button" class="btn-p" onclick="goMetodo()">Continuar</button></div>`;
+  iTot();$('mod').classList.add('on');}
+function iTot(){const p=PAISES[intlP],v=+$('iUsd').value||0;$('iTotL').textContent='$'+locF(v*p.tc)+' '+p.cur;}
+function goMetodo(){const v=+$('iUsd').value;if(!(v>=15))return toast('El monto mínimo es $15.00');intlUsd=v;openMetodo();}
+function payTxt(a){return a.met+'\n'+a.rows.map(r=>r[0]+': '+r[1]).join('\n');}
+function copyTxt(t){const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Datos copiados')}catch(e){}document.body.removeChild(x);};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Datos copiados'),fb);else fb();}
+function sharePay(i){const t=payTxt(PAISES[intlP].pay[i]);if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyTxt(t);}
+function openMetodo(){const p=PAISES[intlP],pay=p.pay||[],tot=locF(intlUsd*p.tc)+' '+p.cur;
+  const cards=pay.length?pay.map((a,i)=>`<div class="pbox"><div class="pacc">${LOGOS[a.logo]||''}<div><b style="font-size:16px">${a.met.toUpperCase()}</b>
+    ${a.rows.map(r=>`<p>${r[0]}: <b style="word-break:break-all">${r[1]}</b></p>`).join('')}
+    <small class="mp" style="display:block;margin-top:8px">Monto a pagar: <b>${tot}</b> ($${intlUsd.toFixed(2)} USD). Una vez realizado el pago, espera la verificación.</small></div></div>
+    <div class="pact"><button type="button" onclick="sharePay(${i})">${I('send')}Compartir</button><button type="button" onclick="copyTxt(payTxt(PAISES[intlP].pay[${i}]))">${I('copy')}Copiar</button><button type="button" class="hp" onclick="hePagado('${a.met}')">${I('upload')}He pagado</button></div></div>`).join('')
+   :`<div class="pbox"><b>Métodos en ${intlP}</b><p class="mp">${p.m.join(' · ')}</p><p>Pídenos los datos de pago por WhatsApp, paga <b>${tot}</b> y luego toca "He pagado".</p>
+    <div class="pact" style="grid-template-columns:1fr 1fr"><button type="button" style="color:#25d366" onclick="window.open(waLink('Hola VIDALON STORE, quiero hacer una recarga internacional.\\nPaís: ${intlP}\\nMonto: $${intlUsd} USD\\nUsuario: '+U().user),'_blank')">💬 WhatsApp</button><button type="button" class="hp" onclick="hePagado('${p.m[0]}')">${I('upload')}He pagado</button></div></div>`;
+  $('mc').innerHTML=`${xBtn()}<h3>Seleccionar método de pago</h3>${cards}<div class="mbtns"><button type="button" class="btn-k" onclick="openMonto()">Atrás</button></div>`;}
+function hePagado(m){intlM=m;
+  $('mc').innerHTML=`${xBtn()}<h3>Subir comprobante</h3>
+  <div class="pbox"><b>Comprobante de pago</b><p>$${intlUsd.toFixed(2)} USD · ${m.toUpperCase()}</p>
+  <label class="fsel"><span>Seleccionar archivo</span><em id="iFile">Ningún archivo seleccionado</em><input type="file" accept="image/*,application/pdf" hidden onchange="iFile.textContent=this.files[0]?this.files[0].name:'Ningún archivo seleccionado'"></label>
+  <small class="mp" style="display:block;margin-top:6px">Sube la captura o PDF de tu pago.</small>
+  <label class="lbl">NOTAS OPCIONALES</label><textarea class="inp" id="iNota" rows="4" maxlength="300" style="resize:vertical;color:var(--txt);font:inherit;font-size:15px"></textarea></div>
+  <div class="mbtns"><button type="button" class="btn-k" onclick="openMetodo()">Cancelar</button><button type="button" class="btn-p" onclick="sendIntl()">Enviar comprobante</button></div>`;}
+function sendIntl(){const f=document.querySelector('#mc input[type=file]').files[0];if(!f)return toast('Selecciona tu comprobante');
+  const u=U(),p=PAISES[intlP],nota=$('iNota').value.trim(),mt=`Internacional (${intlP} · ${intlM})`,amt=+(intlUsd*CONFIG.tipoCambio).toFixed(2);
+  const r={id:'R'+Date.now(),met:mt,amt,op:'WhatsApp',at:Date.now(),st:'pend'};u.rec.unshift(r);save();
+  window.open(waLink(`Hola VIDALON STORE 👋 Envié una recarga internacional:\nUsuario: ${u.user}\nPaís: ${intlP}\nMétodo: ${intlM}\nMonto: $${intlUsd.toFixed(2)} USD (${locF(intlUsd*p.tc)} ${p.cur})${nota?'\nNotas: '+nota:''}\nTe adjunto el comprobante 👇`),'_blank');
+  closeMod();met=null;renderRec();refresh();toast('Comprobante registrado. Envíalo por WhatsApp para que lo revisemos.');}
+function drawIntl(){const p=PAISES[intlP];
+  $('rN').innerHTML=!(p&&intlM)?`<button type="button" class="btn-p" style="margin-top:8px" onclick="openPais()">🌎 Seleccionar país</button>`:
+  `<div class="psel">${flag(p.f,30)}<span><b>${intlP} · ${intlM}</b><small>${p.cur} · $1 USD = ${fmtN(p.tc)} ${p.cur}</small></span><button type="button" onclick="openPais()">Cambiar</button></div>`;}
+function renderRec(){const u=U();
+  $('meth').innerHTML=METHODS.map(m=>`<button class="mt ${met===m.k?'on':''}" onclick="pickMet('${m.k}')"><span class="ic" style="color:${m.c};border-color:${m.c}55">${m.ic}</span><b>${m.t}</b><small>${m.d}</small></button>`).join('');
+  const c=s=>u.rec.filter(x=>x.st===s).length;
+  $('rsBal').textContent=money(u.bal);$('rsP').textContent=c('pend');$('rsA').textContent=c('ok');$('rsR').textContent=c('no');
+  $('rsT').textContent=money(u.rec.filter(x=>x.st==='ok').reduce((s,x)=>s+x.amt,0));
+  $('rList').innerHTML=u.rec.length?u.rec.map(x=>txRow({...x,kind:'rec'})).join(''):`<div class="empty"><div class="ic">${I('wallet')}</div><b>Sin recargas aún</b><small>Cuando envíes un comprobante aparecerá aquí.</small></div>`;}
+function pickMet(k){if(k==='wsp'){window.open(waLink('Hola VIDALON STORE, quiero recargar saldo. Usuario: '+U().user),'_blank');return;}
+  met=k;const m=METHODS.find(x=>x.k===k);$('rT').textContent=k==='intl'?m.t:'Recargar con '+m.t;
+  if(k==='intl'){met='intl';intlP='';intlM='';$('rform').classList.remove('on');renderRec();openPais();return;}
+  const info=k==='binance'?`<span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Binance Pay ID: <b style="color:#f0b90b;font-size:17px">${CONFIG.binance.id}</b><button type="button" class="cpy" onclick="copyTxt('${CONFIG.binance.id}')">${I('copy')}Copiar</button></span><span style="display:block;margin-top:6px">A nombre de: <b>${CONFIG.binance.nombre}</b></span>`:`Número: <b>${CONFIG[k].numero}</b> · A nombre de: <b>${CONFIG[k].nombre}</b>`;
+  $('rN').innerHTML=info;$('rQr').innerHTML=`<div><b>${k==='binance'?'◆':k==='yape'?'Y':m.ic}</b>Aquí va tu QR de ${m.t}</div>`;
+  $('rform').classList.add('on');renderRec();$('rform').scrollIntoView({behavior:'smooth',block:'start'});}
+function rAmtS(){const v=+$('rAmt').value,p=met==='intl'&&PAISES[intlP];$('rAmtS').textContent=v>0?(p&&p.cur!=='USD'?`Pagas ${fmtN(v*p.tc)} ${p.cur} · `:'')+`≈ ${money(v*CONFIG.tipoCambio)} de saldo (1 USD = S/ ${CONFIG.tipoCambio})`:'';}
+function sendRecharge(e){e.preventDefault();const u=U(),usd=+$('rAmt').value,amt=usd*CONFIG.tipoCambio,op=$('rOp').value.trim();
+  if(!(usd>=15))return toast('El monto mínimo es $15.00'),false;
+  if(met==='intl'&&!(intlP&&intlM))return toast('Elige tu país y método de pago'),false;
+  const m=METHODS.find(x=>x.k===met);const mt=met==='intl'?`Internacional (${intlP} · ${intlM})`:m.t;const r={id:'R'+Date.now(),met:mt,amt:+amt.toFixed(2),op,at:Date.now(),st:'pend'};u.rec.unshift(r);save();
+  // DEMO: aprobación automática a los 8 segundos (en la versión real la aprueba el administrador)
+  setTimeout(()=>{const uu=U();if(!uu)return;const x=uu.rec.find(z=>z.id===r.id);if(x&&x.st==='pend'){x.st='ok';uu.bal=+(uu.bal+x.amt).toFixed(2);save();refresh();toast('💰 Recarga aprobada: +'+money(x.amt));
+    const cur=location.hash.slice(1);if(['recargar','dashboard','productos'].includes(cur))render(cur);}},8000);
+  $('rform').reset();$('rAmtS').textContent='';$('rFile').textContent='Toca para subir tu captura';$('rform').classList.remove('on');met=null;renderRec();refresh();
+  toast('Comprobante enviado. Lo revisaremos en breve.');
+  window.open(waLink(`Hola VIDALON STORE 👋 Envié una recarga:\nUsuario: ${u.user}\nMétodo: ${mt}\nMonto: $${usd.toFixed(2)} (≈ ${money(amt)})\nOperación: ${op}\nTe adjunto la captura 👇`),'_blank');
+  return false;}
+
+/* ======== RANGO ======== */
+function renderRank(){const u=U(),r=rankOf(u),sp=spent(u),i=RANKS.indexOf(r),nx=RANKS[i+1];
+  const days=Math.max(1,Math.ceil((Date.now()-u.since)/864e5));const mon=u.ord.filter(o=>new Date(o.at).getMonth()===new Date().getMonth()).length;
+  $('rk').style.setProperty('--rc',r.c);$('rk').style.borderColor=r.c+'88';
+  $('rk').innerHTML=`<div class="rk-t"><div class="shield">${I(r.ic==='check'?'check':r.ic)}</div><div><small>TU NIVEL DE MEMBRESÍA</small><h2>${r.n}</h2>
+    <span class="pill" style="color:${r.c};border-color:${r.c}88">${r.n.toUpperCase()}</span>
+    <div class="rk-n"><span><small>GASTO TOTAL</small><b style="color:${r.c}">${money(sp)}</b></span><span><small>COMPRAS</small><b>${u.ord.length}</b></span><span><small>DÍAS CLIENTE</small><b>${days}</b></span></div></div>
+    <div class="pct"><b>${r.off}%</b><small style="letter-spacing:2px;font-weight:800;font-size:11px;color:var(--dim)">DESCUENTO</small></div></div>
+    <div class="prog"><div style="display:flex;justify-content:space-between"><small style="letter-spacing:2px;font-weight:800;font-size:11px;color:var(--dim)">PROGRESO → ${nx?nx.n.toUpperCase():'MÁXIMO'}</small><small style="color:var(--dim)">${nx?money(nx.min):''}</small></div>
+    <div class="bar"><i style="width:${nx?Math.min(100,(sp-r.min)/(nx.min-r.min)*100):100}%"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px"><b style="color:var(--red)">${money(sp)} gastado</b><span style="color:var(--dim)">${nx?'Faltan '+money(nx.min-sp):'¡Rango máximo!'}</span></div></div>`;
+  const st=[['trophy','TOTAL GASTADO',money(sp),'c-r'],['star','COMPRAS',u.ord.length,'c-g'],['zap','PROMEDIO',money(u.ord.length?sp/u.ord.length:0),'c-g'],['fire','ESTE MES',mon,'c-y'],['user','DÍAS CLIENTE',days,'c-r']];
+  $('rkStats').innerHTML=st.map(s=>`<div class="st"><span class="ic">${I(s[0])}</span><small>${s[1]}</small><b class="${s[3]}">${s[2]}</b></div>`).join('');
+  $('lv').innerHTML=RANKS.map((x,j)=>`<div class="${x===r?'on':''}" style="--c:${x.c}"><div class="sh">${I(x.ic==='check'?'check':x.ic)}</div><b>${x.n}</b><small>${x.off}% OFF · desde ${money(x.min)}</small></div>`).join('');}
+
+/* ======== HISTORIAL ======== */
+let hT='Todas';
+function renderHist(){const u=U();const tabs=['Todas','Entregadas','En proceso'];
+  $('hTabs').innerHTML=tabs.map(t=>`<button class="${t===hT?'on':''}" onclick="hT='${t}';renderHist()">${t}</button>`).join('');
+  $('hT').textContent=u.ord.length;$('hE').textContent=u.ord.filter(o=>o.st==='ok').length;$('hP').textContent=u.ord.filter(o=>o.st==='proc').length;
+  const q=$('hq').value.trim().toLowerCase();
+  const l=u.ord.filter(o=>(hT==='Todas'||(hT==='Entregadas'?o.st==='ok':o.st==='proc'))&&(o.name+' '+o.id+' '+o.ff).toLowerCase().includes(q));
+  $('hList').innerHTML=l.length?l.map(o=>txRow({...o,kind:'ord'})).join(''):`<div class="empty"><div class="ic">${I('list')}</div><b>Sin compras registradas</b><small>Cuando compres, tus pedidos aparecerán aquí.</small><br><br><a class="lnk" onclick="go('productos')" style="cursor:pointer">Ir a productos</a></div>`;}
+
+/* ======== init ======== */
+(function(){const d=$('dots');for(let i=0;i<26;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.animationDelay=(-Math.random()*9)+'s';d.appendChild(e);}})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMod();});
+window.addEventListener('hashchange',()=>{if(U())go(location.hash.slice(1));});
+try{if(S.cur&&S.rem===false&&!sessionStorage.getItem('vidalonSes')){S.cur=null;save();}const rm=localStorage.getItem('vidalonRem');if(rm)$('aMail').value=rm;}catch(_){}
+if(U())enter();
+</script>
+</body>
+</html>
