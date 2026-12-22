@@ -441,7 +441,8 @@ body.boot #auth,body.boot #app{visibility:hidden}
 
       <!-- RECARGAR -->
       <div class="view" id="v-recargar">
-        <div class="hd"><small>WALLET VIDALON</small><h1>Recargar Saldo</h1><p>Elige un método, paga y sube tu comprobante. Te acreditamos el saldo al verificarlo.</p></div>
+        <div class="hd"><small>WALLET VIDALON</small><h1>Recargar Saldo</h1><p>Elige un método, paga y sube tu comprobante. Te acreditamos el saldo al verificarlo.</p>
+        <button type="button" class="cpy" style="margin-top:14px" onclick="openTutRec()">📘 ¿Cómo recargar? Ver tutorial por país</button></div>
         <div class="meth" id="meth"></div>
         <form class="rform" id="rform" onsubmit="return sendRecharge(event)">
           <div class="qrbox" id="rQr"></div>
@@ -556,7 +557,7 @@ const PRODUCTS=[
    
 ];
 const TUTS=[
-  {tag:"WALLET · YAPE / BINANCE",t:"CÓMO RECARGAR SALDO",d:"Recarga tu wallet con Yape o Binance Pay en 1 minuto.",art:"💳"},
+  {tag:"WALLET · TODOS LOS PAÍSES",t:"CÓMO RECARGAR SALDO",d:"Elige tu país y sigue los pasos para recargar con tu método de pago.",art:"💳",fn:"openTutRec()"},
   {tag:"IPHONE · CERTIFICADO",t:"CÓMO COMPRAR TU CERTIFICADO",d:"Elige cuántas licencias quieres y paga con tu saldo.",art:"📱"},
   {tag:"IPHONE · IPA IOS",t:"CÓMO ACTIVAR TU KEY",d:"Instala la app e ingresa la key que te enviamos.",art:"🔑"},
   {tag:"MEMBRESÍA · RANGOS",t:"CÓMO SUBIR DE RANGO",d:"Mientras más compras, más descuento tienes.",art:"👑"}
@@ -720,7 +721,7 @@ function confirmBuy(){const u=U(),r=rankOf(u),p=buyP;let ff;
 /* ======== TUTORIALES ======== */
 function renderTuts(){$('tuts').innerHTML=TUTS.map(t=>`<div class="tc"><div class="tv"><span class="art">${t.art}</span><span class="play">${I('play')}</span></div>
   <div class="tb"><span class="tag">▢ ${t.tag}</span><h3>${t.t}</h3><p>${t.d}</p>
-  <div class="acts"><a class="ol" href="javascript:toast('Aquí irá el video del tutorial')">${I('play','style="width:14px;height:14px"')}Ver tutorial ${I('ext','style="width:14px;height:14px"')}</a></div></div></div>`).join('');}
+  <div class="acts"><a class="ol" href="javascript:${t.fn||"toast('Aquí irá el video del tutorial')"}">${I('play','style="width:14px;height:14px"')}Ver tutorial ${I('ext','style="width:14px;height:14px"')}</a></div></div></div>`).join('');}
 
 /* ======== RANKING ======== */
 let rkT='Diario';
@@ -892,6 +893,52 @@ async function admAdj(uid){const x=ADM.users[uid];const v=prompt(`Saldo actual d
 async function admImg(id){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">Cargando…</p>`;$('mod').classList.add('on');
   try{const d=await FB().receipt(id);$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3>${d?`<img src="${d}" style="width:100%;border-radius:14px;margin-top:10px">`:'<p class="mp">Este cliente no subió captura (o subió un PDF). Pídesela por WhatsApp.</p>'}`;}
   catch(e){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">No se pudo cargar.</p>`;}}
+
+
+/* ======== TUTORIAL: CÓMO RECARGAR POR PAÍS ======== */
+const TUT_APP={
+  'Perú':['Abre tu app de <b>Yape</b>.','Toca <b>Yapear</b> y escribe el número que te mostramos.','Escribe el monto en soles exacto y confirma.','Toma <b>captura</b> de la constancia de Yape.'],
+  'Argentina':['Abre <b>Mercado Pago</b>.','Toca <b>Transferir</b> → <b>Con CBU, CVU o alias</b>.','Pega el <b>alias</b> o el <b>CBU</b> que te mostramos y revisa que salga el nombre del titular.','Envía el monto en pesos exacto y toma <b>captura</b> del comprobante.'],
+  'Chile':['Abre la app de tu banco (BancoEstado, Mach, Tenpo, etc.).','Toca <b>Transferir</b> y agrega un destinatario nuevo con el <b>RUT</b>, el <b>tipo de cuenta</b> (Cuenta vista) y el <b>número de cuenta</b> que te mostramos.','Envía el monto en pesos chilenos exacto.','Toma <b>captura</b> del comprobante.'],
+  'Ecuador':['Abre la app de tu banco.','Toca <b>Transferir</b> a otra cuenta de <b>Banco Pichincha</b>.','Usa el <b>número de cuenta</b>, la <b>cédula</b> y el <b>nombre</b> que te mostramos.','Envía el monto en dólares exacto y toma <b>captura</b> del comprobante.'],
+  'España':['Abre la app de tu banco y entra a <b>Bizum</b>.','Toca <b>Enviar dinero</b> y escribe el número que te mostramos.','Envía el monto en euros exacto.','Toma <b>captura</b> del envío.'],
+  'Estados Unidos':['Abre <b>Zelle</b> (o la app de tu banco con Zelle).','Toca <b>Send</b> y escribe el número que te mostramos; revisa que salga el nombre del titular.','Envía el monto en dólares exacto.','Toma <b>captura</b> del envío.'],
+  'Colombia':['Toca el botón <b>WhatsApp</b> que aparece en ese paso y pídenos los datos de pago (Nequi, Daviplata o Bancolombia).','Paga el monto en pesos colombianos exacto.','Toma <b>captura</b> del comprobante.']};
+let tutP='Perú';
+function openTutRec(p){if(p)tutP=p;const P=PAISES[tutP],acc=(P.pay||[])[0],usd=15;
+  const st=(n,h)=>`<div style="display:flex;gap:12px;margin-top:12px"><b style="flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--redsoft);color:#fff;font-size:13px">${n}</b><div style="font-size:14.5px;line-height:1.5">${h}</div></div>`;
+  const app=TUT_APP[tutP]||[];let n=0;
+  $('mc').innerHTML=`${xBtn()}<h3>Cómo recargar saldo</h3><p class="mp">Elige tu país para ver los pasos.</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px">${Object.entries(PAISES).map(([k,v])=>`<button type="button" class="cpy" style="${k===tutP?'border-color:var(--red);color:#fff;background:var(--redsoft)':''}" onclick="openTutRec('${k}')">${flag(v.f,18)} ${k}</button>`).join('')}
+  <button type="button" class="cpy" style="${tutP==='binance'?'border-color:#f0b90b;color:#f0b90b':''}" onclick="openTutBin()">◆ Binance</button></div>
+  <div class="pbox" style="margin-top:12px"><span class="pn">${flag(P.f)}<b>${tutP}</b></span><p class="mp">Moneda: ${P.cur} · $1 USD ≈ ${fmtN(P.tc)} ${P.cur} · Mínimo $15 USD (≈ ${fmtN(usd*P.tc)} ${P.cur})</p>
+  ${acc?`<p class="mp" style="margin-top:4px">Método: <b style="color:#fff">${acc.met}</b></p>`:`<p class="mp" style="margin-top:4px">Métodos: ${P.m.join(' · ')} (te damos los datos por WhatsApp)</p>`}</div>
+  <h4 style="margin-top:16px;font-size:15px">En VIDALON STORE</h4>
+  ${st(++n,'Entra a <b>Recargar Saldo</b> y toca <b>Recarga Internacional</b>.')}
+  ${st(++n,`Elige tu país: <b>${tutP}</b>.`)}
+  ${st(++n,`Escribe cuántos <b>dólares</b> quieres recargar (mínimo $15). Te mostramos el total en ${P.cur} que debes pagar.`)}
+  ${st(++n,acc?`Toca <b>Continuar</b>. Verás los datos de <b>${acc.met}</b>. Usa <b>Copiar</b> para copiarlos.`:'Toca <b>Continuar</b>.')}
+  <h4 style="margin-top:16px;font-size:15px">En tu app de pago</h4>
+  ${app.map(x=>st(++n,x)).join('')}
+  <h4 style="margin-top:16px;font-size:15px">Envía tu comprobante</h4>
+  ${st(++n,'Vuelve a la tienda y toca <b>He pagado</b>.')}
+  ${st(++n,'Toca <b>Seleccionar archivo</b>, elige tu captura y toca <b>Enviar comprobante</b>.')}
+  ${st(++n,'Se abre WhatsApp con tu pedido: <b>envíanos el mensaje y la captura</b>.')}
+  ${st(++n,'Cuando verifiquemos tu pago, el saldo aparece solo en tu cuenta (en soles). Lo ves arriba y en <b>Recargar Saldo</b>.')}
+  <p class="mp" style="margin-top:14px">⚠️ Paga el monto exacto y a nombre del titular que te mostramos. Si tienes dudas, escríbenos por WhatsApp antes de pagar.</p>
+  <div class="mbtns"><button type="button" class="btn-k" onclick="closeMod()">Cerrar</button><button type="button" class="btn-p" onclick="closeMod();go('recargar')">Recargar ahora</button></div>`;
+  $('mod').classList.add('on');$('mc').scrollTop=0;}
+function openTutBin(){const st=(n,h)=>`<div style="display:flex;gap:12px;margin-top:12px"><b style="flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(240,185,11,.15);color:#f0b90b;font-size:13px">${n}</b><div style="font-size:14.5px;line-height:1.5">${h}</div></div>`;
+  $('mc').innerHTML=`${xBtn()}<h3>Cómo recargar con Binance Pay</h3><p class="mp">Para cualquier país. Pagas en USDT.</p>
+  <div style="margin:12px 0"><button type="button" class="cpy" onclick="openTutRec()">← Ver por país</button></div>
+  ${st(1,'Entra a <b>Recargar Saldo</b> y toca <b>Binance Pay</b>.')}
+  ${st(2,`Copia el <b>Binance Pay ID: ${CONFIG.binance.id}</b> (a nombre de <b>${CONFIG.binance.nombre}</b>).`)}
+  ${st(3,'Abre <b>Binance</b> → <b>Pay</b> → <b>Enviar</b> → pega el ID y envía el monto en <b>USDT</b> (mínimo 15).')}
+  ${st(4,'Copia el <b>código de operación</b> y toma <b>captura</b> del pago.')}
+  ${st(5,'En la tienda escribe el monto, el código de operación, sube la captura y toca <b>Enviar comprobante</b>.')}
+  ${st(6,'Envíanos el mensaje de WhatsApp. Cuando verifiquemos el pago, el saldo aparece solo en tu cuenta.')}
+  <div class="mbtns"><button type="button" class="btn-k" onclick="closeMod()">Cerrar</button><button type="button" class="btn-p" onclick="closeMod();go('recargar')">Recargar ahora</button></div>`;
+  $('mod').classList.add('on');$('mc').scrollTop=0;}
 
 /* ======== RANGO ======== */
 function renderRank(){const u=U(),r=rankOf(u),sp=spent(u),i=RANKS.indexOf(r),nx=RANKS[i+1];
