@@ -301,6 +301,7 @@ body.boot #auth,body.boot #app{visibility:hidden}
 
 <!-- ================= AUTH ================= -->
 <section id="auth">
+  <canvas id="aFx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
   <img src="assets/logo.webp" alt="VIDALON STORE" class="auth-logo">
   <h1 class="auth-t" id="authT">BIENVENI<span>DO</span><br>DE NUE<span>VO</span></h1>
   <p class="auth-s" id="authS">Inicia sesión en tu cuenta para continuar.</p>
@@ -643,7 +644,25 @@ async function forgotPw(){const m=$('aMail').value.trim();
   if(!/^\S+@\S+\.\S+$/.test(m)){$('aErr').textContent='Escribe tu correo arriba y vuelve a tocar "¿Olvidaste tu contraseña?".';return;}
   try{await FB().reset(m);$('aErr').textContent='';toast('Te enviamos un correo para cambiar tu contraseña');}catch(e){$('aErr').textContent=authErr(e);}}
 function logout(){entered=false;if(FB())FB().logout();}
-function showAuth(){document.body.classList.remove('boot');entered=false;closeMod();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
+/* partículas rojas del inicio */
+(function(){const cv=document.getElementById('aFx'),cx=cv.getContext('2d'),au=document.getElementById('auth');let W,H,D,P=[],on=false;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function size(){D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+   const n=Math.round(Math.min(90,W*H/9000));while(P.length<n)P.push(mk(true));P.length=n;}
+ function mk(any){return{x:rnd(0,W),y:any?rnd(0,H):H+10,r:rnd(.6,2.6),vy:rnd(.25,1.1),vx:rnd(-.25,.25),w:rnd(0,6.28),ws:rnd(.01,.03),a:rnd(.35,1),tw:rnd(.02,.06)};}
+ function f(){if(!on)return;if(au.style.display==='none'||!au.offsetParent){on=false;return;}
+   cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+   for(const p of P){p.y-=p.vy;p.w+=p.ws;p.x+=p.vx+Math.sin(p.w)*.35;p.a+=Math.sin(p.w*3)*p.tw*.3;
+     if(p.y<-10||p.x<-10||p.x>W+10)Object.assign(p,mk(false));
+     const al=Math.max(.15,Math.min(1,p.a))*Math.min(1,(H-p.y)/120+.2),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
+     g.addColorStop(0,`rgba(255,170,170,${al})`);g.addColorStop(.18,`rgba(255,60,80,${al*.9})`);g.addColorStop(.4,`rgba(255,43,68,${al*.6})`);g.addColorStop(1,'rgba(255,43,68,0)');
+     cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*5,0,6.283);cx.fill();}
+   cx.globalCompositeOperation='source-over';requestAnimationFrame(f);}
+ window.authFx=function(){if(on)return;on=true;size();requestAnimationFrame(f);};
+ addEventListener('resize',()=>{if(on)size();});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(window.authFx,50);else window.authFx=()=>{};
+})();
+function showAuth(){setTimeout(()=>window.authFx&&authFx(),30);document.body.classList.remove('boot');entered=false;closeMod();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
 function enter(){document.body.classList.remove('boot');
   document.querySelectorAll('.admx').forEach(x=>x.style.display=isAdm?'':'none');
   if(entered){refresh();const v=location.hash.slice(1);if($('v-'+v)&&$('v-'+v).classList.contains('on'))render(v);return;}
