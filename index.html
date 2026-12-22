@@ -358,7 +358,7 @@ body.boot #auth,body.boot #app{visibility:hidden}
       <button class="ib" onclick="toast('No tienes notificaciones nuevas')" aria-label="Notificaciones">__BELL__<span class="dot" id="nDot" style="display:none"></span></button>
       <button class="ib" onclick="logout()" aria-label="Cerrar sesión">__OUT__</button>
       <span class="sp"></span>
-      <span class="chip bal" onclick="go('recargar')" style="cursor:pointer">__COIN__<span id="tBal">S/ 0.00</span></span>
+      <span class="chip bal" onclick="go('recargar')" style="cursor:pointer">__COIN__<span id="tBal">$0.00</span></span>
       <span class="chip off hide-m">% <span id="tOff">0% OFF</span></span>
     </header>
 
@@ -382,7 +382,7 @@ body.boot #auth,body.boot #app{visibility:hidden}
       <!-- PRODUCTOS -->
       <div class="view" id="v-productos">
         <div class="hd"><small>VIDALON STORE</small><h1>Catálogo de Productos</h1>
-          <div class="pills"><span class="pill r" id="pBal">S/ 0.00</span><span class="pill" id="pRank">Bronze · 0% OFF</span></div></div>
+          <div class="pills"><span class="pill r" id="pBal">$0.00</span><span class="pill" id="pRank">Bronze · 0% OFF</span></div></div>
         <div class="tools">
           <label class="search">__SEARCH__<input id="q" placeholder="Buscar productos..." oninput="renderProducts()"></label>
           <div class="tg" id="cats"></div>
@@ -404,9 +404,9 @@ body.boot #auth,body.boot #app{visibility:hidden}
           <p style="margin-bottom:0">Compite por el TOP 1 y gana premios en saldo. Solo el primer lugar gana en cada categoría.</p>
         </div>
         <div class="prz">
-          <div class="pz"><div class="ic">🥇</div><b class="c-p">S/ 10.00</b><small>PREMIO TOP 1 DIARIO</small></div>
-          <div class="pz" style="border-color:rgba(255,43,68,.4)"><div class="ic">🏆</div><b class="c-r">S/ 50.00</b><small>PREMIO TOP 1 SEMANAL</small></div>
-          <div class="pz"><div class="ic">💎</div><b class="c-v">S/ 150.00</b><small>PREMIO TOP 1 MENSUAL</small></div>
+          <div class="pz"><div class="ic">🥇</div><b class="c-p">$3.00</b><small>PREMIO TOP 1 DIARIO</small></div>
+          <div class="pz" style="border-color:rgba(255,43,68,.4)"><div class="ic">🏆</div><b class="c-r">$15.00</b><small>PREMIO TOP 1 SEMANAL</small></div>
+          <div class="pz"><div class="ic">💎</div><b class="c-v">$40.00</b><small>PREMIO TOP 1 MENSUAL</small></div>
         </div>
         <div class="prz">
           <div class="cd" style="--c:var(--pink)"><small>PREMIO DIARIO</small><b id="cdD">--</b><small>HORAS · MIN · SEG</small></div>
@@ -425,8 +425,8 @@ body.boot #auth,body.boot #app{visibility:hidden}
       <div class="view" id="v-dashboard">
         <div class="hd"><small>PANEL DE USUARIO</small><h1 id="hola">¡Hola!</h1><p>Administra tu cuenta y realiza operaciones de forma segura.</p></div>
         <div class="stats" style="grid-template-columns:1fr 1fr">
-          <div class="st bc-r"><span class="ic">__WALLET__</span><small>SALDO DISPONIBLE</small><b class="c-r" id="dBal">S/ 0.00</b></div>
-          <div class="st"><span class="ic" style="color:var(--gold)">__GIFT__</span><small>SALDO BONUS</small><b class="c-y" id="dBon">S/ 0.00</b></div>
+          <div class="st bc-r"><span class="ic">__WALLET__</span><small>SALDO DISPONIBLE</small><b class="c-r" id="dBal">$0.00</b></div>
+          <div class="st"><span class="ic" style="color:var(--gold)">__GIFT__</span><small>SALDO BONUS</small><b class="c-y" id="dBon">$0.00</b></div>
         </div>
         <div class="mini-t">AJUSTES DE CUENTA</div>
         <div class="set">
@@ -460,11 +460,11 @@ body.boot #auth,body.boot #app{visibility:hidden}
           </div>
         </form>
         <div class="stats">
-          <div class="st"><span class="ic">__WALLET__</span><small>SALDO ACTUAL</small><b class="c-r" id="rsBal">S/ 0.00</b></div>
+          <div class="st"><span class="ic">__WALLET__</span><small>SALDO ACTUAL</small><b class="c-r" id="rsBal">$0.00</b></div>
           <div class="st bc-y"><span class="ic" style="color:var(--gold)">__CLOCK__</span><small>PENDIENTES</small><b class="c-y" id="rsP">0</b></div>
           <div class="st bc-g"><span class="ic" style="color:var(--green)">__CHECK__</span><small>APROBADAS</small><b class="c-g" id="rsA">0</b></div>
           <div class="st bc-r"><span class="ic">__XC__</span><small>RECHAZADAS</small><b class="c-p" id="rsR">0</b></div>
-          <div class="st"><span class="ic" style="color:var(--green)">__CLIP__</span><small>TOTAL ACREDITADO</small><b class="c-g" id="rsT">S/ 0.00</b></div>
+          <div class="st"><span class="ic" style="color:var(--green)">__CLIP__</span><small>TOTAL ACREDITADO</small><b class="c-g" id="rsT">$0.00</b></div>
         </div>
         <div id="rList"></div>
       </div>
@@ -497,7 +497,7 @@ body.boot #auth,body.boot #app{visibility:hidden}
           <div class="st bc-y"><span class="ic" style="color:var(--gold)">__WALLET__</span><small>RECARGAS PENDIENTES</small><b class="c-y" id="aRP">0</b></div>
           <div class="st bc-y"><span class="ic" style="color:var(--gold)">__CART__</span><small>PEDIDOS EN PROCESO</small><b class="c-y" id="aPP">0</b></div>
           <div class="st"><span class="ic">__USER__</span><small>USUARIOS</small><b class="c-r" id="aUN">0</b></div>
-          <div class="st bc-g"><span class="ic" style="color:var(--green)">__COIN__</span><small>SALDO DE CLIENTES</small><b class="c-g" id="aSB">S/ 0.00</b></div>
+          <div class="st bc-g"><span class="ic" style="color:var(--green)">__COIN__</span><small>SALDO DE CLIENTES</small><b class="c-g" id="aSB">$0.00</b></div>
         </div>
         <div class="tools"><div class="tg" id="aTabs"></div><label class="search">__SEARCH__<input id="aq" placeholder="Buscar usuario, correo o pedido..." oninput="renderAdmin()"></label></div>
         <div id="aList"></div>
@@ -521,14 +521,14 @@ const CONFIG={
   whatsapp:"56968211949",          // número con código de país, sin + ni espacios
   yape:{numero:"919 757 708", nombre:"Vidalon Store"},
   binance:{id:"1292655800",nombre:"REVOLT X"},
-  moneda:"S/",
+  moneda:"$",
   tipoCambio:3.75                  // 1 dólar = S/ 3.75 (para productos en dólares)
 };
 const RANKS=[
   {n:"Bronze",min:0,off:0,c:"#cd7f32",ic:"shield"},
-  {n:"VIP",min:100,off:2,c:"#4fd1ff",ic:"check"},
+  {n:"VIP",min:93.75,off:2,c:"#4fd1ff",ic:"check"},
   {n:"Premium",min:300,off:4,c:"#b98cff",ic:"star"},
-  {n:"Diamond",min:700,off:6,c:"#5ad8ff",ic:"gem"},
+  {n:"Diamond",min:712.5,off:6,c:"#5ad8ff",ic:"gem"},
   {n:"Deluxe",min:1500,off:8,c:"#ff6f91",ic:"spark"},
   {n:"Elite",min:3000,off:10,c:"#ffb53b",ic:"crown"}];
 const D=n=>`assets/d${n}c.webp`;
@@ -602,7 +602,7 @@ const LOGO='<svg viewBox="0 0 40 40" width="26" height="26"><defs><linearGradien
 
 /* ======== STATE (Firebase: cuentas y saldo en la nube) ======== */
 const $=id=>document.getElementById(id);
-const money=n=>CONFIG.moneda+' '+Number(n).toFixed(2);
+const money=n=>{const v=Number(n)/CONFIG.tipoCambio;return (v<0?'-$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}; // saldo guardado en soles, se muestra en dólares
 const pm=(p,n)=>p.usd?'$'+Number(n).toFixed(2):money(n);
 const toSol=(p,n)=>p.usd?n*CONFIG.tipoCambio:n;
 const C=n=>Math.round(n*100);
@@ -701,7 +701,7 @@ function drawBuy(){const u=U(),r=rankOf(u),p=buyP,base=p.opts?p.opts[buyO].p:p.p
   ${p.opts?`<label class="lbl">SELECCIONA TU DURACIÓN</label><div class="opts">${p.opts.map((o,k)=>`<button class="opt ${k===buyO?'on':''}" onclick="buyO=${k};drawBuy()"><span>${o.l}</span><b>${pm(p,o.p*(1-r.off/100))}</b></button>`).join('')}</div>${p.qty?`<label class="lbl">¿CUÁNTAS LICENCIAS QUIERES?</label><div class="qty"><button type="button" onclick="setQ(-1)" ${buyQ<=1?'disabled':''}>−</button><b>${buyQ}</b><button type="button" onclick="setQ(1)">+</button></div>`:''}`:
   `<label class="lbl">CANTIDAD</label><div class="opts" style="grid-template-columns:repeat(4,1fr)">${[1,2,3,5].map(n=>`<button class="opt ${n===buyQ?'on':''}" style="justify-content:center" onclick="buyQ=${n};drawBuy()">x${n}</button>`).join('')}</div>`}
   <div class="tot"><span>Precio${r.off?` (−${r.off}% ${r.n})`:''}</span><span>${pm(p,unit)} c/u</span></div>
-  <div class="tot" style="margin-top:8px;border:0;padding-top:0"><span>Total</span><b>${pm(p,tot)}</b></div>${p.usd?`<p class="mp" style="text-align:right">≈ ${money(totS)} ${(p.opts&&p.opts[buyO].s!=null)?'':'(1 USD = S/ '+CONFIG.tipoCambio+')'}</p>`:''}
+  <div class="tot" style="margin-top:8px;border:0;padding-top:0"><span>Total</span><b>${pm(p,tot)}</b></div>
   <p class="mp" style="margin-top:6px">Tu saldo: <b style="color:${ok?'var(--green)':'#ff8a98'}">${money(u.bal)}</b></p>
   ${ok?`<button class="btn-p" onclick="confirmBuy()">Pagar con mi saldo</button>`:`<button class="btn-p" onclick="closeMod();go('recargar')">Recargar saldo (te faltan ${money(totS-u.bal)})</button>`}
   <div class="err" id="bErr"></div>`;}
@@ -727,7 +727,7 @@ function renderTuts(){$('tuts').innerHTML=TUTS.map(t=>`<div class="tc"><div clas
 /* ======== RANKING ======== */
 let rkT='Diario';
 const RANK_DATA={Diario:[[],[]],Semanal:[[],[]],Mensual:[[],[]]}; // [top recargas, top compras]: [nombre, monto]
-function renderRanking(){const tabs={Diario:'S/ 10.00',Semanal:'S/ 50.00',Mensual:'S/ 150.00'};
+function renderRanking(){const tabs={Diario:'$3.00',Semanal:'$15.00',Mensual:'$40.00'};
   $('rkTabs').innerHTML=Object.keys(tabs).map(k=>`<button class="${k===rkT?'on':''}" onclick="rkT='${k}';renderRanking()">${k} (${tabs[k]})</button>`).join('');
   $('rkA').textContent='Top Recargas — '+rkT;$('rkB').textContent='Top Compras — '+rkT;
   const med=['🥇','🥈','🥉','🏅'];const L=(arr,f)=>arr.map((x,i)=>`<div class="it"><span style="font-size:22px">${med[i]}</span><span><b>${x[0]}</b><small>${Math.max(1,Math.round(x[1]/12))} movimientos</small></span><span class="am">${money(x[1]*f)}</span></div>`).join('');
@@ -845,7 +845,7 @@ function pickMet(k){if(k==='wsp'){window.open(waLink('Hola VIDALON STORE, quiero
   const info=k==='binance'?`<span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Binance Pay ID: <b style="color:#f0b90b;font-size:17px">${CONFIG.binance.id}</b><button type="button" class="cpy" onclick="copyTxt('${CONFIG.binance.id}')">${I('copy')}Copiar</button></span><span style="display:block;margin-top:6px">A nombre de: <b>${CONFIG.binance.nombre}</b></span>`:`Número: <b>${CONFIG[k].numero}</b> · A nombre de: <b>${CONFIG[k].nombre}</b>`;
   $('rN').innerHTML=info;$('rQr').innerHTML=`<div><b>${k==='binance'?'◆':k==='yape'?'Y':m.ic}</b>Aquí va tu QR de ${m.t}</div>`;
   $('rform').classList.add('on');renderRec();$('rform').scrollIntoView({behavior:'smooth',block:'start'});}
-function rAmtS(){const v=+$('rAmt').value,p=met==='intl'&&PAISES[intlP];$('rAmtS').textContent=v>0?(p&&p.cur!=='USD'?`Pagas ${fmtN(v*p.tc)} ${p.cur} · `:'')+`≈ ${money(v*CONFIG.tipoCambio)} de saldo (1 USD = S/ ${CONFIG.tipoCambio})`:'';}
+function rAmtS(){const v=+$('rAmt').value,p=met==='intl'&&PAISES[intlP];$('rAmtS').textContent=v>0?(p&&p.cur!=='USD'?`Pagas ${fmtN(v*p.tc)} ${p.cur} · `:'')+`Recibes ${money(v*CONFIG.tipoCambio)} de saldo`:'';}
 function sendRecharge(e){e.preventDefault();const u=U(),usd=+$('rAmt').value,amt=usd*CONFIG.tipoCambio,op=$('rOp').value.trim();
   if(!(usd>=30))return toast('El monto mínimo es $30.00'),false;
   if(met==='intl'&&!(intlP&&intlM))return toast('Elige tu país y método de pago'),false;
@@ -889,11 +889,11 @@ function renderAdmin(){if(!isAdm)return;const tabs={Recargas:ADM.rec.filter(x=>x
   $('aList').innerHTML=h||`<div class="empty"><div class="ic">${I('list')}</div><b>No hay nada aquí todavía</b><small>Cuando tus clientes recarguen o compren, aparecerá en esta lista.</small></div>`;}
 async function admDo(b,act,id){const msg={approve:'¿Aprobar esta recarga y sumar el saldo al cliente?',rejectRec:'¿Rechazar esta recarga?',deliver:'¿Marcar este pedido como entregado?',rejectOrd:'¿Rechazar este pedido y devolver el saldo al cliente?'}[act];
   if(!confirm(msg))return;b.disabled=true;try{await FB()[act](id);toast('Listo ✅');}catch(e){console.error(e);b.disabled=false;toast('No se pudo: '+(e.message||'error'));}}
-async function admAdj(uid){const x=ADM.users[uid];const v=prompt(`Saldo actual de ${x.user}: ${money((x.balC||0)/100)}\n\nEscribe cuánto SUMAR en soles (usa − para restar). Ej: 20 o -5\nPara DEJAR un saldo exacto usa =. Ej: =0 o =50`);if(v===null)return;
+async function admAdj(uid){const x=ADM.users[uid];const v=prompt(`Saldo actual de ${x.user}: ${money((x.balC||0)/100)}\n\nEscribe cuánto SUMAR en dólares (usa − para restar). Ej: 20 o -5\nPara DEJAR un saldo exacto usa =. Ej: =0 o =50`);if(v===null)return;
   const set=v.trim().startsWith('='),n=parseFloat(v.trim().replace(/^=/,'').replace(',','.'));
-  if(!isFinite(n)||(!set&&!n)||(set&&n<0))return toast('Monto no válido');if(Math.abs(n)>10000)return toast('Máximo S/ 10,000 por ajuste');
-  if(!confirm(set?`¿Dejar el saldo de ${x.user} en ${money(n)}?`:`¿${n>0?'Sumar':'Restar'} ${money(Math.abs(n))} ${n>0?'a':'de'} ${x.user}?`))return;
-  try{await FB().adjust(uid,C(n),set);toast('Saldo actualizado');}catch(e){toast('No se pudo: '+(e.message||'error'));}}
+  if(!isFinite(n)||(!set&&!n)||(set&&n<0))return toast('Monto no válido');if(Math.abs(n)>3000)return toast('Máximo $3,000 por ajuste');
+  if(!confirm(set?`¿Dejar el saldo de ${x.user} en ${money(n*CONFIG.tipoCambio)}?`:`¿${n>0?'Sumar':'Restar'} ${money(Math.abs(n)*CONFIG.tipoCambio)} ${n>0?'a':'de'} ${x.user}?`))return;
+  try{await FB().adjust(uid,C(n*CONFIG.tipoCambio),set);toast('Saldo actualizado');}catch(e){toast('No se pudo: '+(e.message||'error'));}}
 async function admImg(id){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">Cargando…</p>`;$('mod').classList.add('on');
   try{const d=await FB().receipt(id);$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3>${d?`<img src="${d}" style="width:100%;border-radius:14px;margin-top:10px">`:'<p class="mp">Este cliente no subió captura (o subió un PDF). Pídesela por WhatsApp.</p>'}`;}
   catch(e){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">No se pudo cargar.</p>`;}}
@@ -910,7 +910,7 @@ const TUT_APP={
   'Colombia':['Toca el botón <b>WhatsApp</b> que aparece en ese paso y pídenos los datos de pago (Nequi, Daviplata o Bancolombia).','Paga el monto en pesos colombianos exacto.','Toma <b>captura</b> del comprobante.']};
 let tutP='Perú';
 function openTutVid(){$('mc').innerHTML=`${xBtn()}<h3>Cómo recargar saldo</h3><p class="mp">Video tutorial paso a paso.</p>
-  <video src="assets/tutorial-recarga.mp4?v=2" poster="assets/tutorial-recarga.jpg?v=2" controls playsinline autoplay style="display:block;width:100%;max-height:68vh;margin:12px auto 0;border-radius:16px;background:#000;object-fit:contain"></video>
+  <video src="assets/tutorial-recarga.mp4?v=3" poster="assets/tutorial-recarga.jpg?v=3" controls playsinline autoplay style="display:block;width:100%;max-height:68vh;margin:12px auto 0;border-radius:16px;background:#000;object-fit:contain"></video>
   <div class="mbtns"><button type="button" class="btn-k" onclick="openTutRec()">📘 Guía por país</button><button type="button" class="btn-p" onclick="closeMod();go('recargar')">Recargar ahora</button></div>`;
   $('mod').classList.add('on');try{const a=$('bgm');if(a&&!a.paused){a.pause();window._musWas=1;}}catch(_){} }
 function openTutRec(p){if(p)tutP=p;const P=PAISES[tutP],acc=(P.pay||[])[0],usd=30;
@@ -932,7 +932,7 @@ function openTutRec(p){if(p)tutP=p;const P=PAISES[tutP],acc=(P.pay||[])[0],usd=3
   ${st(++n,'Vuelve a la tienda y toca <b>He pagado</b>.')}
   ${st(++n,'Toca <b>Seleccionar archivo</b>, elige tu captura y toca <b>Enviar comprobante</b>.')}
   ${st(++n,'Se abre WhatsApp con tu pedido: <b>envíanos el mensaje y la captura</b>.')}
-  ${st(++n,'Cuando verifiquemos tu pago, el saldo aparece solo en tu cuenta (en soles). Lo ves arriba y en <b>Recargar Saldo</b>.')}
+  ${st(++n,'Cuando verifiquemos tu pago, el saldo aparece solo en tu cuenta (en dólares). Lo ves arriba y en <b>Recargar Saldo</b>.')}
   <p class="mp" style="margin-top:14px">⚠️ Paga el monto exacto y a nombre del titular que te mostramos. Si tienes dudas, escríbenos por WhatsApp antes de pagar.</p>
   <div class="mbtns"><button type="button" class="btn-k" onclick="closeMod()">Cerrar</button><button type="button" class="btn-p" onclick="closeMod();go('recargar')">Recargar ahora</button></div>`;
   $('mod').classList.add('on');$('mc').scrollTop=0;}
@@ -1030,7 +1030,7 @@ onAuthStateChanged(auth,async u=>{
   let prev=null;
   subs.push(onSnapshot(query(collection(db,'recargas'),where('uid','==',u.uid)),s=>{
     const l=sortAt(s.docs.map(mapRec));
-    if(prev)l.forEach(x=>{if(x.st!=='pend'&&prev[x._id]==='pend')window.toast(x.st==='ok'?'💰 Recarga aprobada: +S/ '+x.amt.toFixed(2):'❌ Tu recarga fue rechazada. Escríbenos por WhatsApp.');});
+    if(prev)l.forEach(x=>{if(x.st!=='pend'&&prev[x._id]==='pend')window.toast(x.st==='ok'?'💰 Recarga aprobada: +$'+(x.amt/3.75).toFixed(2):'❌ Tu recarga fue rechazada. Escríbenos por WhatsApp.');});
     prev=Object.fromEntries(l.map(x=>[x._id,x.st]));me().rec=l;window.onFbUser();},e=>console.error('rec',e)));
   subs.push(onSnapshot(query(collection(db,'pedidos'),where('uid','==',u.uid)),s=>{me().ord=sortAt(s.docs.map(mapOrd));window.onFbUser();},e=>console.error('ord',e)));
   if(adm){
