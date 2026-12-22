@@ -442,7 +442,7 @@ body.boot #auth,body.boot #app{visibility:hidden}
       <!-- RECARGAR -->
       <div class="view" id="v-recargar">
         <div class="hd"><small>WALLET VIDALON</small><h1>Recargar Saldo</h1><p>Elige un método, paga y sube tu comprobante. Te acreditamos el saldo al verificarlo.</p>
-        <button type="button" class="cpy" style="margin-top:14px" onclick="openTutRec()">📘 ¿Cómo recargar? Ver tutorial por país</button></div>
+        <button type="button" class="cpy" style="margin-top:14px" onclick="openTutVid()">▶ ¿Cómo recargar? Ver video tutorial</button></div>
         <div class="meth" id="meth"></div>
         <form class="rform" id="rform" onsubmit="return sendRecharge(event)">
           <div class="qrbox" id="rQr"></div>
@@ -557,7 +557,7 @@ const PRODUCTS=[
    
 ];
 const TUTS=[
-  {tag:"WALLET · TODOS LOS PAÍSES",t:"CÓMO RECARGAR SALDO",d:"Elige tu país y sigue los pasos para recargar con tu método de pago.",art:"💳",fn:"openTutRec()"},
+  {tag:"WALLET · TODOS LOS PAÍSES",t:"CÓMO RECARGAR SALDO",d:"Elige tu país y sigue los pasos para recargar con tu método de pago.",art:"💳",fn:"openTutVid()",fn2:"openTutRec()"},
   {tag:"IPHONE · CERTIFICADO",t:"CÓMO COMPRAR TU CERTIFICADO",d:"Elige cuántas licencias quieres y paga con tu saldo.",art:"📱"},
   {tag:"IPHONE · IPA IOS",t:"CÓMO ACTIVAR TU KEY",d:"Instala la app e ingresa la key que te enviamos.",art:"🔑"},
   {tag:"MEMBRESÍA · RANGOS",t:"CÓMO SUBIR DE RANGO",d:"Mientras más compras, más descuento tienes.",art:"👑"}
@@ -704,7 +704,7 @@ function drawBuy(){const u=U(),r=rankOf(u),p=buyP,base=p.opts?p.opts[buyO].p:p.p
   <p class="mp" style="margin-top:6px">Tu saldo: <b style="color:${ok?'var(--green)':'#ff8a98'}">${money(u.bal)}</b></p>
   ${ok?`<button class="btn-p" onclick="confirmBuy()">Pagar con mi saldo</button>`:`<button class="btn-p" onclick="closeMod();go('recargar')">Recargar saldo (te faltan ${money(totS-u.bal)})</button>`}
   <div class="err" id="bErr"></div>`;}
-function closeMod(){$('mod').classList.remove('on');}
+function closeMod(){$('mod').classList.remove('on');const v=document.querySelector('#mc video');if(v){v.pause();v.removeAttribute('src');v.load();}if(window._musWas){window._musWas=0;try{$('bgm').play().catch(()=>{})}catch(_){}}}
 function confirmBuy(){const u=U(),r=rankOf(u),p=buyP;let ff;
   if(p.qty&&p.field){const v=Array.from({length:buyQ},(_,k)=>buyFs[k]||'');const bad=v.findIndex(x=>!new RegExp(p.field.re).test(x));
     if(bad>=0){$('bErr').textContent=(buyQ>1?'Licencia '+(bad+1)+': ':'')+p.field.err;return;}ff=v.join(', ');}
@@ -721,7 +721,7 @@ function confirmBuy(){const u=U(),r=rankOf(u),p=buyP;let ff;
 /* ======== TUTORIALES ======== */
 function renderTuts(){$('tuts').innerHTML=TUTS.map(t=>`<div class="tc"><div class="tv"><span class="art">${t.art}</span><span class="play">${I('play')}</span></div>
   <div class="tb"><span class="tag">▢ ${t.tag}</span><h3>${t.t}</h3><p>${t.d}</p>
-  <div class="acts"><a class="ol" href="javascript:${t.fn||"toast('Aquí irá el video del tutorial')"}">${I('play','style="width:14px;height:14px"')}Ver tutorial ${I('ext','style="width:14px;height:14px"')}</a></div></div></div>`).join('');}
+  <div class="acts"><a class="ol" href="javascript:${t.fn||"toast('Aquí irá el video del tutorial')"}">${I('play','style="width:14px;height:14px"')}Ver ${t.fn2?'video':'tutorial'} ${I('ext','style="width:14px;height:14px"')}</a>${t.fn2?`<a class="ol" href="javascript:${t.fn2}">📘 Guía por país</a>`:''}</div></div></div>`).join('');}
 
 /* ======== RANKING ======== */
 let rkT='Diario';
@@ -905,10 +905,14 @@ const TUT_APP={
   'Estados Unidos':['Abre <b>Zelle</b> (o la app de tu banco con Zelle).','Toca <b>Send</b> y escribe el número que te mostramos; revisa que salga el nombre del titular.','Envía el monto en dólares exacto.','Toma <b>captura</b> del envío.'],
   'Colombia':['Toca el botón <b>WhatsApp</b> que aparece en ese paso y pídenos los datos de pago (Nequi, Daviplata o Bancolombia).','Paga el monto en pesos colombianos exacto.','Toma <b>captura</b> del comprobante.']};
 let tutP='Perú';
+function openTutVid(){$('mc').innerHTML=`${xBtn()}<h3>Cómo recargar saldo</h3><p class="mp">Video tutorial paso a paso.</p>
+  <video src="assets/tutorial-recarga.mp4" poster="assets/tutorial-recarga.jpg" controls playsinline autoplay style="display:block;width:100%;max-height:68vh;margin:12px auto 0;border-radius:16px;background:#000;object-fit:contain"></video>
+  <div class="mbtns"><button type="button" class="btn-k" onclick="openTutRec()">📘 Guía por país</button><button type="button" class="btn-p" onclick="closeMod();go('recargar')">Recargar ahora</button></div>`;
+  $('mod').classList.add('on');try{const a=$('bgm');if(a&&!a.paused){a.pause();window._musWas=1;}}catch(_){} }
 function openTutRec(p){if(p)tutP=p;const P=PAISES[tutP],acc=(P.pay||[])[0],usd=15;
   const st=(n,h)=>`<div style="display:flex;gap:12px;margin-top:12px"><b style="flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--redsoft);color:#fff;font-size:13px">${n}</b><div style="font-size:14.5px;line-height:1.5">${h}</div></div>`;
   const app=TUT_APP[tutP]||[];let n=0;
-  $('mc').innerHTML=`${xBtn()}<h3>Cómo recargar saldo</h3><p class="mp">Elige tu país para ver los pasos.</p>
+  $('mc').innerHTML=`${xBtn()}<h3>Cómo recargar saldo</h3><p class="mp">Elige tu país para ver los pasos. <a href="javascript:openTutVid()" style="color:var(--red);font-weight:700">▶ Ver video</a></p>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px">${Object.entries(PAISES).map(([k,v])=>`<button type="button" class="cpy" style="${k===tutP?'border-color:var(--red);color:#fff;background:var(--redsoft)':''}" onclick="openTutRec('${k}')">${flag(v.f,18)} ${k}</button>`).join('')}
   <button type="button" class="cpy" style="${tutP==='binance'?'border-color:#f0b90b;color:#f0b90b':''}" onclick="openTutBin()">◆ Binance</button></div>
   <div class="pbox" style="margin-top:12px"><span class="pn">${flag(P.f)}<b>${tutP}</b></span><p class="mp">Moneda: ${P.cur} · $1 USD ≈ ${fmtN(P.tc)} ${P.cur} · Mínimo $15 USD (≈ ${fmtN(usd*P.tc)} ${P.cur})</p>
