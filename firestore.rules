@@ -69,6 +69,12 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Ranking público: todos los clientes lo leen, solo el dueño lo actualiza.
+    match /rank/{id} {
+      allow read: if signed();
+      allow write: if isAdmin();
+    }
+
     // Captura del comprobante de cada recarga (se guarda aparte para que el panel cargue rápido).
     match /comprobantes/{id} {
       allow read: if isAdmin() || (signed() && resource.data.uid == request.auth.uid);
