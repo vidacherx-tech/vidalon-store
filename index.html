@@ -137,6 +137,13 @@ body.boot #auth,body.boot #app{visibility:hidden}
 .pc{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
 .pc:hover{border-color:rgba(255,43,68,.5);transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.4)}
 .pi{height:160px;display:grid;place-items:center;position:relative;overflow:hidden}
+.ffd{display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:14px 18px;border-radius:20px;border:1px solid rgba(90,216,255,.45);background:linear-gradient(110deg,#07202e,#150d12 60%);box-shadow:0 0 24px rgba(90,216,255,.15);text-decoration:none;color:#fff;transition:.2s}
+.ffd:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(90,216,255,.3)}
+.ffd img{width:92px;height:auto;flex:none;filter:drop-shadow(0 6px 14px rgba(90,216,255,.45))}
+.ffdt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ffdt small{letter-spacing:3px;font-weight:800;font-size:11px;color:#5ad8ff}
+.ffdt b{font-size:20px;font-weight:900}.ffdt em{font-style:normal;font-size:13.5px;color:var(--muted)}
+.ffdb{flex:none;padding:12px 18px;border-radius:14px;font-weight:800;background:linear-gradient(90deg,#1fb6ff,#5ad8ff);color:#06141c}
+@media(max-width:560px){.ffd{flex-wrap:wrap;gap:10px 14px}.ffd img{width:70px}.ffdt b{font-size:17px}.ffdb{width:100%;text-align:center}}
 .pi.cv{height:auto;display:block;background:#000 !important}
 .pi.cv img{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;filter:none}
 .pi img{max-width:72%;max-height:78%;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6));position:relative}
@@ -390,6 +397,11 @@ body.boot #auth,body.boot #app{visibility:hidden}
           <label class="search">__SEARCH__<input id="q" placeholder="Buscar productos..." oninput="renderProducts()"></label>
           <div class="tg" id="cats"></div>
         </div>
+        <a class="ffd" href="https://ariarecargasff.com" target="_blank" rel="noopener">
+          <img src="assets/d6c.webp" alt="" loading="lazy">
+          <span class="ffdt"><small>FREE FIRE</small><b>💎 DIAMANTES BARATOS</b><em>Recarga diamantes al mejor precio en Aria Recargas</em></span>
+          <span class="ffdb">Ir a comprar →</span>
+        </a>
         <div class="grid" id="grid"></div>
       </div>
 
