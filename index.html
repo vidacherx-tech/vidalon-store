@@ -450,8 +450,8 @@ body.boot #auth,body.boot #app{visibility:hidden}
             <h3 id="rT">Yape</h3>
             <p class="num" id="rN"></p>
             <label class="lbl">MONTO A RECARGAR (USD)</label>
-            <input class="inp" id="rAmt" type="number" min="15" step="0.5" placeholder="Mínimo $15.00" required oninput="rAmtS()"><p class="mp" id="rAmtS" style="margin-top:6px"></p>
-            <div class="amts"><button type="button" onclick="rAmt.value=15;rAmtS()">$15</button><button type="button" onclick="rAmt.value=20;rAmtS()">$20</button><button type="button" onclick="rAmt.value=50;rAmtS()">$50</button><button type="button" onclick="rAmt.value=100;rAmtS()">$100</button></div>
+            <input class="inp" id="rAmt" type="number" min="30" step="0.5" placeholder="Mínimo $30.00" required oninput="rAmtS()"><p class="mp" id="rAmtS" style="margin-top:6px"></p>
+            <div class="amts"><button type="button" onclick="rAmt.value=30;rAmtS()">$30</button><button type="button" onclick="rAmt.value=40;rAmtS()">$40</button><button type="button" onclick="rAmt.value=50;rAmtS()">$50</button><button type="button" onclick="rAmt.value=100;rAmtS()">$100</button></div>
             <label class="lbl">CÓDIGO DE OPERACIÓN</label>
             <input class="inp" id="rOp" placeholder="Ej: 12345678" required maxlength="30">
             <label class="lbl">CAPTURA DEL PAGO</label>
@@ -787,7 +787,7 @@ const PAISES={
 let met=null,intlP='',intlM='';
 const fmtN=n=>n.toLocaleString('es-PE',{maximumFractionDigits:2});
 const LOGOS={pichincha:'<div class="plogo" style="background:#ffdd00;color:#0f265c;font-weight:900;font-size:10.5px;line-height:1.1;text-align:center">Banco<br>Pichincha</div>',zelle:'<div class="plogo" style="background:#6d1ed4;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.3px">Zelle</div>',bestado:'<img class="plogo" src="assets/bancoestado.png">',bizum:'<div class="plogo" style="background:linear-gradient(135deg,#05c3dd,#00a6bf);color:#fff;font-weight:800;font-size:14px;letter-spacing:-.3px">bizum</div>',yape:'<img class="plogo" src="assets/yape.png">',mp:'<img class="plogo" src="assets/mercadopago.png" style="object-fit:cover">'};
-let intlUsd=15;
+let intlUsd=30;
 const xBtn=()=>`<button class="x" onclick="closeMod()">${I('xc')}</button>`;
 const locF=n=>n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
 function openPais(){$('mc').innerHTML=`${xBtn()}<h3>Seleccionar país</h3><p class="mp">Elige tu país para ver tu moneda y métodos locales.</p>
@@ -797,12 +797,12 @@ function pickPais(n){intlP=n;intlM='';openMonto();}
 function openMonto(){const p=PAISES[intlP];
   $('mc').innerHTML=`${xBtn()}<h3>Cantidad a pagar</h3>
   <div class="pbox"><span class="pn">${flag(p.f)}<b>${intlP}</b></span><p>${p.cur} - ${p.nom}</p><p>1 USD = ${fmtN(p.tc)} ${p.cur}</p>
-  <label class="lbl">MONTO EN USD</label><input class="inp" id="iUsd" type="number" min="15" step="0.5" value="${intlUsd.toFixed(2)}" oninput="iTot()">
-  <p style="margin-top:10px">Total local: <b id="iTotL"></b></p><small class="mp" style="display:block;margin-top:8px">⚠️ Recarga mínima de 15 dólares.</small></div>
+  <label class="lbl">MONTO EN USD</label><input class="inp" id="iUsd" type="number" min="30" step="0.5" value="${intlUsd.toFixed(2)}" oninput="iTot()">
+  <p style="margin-top:10px">Total local: <b id="iTotL"></b></p><small class="mp" style="display:block;margin-top:8px">⚠️ Recarga mínima de 30 dólares.</small></div>
   <div class="mbtns"><button type="button" class="btn-k" onclick="openPais()">Atrás</button><button type="button" class="btn-p" onclick="goMetodo()">Continuar</button></div>`;
   iTot();$('mod').classList.add('on');}
 function iTot(){const p=PAISES[intlP],v=+$('iUsd').value||0;$('iTotL').textContent='$'+locF(v*p.tc)+' '+p.cur;}
-function goMetodo(){const v=+$('iUsd').value;if(!(v>=15))return toast('El monto mínimo es $15.00');intlUsd=v;openMetodo();}
+function goMetodo(){const v=+$('iUsd').value;if(!(v>=30))return toast('El monto mínimo es $30.00');intlUsd=v;openMetodo();}
 function payTxt(a){return a.met+'\n'+a.rows.map(r=>r[0]+': '+r[1]).join('\n');}
 function copyTxt(t){const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Datos copiados')}catch(e){}document.body.removeChild(x);};
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Datos copiados'),fb);else fb();}
@@ -847,7 +847,7 @@ function pickMet(k){if(k==='wsp'){window.open(waLink('Hola VIDALON STORE, quiero
   $('rform').classList.add('on');renderRec();$('rform').scrollIntoView({behavior:'smooth',block:'start'});}
 function rAmtS(){const v=+$('rAmt').value,p=met==='intl'&&PAISES[intlP];$('rAmtS').textContent=v>0?(p&&p.cur!=='USD'?`Pagas ${fmtN(v*p.tc)} ${p.cur} · `:'')+`≈ ${money(v*CONFIG.tipoCambio)} de saldo (1 USD = S/ ${CONFIG.tipoCambio})`:'';}
 function sendRecharge(e){e.preventDefault();const u=U(),usd=+$('rAmt').value,amt=usd*CONFIG.tipoCambio,op=$('rOp').value.trim();
-  if(!(usd>=15))return toast('El monto mínimo es $15.00'),false;
+  if(!(usd>=30))return toast('El monto mínimo es $30.00'),false;
   if(met==='intl'&&!(intlP&&intlM))return toast('Elige tu país y método de pago'),false;
   const m=METHODS.find(x=>x.k===met);const mt=met==='intl'?`Internacional (${intlP} · ${intlM})`:m.t;
   const f=document.querySelector('#rform input[type=file]').files[0],bt=document.querySelector('#rform .btn-p');
@@ -907,21 +907,21 @@ const TUT_APP={
   'Colombia':['Toca el botón <b>WhatsApp</b> que aparece en ese paso y pídenos los datos de pago (Nequi, Daviplata o Bancolombia).','Paga el monto en pesos colombianos exacto.','Toma <b>captura</b> del comprobante.']};
 let tutP='Perú';
 function openTutVid(){$('mc').innerHTML=`${xBtn()}<h3>Cómo recargar saldo</h3><p class="mp">Video tutorial paso a paso.</p>
-  <video src="assets/tutorial-recarga.mp4" poster="assets/tutorial-recarga.jpg" controls playsinline autoplay style="display:block;width:100%;max-height:68vh;margin:12px auto 0;border-radius:16px;background:#000;object-fit:contain"></video>
+  <video src="assets/tutorial-recarga.mp4?v=2" poster="assets/tutorial-recarga.jpg?v=2" controls playsinline autoplay style="display:block;width:100%;max-height:68vh;margin:12px auto 0;border-radius:16px;background:#000;object-fit:contain"></video>
   <div class="mbtns"><button type="button" class="btn-k" onclick="openTutRec()">📘 Guía por país</button><button type="button" class="btn-p" onclick="closeMod();go('recargar')">Recargar ahora</button></div>`;
   $('mod').classList.add('on');try{const a=$('bgm');if(a&&!a.paused){a.pause();window._musWas=1;}}catch(_){} }
-function openTutRec(p){if(p)tutP=p;const P=PAISES[tutP],acc=(P.pay||[])[0],usd=15;
+function openTutRec(p){if(p)tutP=p;const P=PAISES[tutP],acc=(P.pay||[])[0],usd=30;
   const st=(n,h)=>`<div style="display:flex;gap:12px;margin-top:12px"><b style="flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--redsoft);color:#fff;font-size:13px">${n}</b><div style="font-size:14.5px;line-height:1.5">${h}</div></div>`;
   const app=TUT_APP[tutP]||[];let n=0;
   $('mc').innerHTML=`${xBtn()}<h3>Cómo recargar saldo</h3><p class="mp">Elige tu país para ver los pasos. <a href="javascript:openTutVid()" style="color:var(--red);font-weight:700">▶ Ver video</a></p>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px">${Object.entries(PAISES).map(([k,v])=>`<button type="button" class="cpy" style="${k===tutP?'border-color:var(--red);color:#fff;background:var(--redsoft)':''}" onclick="openTutRec('${k}')">${flag(v.f,18)} ${k}</button>`).join('')}
   <button type="button" class="cpy" style="${tutP==='binance'?'border-color:#f0b90b;color:#f0b90b':''}" onclick="openTutBin()">◆ Binance</button></div>
-  <div class="pbox" style="margin-top:12px"><span class="pn">${flag(P.f)}<b>${tutP}</b></span><p class="mp">Moneda: ${P.cur} · $1 USD ≈ ${fmtN(P.tc)} ${P.cur} · Mínimo $15 USD (≈ ${fmtN(usd*P.tc)} ${P.cur})</p>
+  <div class="pbox" style="margin-top:12px"><span class="pn">${flag(P.f)}<b>${tutP}</b></span><p class="mp">Moneda: ${P.cur} · $1 USD ≈ ${fmtN(P.tc)} ${P.cur} · Mínimo $30 USD (≈ ${fmtN(usd*P.tc)} ${P.cur})</p>
   ${acc?`<p class="mp" style="margin-top:4px">Método: <b style="color:#fff">${acc.met}</b></p>`:`<p class="mp" style="margin-top:4px">Métodos: ${P.m.join(' · ')} (te damos los datos por WhatsApp)</p>`}</div>
   <h4 style="margin-top:16px;font-size:15px">En VIDALON STORE</h4>
   ${st(++n,'Entra a <b>Recargar Saldo</b> y toca <b>Recarga Internacional</b>.')}
   ${st(++n,`Elige tu país: <b>${tutP}</b>.`)}
-  ${st(++n,`Escribe cuántos <b>dólares</b> quieres recargar (mínimo $15). Te mostramos el total en ${P.cur} que debes pagar.`)}
+  ${st(++n,`Escribe cuántos <b>dólares</b> quieres recargar (mínimo $30). Te mostramos el total en ${P.cur} que debes pagar.`)}
   ${st(++n,acc?`Toca <b>Continuar</b>. Verás los datos de <b>${acc.met}</b>. Usa <b>Copiar</b> para copiarlos.`:'Toca <b>Continuar</b>.')}
   <h4 style="margin-top:16px;font-size:15px">En tu app de pago</h4>
   ${app.map(x=>st(++n,x)).join('')}
@@ -938,7 +938,7 @@ function openTutBin(){const st=(n,h)=>`<div style="display:flex;gap:12px;margin-
   <div style="margin:12px 0"><button type="button" class="cpy" onclick="openTutRec()">← Ver por país</button></div>
   ${st(1,'Entra a <b>Recargar Saldo</b> y toca <b>Binance Pay</b>.')}
   ${st(2,`Copia el <b>Binance Pay ID: ${CONFIG.binance.id}</b> (a nombre de <b>${CONFIG.binance.nombre}</b>).`)}
-  ${st(3,'Abre <b>Binance</b> → <b>Pay</b> → <b>Enviar</b> → pega el ID y envía el monto en <b>USDT</b> (mínimo 15).')}
+  ${st(3,'Abre <b>Binance</b> → <b>Pay</b> → <b>Enviar</b> → pega el ID y envía el monto en <b>USDT</b> (mínimo 30).')}
   ${st(4,'Copia el <b>código de operación</b> y toma <b>captura</b> del pago.')}
   ${st(5,'En la tienda escribe el monto, el código de operación, sube la captura y toca <b>Enviar comprobante</b>.')}
   ${st(6,'Envíanos el mensaje de WhatsApp. Cuando verifiquemos el pago, el saldo aparece solo en tu cuenta.')}
