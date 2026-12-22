@@ -534,7 +534,8 @@ const RANKS=[
 const D=n=>`assets/d${n}c.webp`;
 const PRODUCTS=[
   {id:"certios",cat:"iPhone",name:"CERTIFICADO IPHONE",plat:"Certificados GBox - ESign · 360 días",price:14,usd:true,stock:110,img:"assets/cert-ios.webp",cover:true,bg:"#2d56c9",
-   opts:[{l:"360 días",p:14}],qty:true, nofield:true},
+   opts:[{l:"360 días",p:14}],qty:true,
+   field:{one:true,label:"TU WHATSAPP (para enviarte tu certificado)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
   {id:"ipaios",cat:"iPhone",name:"IPA IOS",plat:"Apps para iPhone · Elige tu duración",price:3,usd:true,stock:150,img:"assets/ipa-ios.webp",cover:true,bg:"#2a0000",
    opts:[{l:"1 día",p:3},{l:"7 días",p:10},{l:"30 días",p:20},{l:"Keys ilimitadas",p:40}],
    field:{label:"TU WHATSAPP (te enviamos tu key)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
@@ -696,7 +697,7 @@ function setQ(d){buyQ=Math.max(1,Math.min(10,buyP.stock||1,buyQ+d));drawBuy();}
 function openBuy(id){buyP=PRODUCTS.find(p=>p.id===id);buyQ=1;buyF='';buyO=0;buyFs=[];drawBuy();$('mod').classList.add('on');}
 function drawBuy(){const u=U(),r=rankOf(u),p=buyP,base=p.opts?p.opts[buyO].p:p.price,unit=base*(1-r.off/100),tot=unit*buyQ,totS=(p.opts&&p.opts[buyO].s!=null)?p.opts[buyO].s*(1-r.off/100)*buyQ:toSol(p,tot),ok=u.bal>=totS-1e-9;const F=p.field||{label:'ID DE FREE FIRE',ph:'Ej: 123456789'};const pre=p.field?(buyF||''):(u.ff||'');
   $('mc').innerHTML=`<button class="x" onclick="closeMod()">${I('xc')}</button><h3>${p.name}</h3><p class="mp">${p.plat}</p>
-  ${p.nofield?'':p.qty&&p.field?`<label class="lbl">${F.label}${buyQ>1?' (UNO POR LICENCIA)':''}</label>${Array.from({length:buyQ},(_,k)=>`<input class="inp" maxlength="45" placeholder="${buyQ>1?'Licencia '+(k+1)+' · ':''}${F.ph}" value="${buyFs[k]||''}" oninput="buyFs[${k}]=this.value.trim()" style="margin-top:${k?8:0}px">`).join('')}`:`<label class="lbl">${F.label}</label><input class="inp" id="bFF" ${p.field?'maxlength="45"':'inputmode="numeric" maxlength="13"'} placeholder="${F.ph}" value="${pre}" oninput="${p.field?"buyF=this.value.trim()":"this.value=this.value.replace(/\\D/g,'')"}">`}
+  ${p.nofield?'':p.qty&&p.field&&!p.field.one?`<label class="lbl">${F.label}${buyQ>1?' (UNO POR LICENCIA)':''}</label>${Array.from({length:buyQ},(_,k)=>`<input class="inp" maxlength="45" placeholder="${buyQ>1?'Licencia '+(k+1)+' · ':''}${F.ph}" value="${buyFs[k]||''}" oninput="buyFs[${k}]=this.value.trim()" style="margin-top:${k?8:0}px">`).join('')}`:`<label class="lbl">${F.label}</label><input class="inp" id="bFF" ${p.field?'maxlength="45"':'inputmode="numeric" maxlength="13"'} placeholder="${F.ph}" value="${pre}" oninput="${p.field?"buyF=this.value.trim()":"this.value=this.value.replace(/\\D/g,'')"}">`}
   ${p.opts?`<label class="lbl">SELECCIONA TU DURACIÓN</label><div class="opts">${p.opts.map((o,k)=>`<button class="opt ${k===buyO?'on':''}" onclick="buyO=${k};drawBuy()"><span>${o.l}</span><b>${pm(p,o.p*(1-r.off/100))}</b></button>`).join('')}</div>${p.qty?`<label class="lbl">¿CUÁNTAS LICENCIAS QUIERES?</label><div class="qty"><button type="button" onclick="setQ(-1)" ${buyQ<=1?'disabled':''}>−</button><b>${buyQ}</b><button type="button" onclick="setQ(1)">+</button></div>`:''}`:
   `<label class="lbl">CANTIDAD</label><div class="opts" style="grid-template-columns:repeat(4,1fr)">${[1,2,3,5].map(n=>`<button class="opt ${n===buyQ?'on':''}" style="justify-content:center" onclick="buyQ=${n};drawBuy()">x${n}</button>`).join('')}</div>`}
   <div class="tot"><span>Precio${r.off?` (−${r.off}% ${r.n})`:''}</span><span>${pm(p,unit)} c/u</span></div>
@@ -706,11 +707,11 @@ function drawBuy(){const u=U(),r=rankOf(u),p=buyP,base=p.opts?p.opts[buyO].p:p.p
   <div class="err" id="bErr"></div>`;}
 function closeMod(){$('mod').classList.remove('on');const v=document.querySelector('#mc video');if(v){v.pause();v.removeAttribute('src');v.load();}if(window._musWas){window._musWas=0;try{$('bgm').play().catch(()=>{})}catch(_){}}}
 function confirmBuy(){const u=U(),r=rankOf(u),p=buyP;let ff;
-  if(p.qty&&p.field){const v=Array.from({length:buyQ},(_,k)=>buyFs[k]||'');const bad=v.findIndex(x=>!new RegExp(p.field.re).test(x));
+  if(p.qty&&p.field&&!p.field.one){const v=Array.from({length:buyQ},(_,k)=>buyFs[k]||'');const bad=v.findIndex(x=>!new RegExp(p.field.re).test(x));
     if(bad>=0){$('bErr').textContent=(buyQ>1?'Licencia '+(bad+1)+': ':'')+p.field.err;return;}ff=v.join(', ');}
   else if(p.nofield){ff='';}
   else{ff=$('bFF').value.trim();}
-  if((p.qty&&p.field)||p.nofield){}else if(p.field){if(!new RegExp(p.field.re).test(ff)){$('bErr').textContent=p.field.err;return;}}
+  if((p.qty&&p.field&&!p.field.one)||p.nofield){}else if(p.field){if(!new RegExp(p.field.re).test(ff)){$('bErr').textContent=p.field.err;return;}}
   else if(!/^\d{6,13}$/.test(ff)){$('bErr').textContent='Escribe un ID de Free Fire válido (6 a 13 números).';return;}
   const base=p.opts?p.opts[buyO].p:p.price;const tot=+((p.opts&&p.opts[buyO].s!=null)?p.opts[buyO].s*(1-r.off/100)*buyQ:toSol(p,base*(1-r.off/100)*buyQ)).toFixed(2);if(u.bal<tot)return drawBuy();
   const totC=C(tot),bt=document.querySelector('#mc .btn-p');if(bt){bt.disabled=true;bt.textContent='Procesando…';}
@@ -879,7 +880,7 @@ function renderAdmin(){if(!isAdm)return;const tabs={Recargas:ADM.rec.filter(x=>x
       ${x.st==='pend'?`<div class="ab2"><button class="ab ok" onclick="admDo(this,'approve','${x._id}')">✅ Aprobar</button><button class="ab no" onclick="admDo(this,'rejectRec','${x._id}')">❌ Rechazar</button></div>`:''}</div></div>`).join('');}
   else if(aT==='Pedidos'){const l=ADM.ord.filter(x=>has([x.user,x.mail,x.name,x.code,x.ff].join(' '))).sort((a,b)=>(a.st==='proc'?0:1)-(b.st==='proc'?0:1)||b.at-a.at);
     h=l.map(x=>{const sus=x.totalC/100<minPrice(x)-0.05;return `<div class="adm"><div class="ai"><b>${esc(x.name)}${x.q>1?' x'+x.q:''}</b><small>${esc(x.user)} · ${esc(x.mail)}</small>
-      <small>Pedido ${esc(x.code)} · ${fdt(x.at)}${x.ff?' · '+(PRODUCTS.find(p=>p.id===x.pid&&p.field)?'WhatsApp ':'ID ')+esc(x.ff):''}</small>${sus?`<small class="warn">⚠️ Pagó menos que el precio mínimo (${money(minPrice(x))}). Revisa antes de entregar.</small>`:''}</div>
+      <small>Pedido ${esc(x.code)} · ${fdt(x.at)}${x.ff?' · '+(PRODUCTS.find(p=>p.id===x.pid&&p.field)?'WhatsApp '+String(x.ff).split(', ').map(n=>`<a href="https://wa.me/${n.replace(/\D/g,'')}" target="_blank" rel="noopener" style="color:#25d366;font-weight:700">${esc(n)}</a>`).join(', '):'ID '+esc(x.ff)):''}</small>${sus?`<small class="warn">⚠️ Pagó menos que el precio mínimo (${money(minPrice(x))}). Revisa antes de entregar.</small>`:''}</div>
       <div class="aa"><span class="am">−${money(x.totalC/100)}</span>${stB(x.st,0)}
       ${x.st==='proc'?`<div class="ab2"><button class="ab ok" onclick="admDo(this,'deliver','${x._id}')">✅ Entregado</button><button class="ab no" onclick="admDo(this,'rejectOrd','${x._id}')">❌ Rechazar y devolver</button></div>`:''}</div></div>`}).join('');}
   else{const l=us.filter(x=>has([x.user,x.mail,x.tel].join(' '))).sort((a,b)=>(b.since||0)-(a.since||0));
