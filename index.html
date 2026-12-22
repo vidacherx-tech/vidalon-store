@@ -726,6 +726,13 @@ function renderProducts(){const u=U(),r=rankOf(u);$('pBal').textContent='💰 '+
     <div class="pr"><span>${p.opts?'<small style="display:block;color:var(--muted);font-size:12px">Desde</small>':''}<b>${pm(p,fin)}</b>${r.off?`<s>${pm(p,p.price)}</s>`:''}</span><span class="stk ${p.stock?'':'no'}">${p.stock?p.stock+' disponibles':'Agotado'}</span></div>
     <button class="buy" ${p.stock?'':'disabled'} onclick="openBuy('${p.id}')">${I('cart')}${p.stock?(p.opts?'Selecciona tu duración':'Comprar ahora'):'Sin stock'}</button></div></div>`}).join('')||'<div class="empty" style="grid-column:1/-1"><b>No encontramos productos</b><small>Prueba con otra búsqueda.</small></div>';}
 let buyQ=1,buyP=null,buyF='',buyO=0,buyFs=[];
+/* Stock en vivo desde Firebase (stock/{id}.n). Si no existe, usa el número del catálogo. */
+PRODUCTS.forEach(p=>p.stock0=p.stock);
+window.applyStock=function(m){window.STOCK=m;PRODUCTS.forEach(p=>{p.stock=m[p.id]!=null?m[p.id]:p.stock0;});
+  if(isAdm){const miss=PRODUCTS.filter(p=>m[p.id]==null);if(miss.length)FB().initStock(miss.map(p=>[p.id,p.stock0])).catch(e=>console.error('stock',e));}
+  const v=document.querySelector('.view.on');if(v&&(v.id==='v-productos'||v.id==='v-admin'))render(v.id.slice(2));};
+async function admStock(id){const p=PRODUCTS.find(x=>x.id===id);const v=prompt(`Stock de ${p.name}: ${p.stock}\n\nEscribe el nuevo stock (número):`);if(v===null)return;
+  const n=parseInt(v,10);if(!(n>=0)||n>100000)return toast('Número no válido');try{await FB().setStock(id,n);toast('Stock actualizado');}catch(e){toast('No se pudo: '+(e.message||'error'));}}
 function setQ(d){buyQ=Math.max(1,Math.min(10,buyP.stock||1,buyQ+d));drawBuy();}
 function openBuy(id){buyP=PRODUCTS.find(p=>p.id===id);buyQ=1;buyF='';buyO=0;buyFs=[];drawBuy();$('mod').classList.add('on');}
 function drawBuy(){const u=U(),r=rankOf(u),p=buyP,base=p.opts?p.opts[buyO].p:p.price,unit=base*(1-r.off/100),tot=unit*buyQ,totS=(p.opts&&p.opts[buyO].s!=null)?p.opts[buyO].s*(1-r.off/100)*buyQ:toSol(p,tot),ok=u.bal>=totS-1e-9;const F=p.field||{label:'ID DE FREE FIRE',ph:'Ej: 123456789'};const pre=p.field?(buyF||''):(u.ff||'');
@@ -750,7 +757,7 @@ function confirmBuy(){const u=U(),r=rankOf(u),p=buyP;let ff;
   const totC=C(tot),bt=document.querySelector('#mc .btn-p');if(bt){bt.disabled=true;bt.textContent='Procesando…';}
   FB().buy({pid:p.id,name:p.name+(p.opts?' · '+p.opts[buyO].l:''),q:buyQ,totalC:totC,ff},p.field||p.nofield?null:ff)
    .then(code=>{closeMod();toast('✅ Pedido '+code+' recibido. Lo verás en tu historial.');})
-   .catch(e=>{console.error(e);$('bErr').textContent='No se pudo completar la compra. Revisa tu saldo e inténtalo de nuevo.';if(bt){bt.disabled=false;bt.textContent='Pagar con mi saldo';}});}
+   .catch(e=>{console.error(e);$('bErr').textContent=e.message==='stock'?'No hay suficiente stock disponible.':'No se pudo completar la compra. Revisa tu saldo e inténtalo de nuevo.';if(bt){bt.disabled=false;bt.textContent='Pagar con mi saldo';}});}
 
 /* ======== TUTORIALES ======== */
 function renderTuts(){$('tuts').innerHTML=TUTS.map(t=>`<div class="tc"><div class="tv"><span class="art">${t.art}</span><span class="play">${I('play')}</span></div>
@@ -917,7 +924,7 @@ const fdt=t=>new Date(t).toLocaleString('es-PE',{day:'2-digit',month:'2-digit',h
 function stB(st,rec){const x=st==='ok'?['bg-g',rec?'Aprobada':'Entregado']:st==='no'?['bg-r',rec?'Rechazada':'Rechazado']:['bg-y',rec?'Pendiente':'En proceso'];return `<span class="badge ${x[0]}">${x[1]}</span>`;}
 function minPrice(o){const p=PRODUCTS.find(x=>x.id===o.pid);if(!p)return 0;const op=p.opts&&p.opts.find(x=>o.name.endsWith(' · '+x.l));const base=op?op.p:p.price;
   return toSol(p,base*(1-Math.max(...RANKS.map(r=>r.off))/100)*o.q);}
-function renderAdmin(){if(!isAdm)return;const tabs={Recargas:ADM.rec.filter(x=>x.st==='pend').length,Pedidos:ADM.ord.filter(x=>x.st==='proc').length,Usuarios:0};
+function renderAdmin(){if(!isAdm)return;const tabs={Recargas:ADM.rec.filter(x=>x.st==='pend').length,Pedidos:ADM.ord.filter(x=>x.st==='proc').length,Usuarios:0,Stock:0};
   $('aTabs').innerHTML=Object.keys(tabs).map(k=>`<button class="${k===aT?'on':''}" onclick="aT='${k}';renderAdmin()">${k}${tabs[k]?' ('+tabs[k]+')':''}</button>`).join('');
   const us=Object.values(ADM.users);
   $('aRP').textContent=tabs.Recargas;$('aPP').textContent=tabs.Pedidos;$('aUN').textContent=us.length;$('aSB').textContent=money(us.reduce((s,x)=>s+(x.balC||0),0)/100);
@@ -932,6 +939,8 @@ function renderAdmin(){if(!isAdm)return;const tabs={Recargas:ADM.rec.filter(x=>x
       <small>Pedido ${esc(x.code)} · ${fdt(x.at)}${x.ff?' · '+(PRODUCTS.find(p=>p.id===x.pid&&p.field)?'WhatsApp '+String(x.ff).split(', ').map(n=>`<a href="https://wa.me/${n.replace(/\D/g,'')}" target="_blank" rel="noopener" style="color:#25d366;font-weight:700">${esc(n)}</a>`).join(', '):'ID '+esc(x.ff)):''}</small>${sus?`<small class="warn">⚠️ Pagó menos que el precio mínimo (${money(minPrice(x))}). Revisa antes de entregar.</small>`:''}</div>
       <div class="aa"><span class="am">−${money(x.totalC/100)}</span>${stB(x.st,0)}
       ${x.st==='proc'?`<div class="ab2"><button class="ab ok" onclick="admDo(this,'deliver','${x._id}')">✅ Entregado</button><button class="ab no" onclick="admDo(this,'rejectOrd','${x._id}')">❌ Rechazar y devolver</button></div>`:''}</div></div>`}).join('');}
+  else if(aT==='Stock'){h=PRODUCTS.filter(p=>has(p.name)).map(p=>`<div class="adm"><div class="ai"><b>${esc(p.name)}</b><small>${esc(p.cat)} · se descuenta solo con cada compra</small></div>
+      <div class="aa"><span class="am" style="color:${p.stock?'var(--green)':'var(--red)'}">${p.stock} disponibles</span><div class="ab2"><button class="ab" onclick="admStock('${p.id}')">Cambiar stock</button></div></div></div>`).join('');}
   else{const l=us.filter(x=>has([x.user,x.mail,x.tel].join(' '))).sort((a,b)=>(b.since||0)-(a.since||0));
     h=l.map(x=>`<div class="adm"><div class="ai"><b>${esc(x.user)}</b><small>${esc(x.mail)}${x.tel?' · '+esc(x.tel):''}</small><small>Cliente desde ${new Date(x.since||0).toLocaleDateString('es-PE')} · Gastado ${money((x.spentC||0)/100)}</small></div>
       <div class="aa"><span class="am" style="color:var(--green)">${money((x.balC||0)/100)}</span><div class="ab2"><button class="ab" onclick="admAdj('${x._id}')">Ajustar saldo</button></div></div></div>`).join('');}
@@ -1081,6 +1090,7 @@ onAuthStateChanged(auth,async u=>{
     const l=sortAt(s.docs.map(mapRec));
     if(prev)l.forEach(x=>{if(x.st!=='pend'&&prev[x._id]==='pend')window.toast(x.st==='ok'?'💰 Recarga aprobada: +$'+(x.amt/3.75).toFixed(2):'❌ Tu recarga fue rechazada. Escríbenos por WhatsApp.');});
     prev=Object.fromEntries(l.map(x=>[x._id,x.st]));me().rec=l;window.onFbUser();},e=>console.error('rec',e)));
+  subs.push(onSnapshot(collection(db,'stock'),s=>{const m={};s.docs.forEach(d=>{m[d.id]=d.data().n;});window.applyStock(m);},e=>console.error('stock',e)));
   subs.push(onSnapshot(doc(db,'rank','current'),s=>{window.RANKDOC=s.data()||{};if(document.getElementById('v-ranking').classList.contains('on'))renderRanking();},e=>console.error('rank',e)));
   subs.push(onSnapshot(query(collection(db,'pedidos'),where('uid','==',u.uid)),s=>{me().ord=sortAt(s.docs.map(mapOrd));window.onFbUser();},e=>console.error('ord',e)));
   if(adm){
@@ -1102,16 +1112,20 @@ window.VFB={
   profile:d=>updateDoc(doc(db,'users',uid),d),
   seen:ids=>Promise.all(ids.map(id=>updateDoc(doc(db,'recargas',id),{seen:true}).catch(()=>{}))),
   // Compra: el pedido y el descuento de saldo se guardan juntos (o no se guarda nada)
-  buy:async(o,ffUser)=>{const m=ME();if(m.balC<o.totalC)throw new Error('saldo');
-    const ref=doc(collection(db,'pedidos')),b=writeBatch(db);
-    b.set(ref,{...o,uid,mail:m.mail,user:m.user,at:Date.now(),st:'proc'});
-    const up={balC:m.balC-o.totalC,spentC:m.spentC+o.totalC,lastOrd:ref.id};if(ffUser&&ffUser!==m.ff)up.ff=ffUser;
-    b.update(doc(db,'users',uid),up);await b.commit();return code(ref.id);},
+  buy:(o,ffUser)=>runTransaction(db,async t=>{const m=ME(),ur=doc(db,'users',uid),sr=doc(db,'stock',o.pid);
+    const us=await t.get(ur),ss=await t.get(sr),d=us.data();if(d.balC<o.totalC)throw new Error('saldo');
+    if(ss.exists()&&ss.data().n<o.q)throw new Error('stock');
+    const ref=doc(collection(db,'pedidos'));
+    t.set(ref,{...o,uid,mail:m.mail,user:m.user,at:Date.now(),st:'proc'});
+    const up={balC:d.balC-o.totalC,spentC:(d.spentC||0)+o.totalC,lastOrd:ref.id};if(ffUser&&ffUser!==d.ff)up.ff=ffUser;
+    t.update(ur,up);if(ss.exists())t.update(sr,{n:ss.data().n-o.q,last:ref.id});return code(ref.id);}),
   recharge:async(r,img)=>{const m=ME(),ref=doc(collection(db,'recargas'));
     if(img)await setDoc(doc(db,'comprobantes',ref.id),{uid,img});
     await setDoc(ref,{...r,uid,mail:m.mail,user:m.user,at:Date.now(),st:'pend',hasImg:!!img});return ref.id;},
   // ----- solo dueño -----
   setRank:o=>setDoc(doc(db,'rank','current'),o),
+  setStock:(id,n)=>setDoc(doc(db,'stock',id),{n}),
+  initStock:async l=>{for(const [id,n] of l)await setDoc(doc(db,'stock',id),{n});},
   approve:id=>runTransaction(db,async t=>{const r=doc(db,'recargas',id),s=await t.get(r);if(!s.exists()||s.data().st!=='pend')throw new Error('Ya fue revisada');
     const x=s.data(),ur=doc(db,'users',x.uid),us=await t.get(ur);if(!us.exists())throw new Error('El usuario no existe');
     t.update(r,{st:'ok',revAt:Date.now()});t.update(ur,{balC:(us.data().balC||0)+x.amtC});}),
@@ -1120,8 +1134,8 @@ window.VFB={
   deliver:id=>runTransaction(db,async t=>{const r=doc(db,'pedidos',id),s=await t.get(r);if(!s.exists()||s.data().st!=='proc')throw new Error('Ya fue revisado');
     t.update(r,{st:'ok',revAt:Date.now()});}),
   rejectOrd:id=>runTransaction(db,async t=>{const r=doc(db,'pedidos',id),s=await t.get(r);if(!s.exists()||s.data().st!=='proc')throw new Error('Ya fue revisado');
-    const x=s.data(),ur=doc(db,'users',x.uid),us=await t.get(ur),d=us.data()||{};
-    t.update(r,{st:'no',revAt:Date.now()});if(us.exists())t.update(ur,{balC:(d.balC||0)+x.totalC,spentC:Math.max(0,(d.spentC||0)-x.totalC)});}),
+    const x=s.data(),ur=doc(db,'users',x.uid),us=await t.get(ur),d=us.data()||{},sr=doc(db,'stock',x.pid||'-'),ss=await t.get(sr);
+    t.update(r,{st:'no',revAt:Date.now()});if(ss.exists())t.update(sr,{n:ss.data().n+(x.q||1)});if(us.exists())t.update(ur,{balC:(d.balC||0)+x.totalC,spentC:Math.max(0,(d.spentC||0)-x.totalC)});}),
   adjust:(id,dC,set)=>runTransaction(db,async t=>{const ur=doc(db,'users',id),us=await t.get(ur);const nb=Math.round(set?dC:(us.data().balC||0)+dC);if(nb<0)throw new Error('El saldo no puede quedar negativo');
     t.update(ur,{balC:nb});}),
   receipt:async id=>{const s=await getDoc(doc(db,'comprobantes',id));return s.exists()?s.data().img:'';}

@@ -69,6 +69,23 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Stock de cada producto: todos lo ven; al comprar, el cliente lo baja exactamente
+    // la cantidad de su pedido nuevo. Solo el dueño puede cambiarlo a mano.
+    match /stock/{pid} {
+      allow read: if signed();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signed()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'last'])
+        && request.resource.data.last is string
+        && !exists(orderDoc(request.resource.data.last))
+        && getAfter(orderDoc(request.resource.data.last)).data.uid == request.auth.uid
+        && getAfter(orderDoc(request.resource.data.last)).data.pid == pid
+        && getAfter(orderDoc(request.resource.data.last)).data.q is int
+        && getAfter(orderDoc(request.resource.data.last)).data.q > 0
+        && request.resource.data.n == resource.data.n - getAfter(orderDoc(request.resource.data.last)).data.q
+        && request.resource.data.n >= 0);
+    }
+
     // Ranking público: todos los clientes lo leen, solo el dueño lo actualiza.
     match /rank/{id} {
       allow read: if signed();
