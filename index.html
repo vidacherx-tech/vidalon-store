@@ -418,7 +418,7 @@ body.boot #auth,body.boot #app{visibility:hidden}
           <div class="lst"><h4>__WALLET__<span id="rkA">Top Recargas — Diario</span></h4><div id="rkL1"></div></div>
           <div class="lst"><h4>__CART__<span id="rkB">Top Compras — Diario</span></h4><div id="rkL2"></div></div>
         </div>
-        <p class="note">Los nombres del ranking son de ejemplo hasta que la tienda tenga usuarios reales.</p>
+        
       </div>
 
       <!-- DASHBOARD -->
@@ -724,12 +724,13 @@ function renderTuts(){$('tuts').innerHTML=TUTS.map(t=>`<div class="tc"><div clas
 
 /* ======== RANKING ======== */
 let rkT='Diario';
-const FAKE={Diario:[['gamer_pe',45],['kevin23',30],['lumi.ff',22],['xander',15]],Semanal:[['gamer_pe',210],['lumi.ff',160],['dark.pe',120],['kevin23',95]],Mensual:[['lumi.ff',820],['gamer_pe',760],['dark.pe',540],['nicoFF',410]]};
+const RANK_DATA={Diario:[[],[]],Semanal:[[],[]],Mensual:[[],[]]}; // [top recargas, top compras]: [nombre, monto]
 function renderRanking(){const tabs={Diario:'S/ 10.00',Semanal:'S/ 50.00',Mensual:'S/ 150.00'};
   $('rkTabs').innerHTML=Object.keys(tabs).map(k=>`<button class="${k===rkT?'on':''}" onclick="rkT='${k}';renderRanking()">${k} (${tabs[k]})</button>`).join('');
   $('rkA').textContent='Top Recargas — '+rkT;$('rkB').textContent='Top Compras — '+rkT;
   const med=['🥇','🥈','🥉','🏅'];const L=(arr,f)=>arr.map((x,i)=>`<div class="it"><span style="font-size:22px">${med[i]}</span><span><b>${x[0]}</b><small>${Math.max(1,Math.round(x[1]/12))} movimientos</small></span><span class="am">${money(x[1]*f)}</span></div>`).join('');
-  $('rkL1').innerHTML=L(FAKE[rkT],1);$('rkL2').innerHTML=L([...FAKE[rkT]].reverse(),.8);tick();}
+  const E=t=>`<div class="empty" style="padding:30px 16px"><b>Aún no hay participantes</b><small>${t}</small></div>`;
+  $('rkL1').innerHTML=RANK_DATA[rkT][0].length?L(RANK_DATA[rkT][0],1):E('¡Recarga y sé el primero del ranking!');$('rkL2').innerHTML=RANK_DATA[rkT][1].length?L(RANK_DATA[rkT][1],1):E('¡Compra y sé el primero del ranking!');tick();}
 function tick(){const n=new Date(),p=x=>String(x).padStart(2,'0');
   const eD=new Date(n);eD.setHours(24,0,0,0);let s=Math.floor((eD-n)/1000);$('cdD').textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;
   const eW=new Date(n);eW.setHours(24,0,0,0);eW.setDate(eW.getDate()+((7-eW.getDay())%7));const dh=(e)=>{let m=Math.floor((e-n)/60000);return `${p(Math.floor(m/1440))}d ${p(Math.floor(m%1440/60))}h ${p(m%60)}m`};
