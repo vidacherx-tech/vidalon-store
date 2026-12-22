@@ -889,8 +889,11 @@ function renderAdmin(){if(!isAdm)return;const tabs={Recargas:ADM.rec.filter(x=>x
   $('aList').innerHTML=h||`<div class="empty"><div class="ic">${I('list')}</div><b>No hay nada aquí todavía</b><small>Cuando tus clientes recarguen o compren, aparecerá en esta lista.</small></div>`;}
 async function admDo(b,act,id){const msg={approve:'¿Aprobar esta recarga y sumar el saldo al cliente?',rejectRec:'¿Rechazar esta recarga?',deliver:'¿Marcar este pedido como entregado?',rejectOrd:'¿Rechazar este pedido y devolver el saldo al cliente?'}[act];
   if(!confirm(msg))return;b.disabled=true;try{await FB()[act](id);toast('Listo ✅');}catch(e){console.error(e);b.disabled=false;toast('No se pudo: '+(e.message||'error'));}}
-async function admAdj(uid){const x=ADM.users[uid];const v=prompt(`Saldo actual de ${x.user}: ${money((x.balC||0)/100)}\n\nEscribe cuánto SUMAR en soles (usa − para restar). Ej: 20 o -5`);if(v===null)return;
-  const n=parseFloat(v.replace(',','.'));if(!isFinite(n)||!n)return toast('Monto no válido');try{await FB().adjust(uid,C(n));toast('Saldo actualizado');}catch(e){toast('No se pudo: '+(e.message||'error'));}}
+async function admAdj(uid){const x=ADM.users[uid];const v=prompt(`Saldo actual de ${x.user}: ${money((x.balC||0)/100)}\n\nEscribe cuánto SUMAR en soles (usa − para restar). Ej: 20 o -5\nPara DEJAR un saldo exacto usa =. Ej: =0 o =50`);if(v===null)return;
+  const set=v.trim().startsWith('='),n=parseFloat(v.trim().replace(/^=/,'').replace(',','.'));
+  if(!isFinite(n)||(!set&&!n)||(set&&n<0))return toast('Monto no válido');if(Math.abs(n)>10000)return toast('Máximo S/ 10,000 por ajuste');
+  if(!confirm(set?`¿Dejar el saldo de ${x.user} en ${money(n)}?`:`¿${n>0?'Sumar':'Restar'} ${money(Math.abs(n))} ${n>0?'a':'de'} ${x.user}?`))return;
+  try{await FB().adjust(uid,C(n),set);toast('Saldo actualizado');}catch(e){toast('No se pudo: '+(e.message||'error'));}}
 async function admImg(id){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">Cargando…</p>`;$('mod').classList.add('on');
   try{const d=await FB().receipt(id);$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3>${d?`<img src="${d}" style="width:100%;border-radius:14px;margin-top:10px">`:'<p class="mp">Este cliente no subió captura (o subió un PDF). Pídesela por WhatsApp.</p>'}`;}
   catch(e){$('mc').innerHTML=`${xBtn()}<h3>Comprobante</h3><p class="mp">No se pudo cargar.</p>`;}}
@@ -1068,7 +1071,7 @@ window.VFB={
   rejectOrd:id=>runTransaction(db,async t=>{const r=doc(db,'pedidos',id),s=await t.get(r);if(!s.exists()||s.data().st!=='proc')throw new Error('Ya fue revisado');
     const x=s.data(),ur=doc(db,'users',x.uid),us=await t.get(ur),d=us.data()||{};
     t.update(r,{st:'no',revAt:Date.now()});if(us.exists())t.update(ur,{balC:(d.balC||0)+x.totalC,spentC:Math.max(0,(d.spentC||0)-x.totalC)});}),
-  adjust:(id,dC)=>runTransaction(db,async t=>{const ur=doc(db,'users',id),us=await t.get(ur);const nb=(us.data().balC||0)+dC;if(nb<0)throw new Error('El saldo no puede quedar negativo');
+  adjust:(id,dC,set)=>runTransaction(db,async t=>{const ur=doc(db,'users',id),us=await t.get(ur);const nb=Math.round(set?dC:(us.data().balC||0)+dC);if(nb<0)throw new Error('El saldo no puede quedar negativo');
     t.update(ur,{balC:nb});}),
   receipt:async id=>{const s=await getDoc(doc(db,'comprobantes',id));return s.exists()?s.data().img:'';}
 };
