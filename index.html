@@ -660,7 +660,7 @@ function logout(){entered=false;if(FB())FB().logout();}
    cx.globalCompositeOperation='source-over';requestAnimationFrame(f);}
  window.authFx=function(){if(on)return;on=true;size();requestAnimationFrame(f);};
  addEventListener('resize',()=>{if(on)size();});
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(window.authFx,50);else window.authFx=()=>{};
+ setTimeout(window.authFx,50);
 })();
 function showAuth(){setTimeout(()=>window.authFx&&authFx(),30);document.body.classList.remove('boot');entered=false;closeMod();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
 function enter(){document.body.classList.remove('boot');
