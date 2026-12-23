@@ -548,6 +548,9 @@ const RANKS=[
   {n:"Elite",min:3000,off:10,c:"#ffb53b",ic:"crown"}];
 const D=n=>`assets/d${n}c.webp`;
 const PRODUCTS=[
+  {id:"numvirtual",cat:"Número Virtual",name:"NÚMERO VIRTUAL",plat:"Número virtual para recibir SMS y llamadas",price:11,usd:true,stock:150,img:"assets/numero-virtual.webp",cover:true,bg:"#2a0000",
+   opts:[{l:"Número virtual",p:11}],
+   field:{label:"TU WHATSAPP (te contactamos para entregarte tu número)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
   {id:"certios",cat:"iPhone",name:"CERTIFICADO IPHONE",plat:"Certificados GBox - ESign · 360 días",price:14,usd:true,stock:110,img:"assets/cert-ios.webp",cover:true,bg:"#2d56c9",
    opts:[{l:"360 días",p:14}],qty:true,
    field:{one:true,label:"TU WHATSAPP (para enviarte tu certificado)",ph:"Ej: +51 999 999 999",re:"^\\+?[\\d\\s]{7,16}$",err:"Escribe un número de WhatsApp válido."}},
