@@ -634,10 +634,18 @@ function setMode(m){mode=m;const r=m==='reg';
   $('userRow').style.display=r?'block':'none';$('forgot').style.display=r?'none':'block';
   $('authBtn').textContent=r?'Crear cuenta':'Acceder';$('sepT').textContent=r?'O REGÍSTRATE CON CORREO':'O INICIA CON CORREO';
   $('authFoot').innerHTML=r?'¿Ya tienes cuenta? <a onclick="setMode(\'login\')">Inicia sesión</a>':'¿No tienes cuenta? <a onclick="setMode(\'reg\')">Regístrate</a>';$('aErr').textContent='';}
-let musOff=false;try{musOff=localStorage.getItem('vidalonMus')==='off'}catch(_){}
-function musIcon(){const b=$('musB'),a=$('bgm');b.style.display='grid';b.textContent=(musOff||a.paused)?'🔇':'🔊';}
-function playMus(){const a=$('bgm');if(musOff||!a.paused)return musIcon();a.volume=.5;a.play().then(musIcon,musIcon);}
-function toggleMus(){const a=$('bgm');musOff=!musOff;try{localStorage.setItem('vidalonMus',musOff?'off':'on')}catch(_){}if(musOff)a.pause();else{a.volume=.5;a.play().catch(()=>{});}setTimeout(musIcon,50);}
+let musOff=false;try{musOff=localStorage.getItem('vidalonMus2')==='off'}catch(_){}
+function musIcon(){const b=$('musB'),a=$('bgm');b.style.display='grid';b.textContent=(musOff||a.paused||a.muted)?'🔇':'🔊';}
+// Los navegadores solo dejan sonar si hubo un toque: se "despierta" el audio en silencio al tocar Acceder/Google y suena al entrar
+function primeMus(){const a=$('bgm');if(musOff||!a.paused)return;a.muted=true;a.play().catch(()=>{});}
+function stopMus(){const a=$('bgm');musWait(false);a.pause();a.muted=false;}
+function playMus(){const a=$('bgm');if(musOff)return musIcon();
+  if(a.muted){a.muted=false;try{a.currentTime=0}catch(_){}}
+  a.volume=.5;a.play().then(()=>{musWait(false);musIcon();},()=>{if(entered&&!musOff)musWait(true);musIcon();});}
+// Sesión ya guardada: si el navegador bloquea el sonido, arranca con el primer toque en cualquier parte
+function musTap(e){if(e.target&&e.target.closest&&e.target.closest('#musB'))return;playMus();}
+function musWait(on){['click','touchend','keydown'].forEach(t=>document[on?'addEventListener':'removeEventListener'](t,musTap,true));}
+function toggleMus(){const a=$('bgm');musOff=!a.paused&&!a.muted;try{localStorage.setItem('vidalonMus2',musOff?'off':'on')}catch(_){}if(musOff){musWait(false);a.pause();musIcon();}else playMus();}
 function authErr(e){const c=(e&&e.code)||'';return ({
   'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No encontramos esa cuenta. Regístrate primero.',
   'auth/email-already-in-use':'Ese correo ya tiene cuenta. Inicia sesión.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.',
@@ -647,16 +655,16 @@ function authErr(e){const c=(e&&e.code)||'';return ({
   }[c])||'No se pudo completar. Inténtalo de nuevo.';}
 function remember(m){try{if($('aRem').checked&&m)localStorage.setItem('vidalonRem',m);else if(!$('aRem').checked)localStorage.removeItem('vidalonRem');}catch(_){}}
 async function doAuth(e){e.preventDefault();if(!FB()){$('aErr').textContent='Conectando… inténtalo en unos segundos.';return false;}
-  const mail=$('aMail').value.trim().toLowerCase(),pw=$('aPass').value,b=$('authBtn');$('aErr').textContent='';b.disabled=true;
+  const mail=$('aMail').value.trim().toLowerCase(),pw=$('aPass').value,b=$('authBtn');$('aErr').textContent='';b.disabled=true;primeMus();
   try{await FB().persist($('aRem').checked);
     if(mode==='reg'){window.regName=($('aUser').value.trim()||mail.split('@')[0]).replace(/[^\w.]/g,'').slice(0,20)||'usuario';await FB().register(mail,pw);}
     else await FB().login(mail,pw);
-    remember(mail);playMus();
-  }catch(err){$('aErr').textContent=authErr(err);}finally{b.disabled=false;}
+    remember(mail);
+  }catch(err){stopMus();$('aErr').textContent=authErr(err);}finally{b.disabled=false;}
   return false;}
-async function googleAuth(){if(!FB())return toast('Conectando… inténtalo en unos segundos.');$('aErr').textContent='';
-  try{await FB().persist($('aRem').checked);const u=await FB().google();remember(u&&u.email);playMus();}
-  catch(err){if(!/popup-closed|cancelled-popup/.test(err.code||''))$('aErr').textContent=authErr(err);}}
+async function googleAuth(){if(!FB())return toast('Conectando… inténtalo en unos segundos.');$('aErr').textContent='';primeMus();
+  try{await FB().persist($('aRem').checked);const u=await FB().google();remember(u&&u.email);}
+  catch(err){stopMus();if(!/popup-closed|cancelled-popup/.test(err.code||''))$('aErr').textContent=authErr(err);}}
 async function forgotPw(){const m=$('aMail').value.trim();
   if(!/^\S+@\S+\.\S+$/.test(m)){$('aErr').textContent='Escribe tu correo arriba y vuelve a tocar "¿Olvidaste tu contraseña?".';return;}
   try{await FB().reset(m);$('aErr').textContent='';toast('Te enviamos un correo para cambiar tu contraseña');}catch(e){$('aErr').textContent=authErr(e);}}
@@ -679,11 +687,11 @@ function logout(){entered=false;if(FB())FB().logout();}
  addEventListener('resize',()=>{if(on)size();});
  setTimeout(window.authFx,50);
 })();
-function showAuth(){setTimeout(()=>window.authFx&&authFx(),30);document.body.classList.remove('boot');entered=false;closeMod();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
+function showAuth(){stopMus();setTimeout(()=>window.authFx&&authFx(),30);document.body.classList.remove('boot');entered=false;closeMod();$('app').style.display='none';$('auth').style.display='flex';$('aPass').value='';setMode('login');}
 function enter(){document.body.classList.remove('boot');
   document.querySelectorAll('.admx').forEach(x=>x.style.display=isAdm?'':'none');
   if(entered){refresh();const v=location.hash.slice(1);if($('v-'+v)&&$('v-'+v).classList.contains('on'))render(v);return;}
-  entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));}
+  entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));playMus();}
 // Llamado por el módulo de Firebase cada vez que cambian tus datos
 window.getME=()=>ME;window.setME=v=>(ME=v);window.setAdm=a=>{isAdm=!!a;};
 window.onFbUser=()=>{if(ME&&ME.balC!=null)enter();};
