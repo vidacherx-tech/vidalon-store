@@ -696,7 +696,7 @@ function enter(){document.body.classList.remove('boot');
   document.querySelectorAll('.admx').forEach(x=>x.style.display=isAdm?'':'none');
   if(entered){refresh();const v=location.hash.slice(1);if($('v-'+v)&&$('v-'+v).classList.contains('on'))render(v);return;}
   entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));musOff=false;playMus();
-  if(!isAdm)setTimeout(showWaGroup,900);}   // anuncio: unirse al grupo de WhatsApp (una vez por ingreso)
+  setTimeout(showWaGroup,900);}   // anuncio: unirse al grupo de WhatsApp (una vez por ingreso, para todos)
 // Llamado por el módulo de Firebase cada vez que cambian tus datos
 window.getME=()=>ME;window.setME=v=>(ME=v);window.setAdm=a=>{isAdm=!!a;};
 window.onFbUser=()=>{if(ME&&ME.balC!=null)enter();};
