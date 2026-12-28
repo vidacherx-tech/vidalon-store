@@ -638,7 +638,7 @@ function setMode(m){mode=m;const r=m==='reg';
   $('userRow').style.display=r?'block':'none';$('forgot').style.display=r?'none':'block';
   $('authBtn').textContent=r?'Crear cuenta':'Acceder';$('sepT').textContent=r?'O REGÍSTRATE CON CORREO':'O INICIA CON CORREO';
   $('authFoot').innerHTML=r?'¿Ya tienes cuenta? <a onclick="setMode(\'login\')">Inicia sesión</a>':'¿No tienes cuenta? <a onclick="setMode(\'reg\')">Regístrate</a>';$('aErr').textContent='';}
-let musOff=false;try{musOff=localStorage.getItem('vidalonMus2')==='off'}catch(_){}
+let musOff=false;  // el mute dura solo la sesion: al volver a loguearte la musica se enciende de nuevo
 function musIcon(){const b=$('musB'),a=$('bgm');b.style.display='grid';b.textContent=(musOff||a.paused||a.muted)?'🔇':'🔊';}
 // Los navegadores solo dejan sonar si hubo un toque: se "despierta" el audio en silencio al tocar Acceder/Google y suena al entrar
 function primeMus(){const a=$('bgm');if(musOff||!a.paused)return;a.muted=true;a.play().catch(()=>{});}
@@ -649,7 +649,7 @@ function playMus(){const a=$('bgm');if(musOff)return musIcon();
 // Sesión ya guardada: si el navegador bloquea el sonido, arranca con el primer toque en cualquier parte
 function musTap(e){if(e.target&&e.target.closest&&e.target.closest('#musB'))return;playMus();}
 function musWait(on){['click','touchend','keydown'].forEach(t=>document[on?'addEventListener':'removeEventListener'](t,musTap,true));}
-function toggleMus(){const a=$('bgm');musOff=!a.paused&&!a.muted;try{localStorage.setItem('vidalonMus2',musOff?'off':'on')}catch(_){}if(musOff){musWait(false);a.pause();musIcon();}else playMus();}
+function toggleMus(){const a=$('bgm');musOff=!a.paused&&!a.muted;if(musOff){musWait(false);a.pause();musIcon();}else playMus();}
 function authErr(e){const c=(e&&e.code)||'';return ({
   'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No encontramos esa cuenta. Regístrate primero.',
   'auth/email-already-in-use':'Ese correo ya tiene cuenta. Inicia sesión.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.',
@@ -695,7 +695,7 @@ function showAuth(){stopMus();setTimeout(()=>window.authFx&&authFx(),30);documen
 function enter(){document.body.classList.remove('boot');
   document.querySelectorAll('.admx').forEach(x=>x.style.display=isAdm?'':'none');
   if(entered){refresh();const v=location.hash.slice(1);if($('v-'+v)&&$('v-'+v).classList.contains('on'))render(v);return;}
-  entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));playMus();
+  entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));musOff=false;playMus();
   if(!isAdm)setTimeout(showWaGroup,900);}   // anuncio: unirse al grupo de WhatsApp (una vez por ingreso)
 // Llamado por el módulo de Firebase cada vez que cambian tus datos
 window.getME=()=>ME;window.setME=v=>(ME=v);window.setAdm=a=>{isAdm=!!a;};
