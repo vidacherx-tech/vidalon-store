@@ -274,6 +274,15 @@ body.boot #auth,body.boot #app{visibility:hidden}
 .mc .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
 .mc h3{font-size:21px;font-weight:900;margin-bottom:4px;padding-right:40px}
 .mc .mp{color:var(--muted);font-size:14px}
+/* Anuncio grupo de WhatsApp */
+.wapop{text-align:center;padding:4px 2px}
+.wapop .waico{width:76px;height:76px;margin:6px auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 8px 24px rgba(37,211,102,.45)}
+.wapop h3{padding-right:0;text-align:center}
+.wapop .mp{margin:6px auto 0;max-width:340px}
+.wabtn{display:block;margin:20px auto 0;padding:15px 20px;border-radius:14px;font-weight:900;font-size:15.5px;text-decoration:none;color:#06241a;background:linear-gradient(90deg,#25D366,#20c75e);box-shadow:0 6px 18px rgba(37,211,102,.4);transition:.15s}
+.wabtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(37,211,102,.55)}
+.walater{display:block;margin:10px auto 0;background:none;border:none;color:var(--muted);font-size:13.5px;cursor:pointer;padding:6px}
+.walater:hover{color:#fff}
 .opts{display:grid;gap:8px;margin-top:14px}
 .opt{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:12px;border:1px solid var(--line2);background:#0e090c;font-weight:700;text-align:left}
 .opt.on{border-color:var(--red);background:var(--redsoft)}
@@ -686,7 +695,8 @@ function showAuth(){stopMus();setTimeout(()=>window.authFx&&authFx(),30);documen
 function enter(){document.body.classList.remove('boot');
   document.querySelectorAll('.admx').forEach(x=>x.style.display=isAdm?'':'none');
   if(entered){refresh();const v=location.hash.slice(1);if($('v-'+v)&&$('v-'+v).classList.contains('on'))render(v);return;}
-  entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));playMus();}
+  entered=true;$('auth').style.display='none';$('app').style.display='block';refresh();go((location.hash||'#inicio').slice(1));playMus();
+  if(!isAdm)setTimeout(showWaGroup,900);}   // anuncio: unirse al grupo de WhatsApp (una vez por ingreso)
 // Llamado por el módulo de Firebase cada vez que cambian tus datos
 window.getME=()=>ME;window.setME=v=>(ME=v);window.setAdm=a=>{isAdm=!!a;};
 window.onFbUser=()=>{if(ME&&ME.balC!=null)enter();};
@@ -851,6 +861,17 @@ const fmtN=n=>n.toLocaleString('es-PE',{maximumFractionDigits:2});
 const LOGOS={pichincha:'<div class="plogo" style="background:#ffdd00;color:#0f265c;font-weight:900;font-size:10.5px;line-height:1.1;text-align:center">Banco<br>Pichincha</div>',zelle:'<div class="plogo" style="background:#6d1ed4;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.3px">Zelle</div>',bestado:'<img class="plogo" src="assets/bancoestado.png">',bizum:'<div class="plogo" style="background:linear-gradient(135deg,#05c3dd,#00a6bf);color:#fff;font-weight:800;font-size:14px;letter-spacing:-.3px">bizum</div>',yape:'<img class="plogo" src="assets/yape.png">',mp:'<img class="plogo" src="assets/mercadopago.png" style="object-fit:cover">'};
 let intlUsd=30;
 const xBtn=()=>`<button class="x" onclick="closeMod()">${I('xc')}</button>`;
+function showWaGroup(){
+  $('mc').innerHTML=`${xBtn()}
+  <div class="wapop">
+    <div class="waico"><svg viewBox="0 0 24 24" width="40" height="40" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.3-1.95 1.34-.5.07-1.14.1-1.84-.12-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.03.89 2.18.07.14.12.31.02.51-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.85.91-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/></svg></div>
+    <h3>¡Únete a nuestro grupo! 🎉</h3>
+    <p class="mp">Entérate de <b>ofertas, nuevos productos y sorteos</b> antes que nadie en el grupo oficial de WhatsApp de <b>Vidalon Store</b>.</p>
+    <a class="wabtn" href="https://chat.whatsapp.com/GoGDobkRCSJEHaq9tJsmQy" target="_blank" rel="noopener" onclick="closeMod()">Unirme al grupo de WhatsApp</a>
+    <button class="walater" onclick="closeMod()">Ahora no</button>
+  </div>`;
+  $('mod').classList.add('on');
+}
 const locF=n=>n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
 function openPais(){$('mc').innerHTML=`${xBtn()}<h3>Seleccionar país</h3><p class="mp">Elige tu país para ver tu moneda y métodos locales.</p>
   <div class="pgrid">${Object.entries(PAISES).map(([n,p])=>`<button type="button" class="pc ${n===intlP?'on':''}" onclick="pickPais('${n}')"><span class="pn">${flag(p.f)}<b>${n}</b></span><small>${p.cur} - ${p.nom}</small><small>$1 USD = ${fmtN(p.tc)} ${p.cur}</small></button>`).join('')}</div>`;
